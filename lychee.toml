@@ -69,6 +69,8 @@ exclude = [
   # 2026-11-21 起 ocinside.de TLS 可握手但 HTTP 响应 80s 仍不返回（本机与 CI runner
   # 同现象），每轮 link-check 超时并连带跳过 deploy；见 tools/lychee-excluded-domains.md
   'https://www\.ocinside\.de/',
+  # 2026-12-02 起 youtube.com/playlist 对 CI runner lychee 返回 HTTP/2 protocol error（本地 curl 200 可达）
+  'https://www\.youtube\.com/playlist\?',
 ]
 
 # 按站点限流（放在文件末尾：TOML 表段之后的键会归入该表，故必须在所有顶层键声明之后）。
