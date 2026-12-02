@@ -388,7 +388,7 @@ def build_issue_content(
         "",
         "### 📋 知识库收录待办 (Checklist)",
         "- [ ] 视频内容初审与价值评估（是否需要收录进知识库）",
-        "- [ ] 视频技术提取与视听校验（统一在当前会话使用当前主模型〔magpie Antigravity 插件 · Gemini 4 Hydrogen〕通过 `video_analyze` 原生视听多模态分析；仅在纯视觉降级或生僻词存疑时按需结合 Whisper 文本辅助）",
+        "- [ ] 视频技术提取与视听校验（统一在当前会话走 magpie Antigravity 插件链路〔不固定具体模型〕：支持时用 `video_analyze` 原生视听多模态分析，若桥接不支持 `video_url` 则抽 `2x2` 接触表走 `vision_analyze`；仅在纯视觉无字幕或生僻词存疑时按需结合 Whisper）",
         "- [ ] 硬件术语校对与文章整理",
         f"- [ ] 补充 YAML Front Matter 并加入 `docs/{category}/`",
         "- [ ] 运行 `python tools/check_front_matter.py` 与 `python scripts/gen-matrix.py` 验证",
