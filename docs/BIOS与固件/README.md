@@ -42,6 +42,18 @@ tweak_module: []
 - [Curve Optimizer 实操分核精调与翻车排查](./CurveOptimizer实操分核精调与翻车排查.md) — 全核摸底小步加节奏、分核逐核压榨与金核反常识防坑、低负载瞬态黑屏与三大事件码判读、时钟拉伸跑分铁证与五级回滚阶梯（第二季 EP06）
 - [Curve Shaper 原理机制与多区间调校](./CurveShaper原理机制与多区间调校.md) — Zen 5 独占 15 点温频网格、待机低载与高频满载分段限速、找不到选项四步排查、五步设置法与冷热双测 SOP（第二季 EP07）
 - [X3D 架构关核与调度机制](./X3D架构关核与调度机制.md) — 单双 CCD 物理拓扑、堆叠代际翻转、跨核延迟惩罚、BIOS 静态关核 vs 驱动动态停车与全季九环总复习（第二季 EP09 收官期）
+- [Intel Turbo Boost 与 TVB 加速机制](./TurboBoost与TVB加速机制.md) — 三级火箭加速体系（TB 2.0 / TBM 3.0 / TVB）与频率阶梯（第三季 EP01）
+- [Intel 电源状态三件套](./Intel电源状态三件套.md) — Speed Shift（HWP）、C-States / C1E 与 EPB/EPP 协同分工（第三季 EP02）
+- [Intel 默认设置与厂商档位](./Intel默认设置与厂商档位.md) — 13/14 代稳定性风波、Intel Default Settings 档位与 MCE 关闭（第三季 EP03）
+- [Intel 功耗墙四道闸](./Intel功耗墙四道闸.md) — PL1、PL2、Tau 时间窗与 IccMax 最大电流协同记账机制（第三季 EP04）
+- [CEP、UVP 与微码机制](./CEP-UVP与微码机制.md) — 降压守门员与更新后无法降压排查（VBS/HVCI 联动）（第三季 EP05）
+- [AC 与 DC 负载线原理](./AC与DC负载线原理.md) — SVID 电压请求、功率计算与六步调校法（第三季 EP06）
+- [Intel 电压模式与防掉压](./Intel电压模式与防掉压.md) — 四家主板电压模式命名对齐、Offset 与 LLC 档位方向辨析（第三季 EP07）
+- [AVX 偏移与 AVX-512 机制](./AVX偏移与AVX-512机制.md) — 重负载 AVX Offset 退让机制与消费级平台 AVX-512 熔丝现状（第三季 EP08）
+- [倍频、超线程与核心启用数](./倍频超线程与核心启用数.md) — LGA1700 / LGA1851 混合架构三层开关在四家主板手册的命名对齐（第三季 EP09）
+- [Ring／Cache 比率与 Ring Down Bin](./Ring-Cache比率与RingDownBin.md) — Cache/Ring/Uncore 词根对齐、降档逻辑与缓存电压耦合边界（第三季 EP10）
+- [内存频率与分频总览](./内存频率与分频总览.md) — SPD/JEDEC 自动分配、XMP/EXPO 互斥档位、MT/s 与 MHz 辨析（第四季 EP01）
+- [内存分频：Gear 模式与 FCLK](./内存分频Gear模式与FCLK.md) — Intel Gear 1/2/4 与 AMD MEMCLK/UCLK/FCLK 步调匹配机制（第四季 EP02）
 - [AMD PBO 与 Curve Optimizer](./AMD-PBO与CurveOptimizer.md)
 - [功耗墙、电流墙与 CEP 电流保护](./功耗墙电流墙与CEP电流保护.md)
 - [CPU 倍频与外频超频基础](./CPU倍频与外频超频基础.md)

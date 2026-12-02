@@ -109,6 +109,18 @@ nav:
     - Curve Optimizer 实操与翻车排查: BIOS与固件/CurveOptimizer实操分核精调与翻车排查.md
     - Curve Shaper 原理机制与多区间调校: BIOS与固件/CurveShaper原理机制与多区间调校.md
     - X3D 架构关核与调度机制: BIOS与固件/X3D架构关核与调度机制.md
+    - Turbo Boost 与 TVB 加速机制: BIOS与固件/TurboBoost与TVB加速机制.md
+    - Intel 电源状态三件套: BIOS与固件/Intel电源状态三件套.md
+    - Intel 默认设置与厂商档位: BIOS与固件/Intel默认设置与厂商档位.md
+    - Intel 功耗墙四道闸: BIOS与固件/Intel功耗墙四道闸.md
+    - CEP、UVP 与微码机制: BIOS与固件/CEP-UVP与微码机制.md
+    - AC 与 DC 负载线原理: BIOS与固件/AC与DC负载线原理.md
+    - Intel 电压模式与防掉压: BIOS与固件/Intel电压模式与防掉压.md
+    - AVX 偏移与 AVX-512 机制: BIOS与固件/AVX偏移与AVX-512机制.md
+    - 倍频、超线程与核心启用数: BIOS与固件/倍频超线程与核心启用数.md
+    - Ring／Cache 比率与 Ring Down Bin: BIOS与固件/Ring-Cache比率与RingDownBin.md
+    - 内存频率与分频总览: BIOS与固件/内存频率与分频总览.md
+    - 内存分频：Gear 模式与 FCLK: BIOS与固件/内存分频Gear模式与FCLK.md
     - AMD PBO 与 Curve Optimizer: BIOS与固件/AMD-PBO与CurveOptimizer.md
     - 功耗墙、电流墙与 CEP 电流保护: BIOS与固件/功耗墙电流墙与CEP电流保护.md
     - CPU 倍频与外频超频基础: BIOS与固件/CPU倍频与外频超频基础.md
