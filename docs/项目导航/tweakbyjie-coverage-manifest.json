@@ -252,6 +252,21 @@
       "id": "GAMEQOS-001",
       "category": "GameQos",
       "name": "Game QoS policy / DSCP 46"
+    },
+    {
+      "id": "GAMEQOS-002",
+      "category": "GameQos",
+      "name": "Wired network low-latency and NIC/PCI/USB power saving disable"
+    },
+    {
+      "id": "SECURITY-005",
+      "category": "Security",
+      "name": "Security weakening (XOS B-group 13 items)"
+    },
+    {
+      "id": "CORE-020",
+      "category": "Core",
+      "name": "Optional user preferences and system behavior (6 items)"
     }
   ]
 }

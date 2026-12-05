@@ -160,6 +160,14 @@ tweak_module: []
 - **验证**：写入后用 `Verify-RegDword` 回读；HVCI 开启时该值不解除强制黑名单，需重启后以 `msinfo32` / 安全中心复核实际状态。
 - **恢复**：`driver-blocklist-backup.json` 记录存在性与原值（机器绑定，备份失败阻止修改），内层 `3` 按快照恢复；原值原本不存在时删除新增值。属可逆的安全弱化项，与 CPU 安全缓解子项同一门禁级别（无 `I-UNDERSTAND-RISK` 短语）。
 
+- **CORE-020**：主菜单 `21`（`Modules/Preferences.ps1`/`Invoke-PreferenceModule`），6 项可选偏好（关闭鼠标加速、关闭 FTH、启用长路径 `LongPathsEnabled=1`、PrintScreen 直接截屏、关闭输入应用预加载 HKCU、关闭壁纸主色自动提取），默认什么都不做，逐项写入前由 `Modules/Backup.TypedValues.ps1`/`Ensure-TypedValueBackup` 落 `preferences-backup.json`，`r` 走 `Restore-TypedValueBackup` 整体还原。
+
+### SECURITY-005 安全削弱（XOS B 组 13 项）
+
+- **入口**：主菜单 `20`（`Modules/SecurityWeakening.ps1`/`Invoke-SecurityWeakeningModule`），0=只读状态、1–13=逐项应用（B01–B13）、r=整体还原。
+- **门禁**：不提升帧率，默认什么都不做，不做批量全开；每项执行前强制输入 `I-UNDERSTAND-RISK`，B13 另用 `I-UNDERSTAND-MITIGATIONS-OFF`；B03 的 HVCI 由菜单 10 负责、B07 指向菜单 1→3，均不重复写。
+- **备份与恢复**：`Modules/Backup.TypedValues.ps1` + `Modules/Backup.SecurityWeakening.ps1`（`Ensure-SecurityWeakeningBackup`/`Restore-SecurityWeakeningBackup`）落 `security-weakening-backup.json`（逐值原类型原值 + `Get-ProcessMitigation -RegistryConfigFilePath` 导出的 XML），写失败立即按快照回滚。
+
 ## 五、MEMORY/STORAGE
 
 ### MEMORY-001 / MEMORY-002
@@ -244,6 +252,7 @@ tweak_module: []
 | 编号 | 对象 | 目标 | 源码 | 验证/恢复 |
 |---|---|---|---|---|
 | GAMEQOS-001 | `HKLM\SOFTWARE\Policies\Microsoft\Windows\QoS\<游戏名>` 组策略键 | 为竞技网游进程标记 DSCP `46`（EF 加速转发）并设 Throttle Rate `-1` 解除软件层节流 | `Modules/GameQos.ps1`（`Set-SingleGameQosPolicy`/`Invoke-GameQosModule`） | 写入后无独立逐值回读；`Modules/Backup.GameQos.ps1`（`Ensure-GameQosBackup`/`Restore-GameQosBackup`）提供策略级快照与还原（`gameqos-backup.json`） |
+| GAMEQOS-002 | 有线物理网卡每接口 TCP 与网卡/PCI/USB 节能开关 | 主菜单 `19`：每接口 `TcpAckFrequency=1`/`TCPNoDelay=1`、WcmSvc 策略、网卡类与 Enum 既有 REG_DWORD 节能值归零 + `PnPCapabilities=24`、`USBHUB3`/`pci`/`usbccgp` 节能开关；电池或无线/虚拟网卡整段跳过 | `Modules/Network.ps1`（`Invoke-NetworkModule`） | `Modules/Backup.Network.ps1`（`Ensure-NetworkBackup`/`Restore-NetworkBackup`）提供逐值快照与还原（`network-backup.json`）；非 REG_DWORD 跳过 |
 
 ## 文档状态
 
