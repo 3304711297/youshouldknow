@@ -130,7 +130,7 @@ Edge Dev 153 会**拒绝 manifest 中下划线写法的 `default_locale`（如 `
 2. 确保 `_locales/en/messages.json` 存在（直接复制 `_locales/zh_CN/messages.json` 即可）；
 3. `edge://extensions` 开启开发者模式 → 加载解压缩的扩展 → 选中该文件夹。
 
-中文界面不受影响：浏览器语言为 zh-CN 时仍优先读取 zh_CN 语言文件夹。已在 BilibiliSponsorBlock（[issue #316](https://github.com/hanydd/BilibiliSponsorBlock/issues/316)）与 better-XiaoHeiHe（[issue #13](https://github.com/k1m0206/better-XiaoHeiHe/issues/13)）仓库提交完整报告。
+中文界面不受影响：浏览器语言为 zh-CN 时仍优先读取 zh_CN 语言文件夹。已在 [BilibiliSponsorBlock](https://github.com/hanydd/BilibiliSponsorBlock)（曾提交 issue #316，该仓库现已关闭 Issues 功能）与 better-XiaoHeiHe（[issue #13](https://github.com/k1m0206/better-XiaoHeiHe/issues/13)）仓库提交完整报告。
 
 !!! warning "解压版扩展注意事项"
     加载后**不要移动或删除源文件夹**，否则扩展失效。建议在 manifest 中加入随机生成的 `"key"` 字段固定扩展 ID，之后移动文件夹 ID 不变、数据不丢。
