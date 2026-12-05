@@ -6639,6 +6639,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#security-005-xos-b-13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SECURITY-005 安全削弱（XOS B 组 13 项）
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -7215,6 +7226,17 @@
     <span class="md-ellipsis">
       
         SECURITY-004 易受攻击驱动黑名单
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#security-005-xos-b-13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SECURITY-005 安全削弱（XOS B 组 13 项）
       
     </span>
   </a>
@@ -7876,7 +7898,18 @@
 <li><strong>入口</strong>：主菜单 <code>1</code> → 子项 <code>5</code>，内层 <code>1</code> 查看当前值 / 内层 <code>2</code> 关闭 / 内层 <code>3</code> 按快照恢复。</li>
 <li><strong>对象</strong>：<code>HKLM\SYSTEM\CurrentControlSet\Control\CI\Config\VulnerableDriverBlocklistEnable</code> 写为 <code>0</code>（关闭内核级易受攻击驱动拦截，BYOVD 攻击面扩大）。源码 <code>Modules/Registry.ps1</code>（子项 5）+ <code>Modules/Backup.DriverBlocklist.ps1</code>。</li>
 <li><strong>验证</strong>：写入后用 <code>Verify-RegDword</code> 回读；HVCI 开启时该值不解除强制黑名单，需重启后以 <code>msinfo32</code> / 安全中心复核实际状态。</li>
-<li><strong>恢复</strong>：<code>driver-blocklist-backup.json</code> 记录存在性与原值（机器绑定，备份失败阻止修改），内层 <code>3</code> 按快照恢复；原值原本不存在时删除新增值。属可逆的安全弱化项，与 CPU 安全缓解子项同一门禁级别（无 <code>I-UNDERSTAND-RISK</code> 短语）。</li>
+<li>
+<p><strong>恢复</strong>：<code>driver-blocklist-backup.json</code> 记录存在性与原值（机器绑定，备份失败阻止修改），内层 <code>3</code> 按快照恢复；原值原本不存在时删除新增值。属可逆的安全弱化项，与 CPU 安全缓解子项同一门禁级别（无 <code>I-UNDERSTAND-RISK</code> 短语）。</p>
+</li>
+<li>
+<p><strong>CORE-020</strong>：主菜单 <code>21</code>（<code>Modules/Preferences.ps1</code>/<code>Invoke-PreferenceModule</code>），6 项可选偏好（关闭鼠标加速、关闭 FTH、启用长路径 <code>LongPathsEnabled=1</code>、PrintScreen 直接截屏、关闭输入应用预加载 HKCU、关闭壁纸主色自动提取），默认什么都不做，逐项写入前由 <code>Modules/Backup.TypedValues.ps1</code>/<code>Ensure-TypedValueBackup</code> 落 <code>preferences-backup.json</code>，<code>r</code> 走 <code>Restore-TypedValueBackup</code> 整体还原。</p>
+</li>
+</ul>
+<h3 id="security-005-xos-b-13">SECURITY-005 安全削弱（XOS B 组 13 项）<a class="headerlink" href="#security-005-xos-b-13" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>入口</strong>：主菜单 <code>20</code>（<code>Modules/SecurityWeakening.ps1</code>/<code>Invoke-SecurityWeakeningModule</code>），0=只读状态、1–13=逐项应用（B01–B13）、r=整体还原。</li>
+<li><strong>门禁</strong>：不提升帧率，默认什么都不做，不做批量全开；每项执行前强制输入 <code>I-UNDERSTAND-RISK</code>，B13 另用 <code>I-UNDERSTAND-MITIGATIONS-OFF</code>；B03 的 HVCI 由菜单 10 负责、B07 指向菜单 1→3，均不重复写。</li>
+<li><strong>备份与恢复</strong>：<code>Modules/Backup.TypedValues.ps1</code> + <code>Modules/Backup.SecurityWeakening.ps1</code>（<code>Ensure-SecurityWeakeningBackup</code>/<code>Restore-SecurityWeakeningBackup</code>）落 <code>security-weakening-backup.json</code>（逐值原类型原值 + <code>Get-ProcessMitigation -RegistryConfigFilePath</code> 导出的 XML），写失败立即按快照回滚。</li>
 </ul>
 <h2 id="memorystorage">五、MEMORY/STORAGE<a class="headerlink" href="#memorystorage" title="Permanent link">&para;</a></h2>
 <h3 id="memory-001-memory-002">MEMORY-001 / MEMORY-002<a class="headerlink" href="#memory-001-memory-002" title="Permanent link">&para;</a></h3>
@@ -7967,6 +8000,13 @@
 <td><code>Modules/GameQos.ps1</code>（<code>Set-SingleGameQosPolicy</code>/<code>Invoke-GameQosModule</code>）</td>
 <td>写入后无独立逐值回读；<code>Modules/Backup.GameQos.ps1</code>（<code>Ensure-GameQosBackup</code>/<code>Restore-GameQosBackup</code>）提供策略级快照与还原（<code>gameqos-backup.json</code>）</td>
 </tr>
+<tr>
+<td>GAMEQOS-002</td>
+<td>有线物理网卡每接口 TCP 与网卡/PCI/USB 节能开关</td>
+<td>主菜单 <code>19</code>：每接口 <code>TcpAckFrequency=1</code>/<code>TCPNoDelay=1</code>、WcmSvc 策略、网卡类与 Enum 既有 REG_DWORD 节能值归零 + <code>PnPCapabilities=24</code>、<code>USBHUB3</code>/<code>pci</code>/<code>usbccgp</code> 节能开关；电池或无线/虚拟网卡整段跳过</td>
+<td><code>Modules/Network.ps1</code>（<code>Invoke-NetworkModule</code>）</td>
+<td><code>Modules/Backup.Network.ps1</code>（<code>Ensure-NetworkBackup</code>/<code>Restore-NetworkBackup</code>）提供逐值快照与还原（<code>network-backup.json</code>）；非 REG_DWORD 跳过</td>
+</tr>
 </tbody>
 </table>
 <h2 id="_3">文档状态<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
@@ -7998,7 +8038,7 @@
     <span class="md-icon" title="最后更新">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年9月13日 09:38:04 UTC">2026年9月13日</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月5日 09:10:35 UTC">2026年12月5日</span>
   </span>
 
     

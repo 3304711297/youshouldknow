@@ -7215,6 +7215,13 @@
 <td>无回读</td>
 <td>已纳入 Part 1 统一快照；子项 4 按快照恢复；吸收自 Atom-Tool-Box</td>
 </tr>
+<tr>
+<td>CORE-020</td>
+<td>可选偏好与系统行为（6 项）</td>
+<td>主菜单 <code>21</code>（<code>Modules/Preferences.ps1</code> / <code>Invoke-PreferenceModule</code>）：P1 鼠标加速（<code>MouseSpeed</code>/<code>Threshold1</code>/<code>2</code> REG_SZ <code>0</code>）、P2 FTH（<code>Enabled=0</code>）、P3 <code>LongPathsEnabled=1</code>、P4 PrtSc 直接截图（REG_DWORD <code>0</code>）、P5 输入应用预加载（仅 HKCU）、P6 <code>AutoColorization=0</code></td>
+<td>逐项执行，默认不做；写入后校验</td>
+<td><code>Modules/Backup.TypedValues.ps1</code>（<code>Ensure-TypedValueBackup</code>/<code>Restore-TypedValueBackup</code>）落 <code>preferences-backup.json</code>，按原类型原值恢复（原本不存在则删值）；吸收自 <code>xos-playbook</code> 第 4 节候选</td>
+</tr>
 </tbody>
 </table>
 <p>重叠关系：CORE-007=CPU-001、CORE-008=GPU-001、CORE-009=CPU-005、CORE-005=CPU-004、CORE-006=CPU-003、CORE-012=MEMORY-001、CORE-013=STORAGE-001、CORE-014=MEMORY-002、CORE-015=STORAGE-002。</p>
@@ -7236,6 +7243,13 @@
 <td><code>Modules/GameQos.ps1</code>（<code>Set-SingleGameQosPolicy</code>）<code>HKLM\SOFTWARE\Policies\Microsoft\Windows\QoS\&lt;游戏名&gt;</code> 组策略键：DSCP <code>46</code>（EF 加速转发）+ Throttle Rate <code>-1</code></td>
 <td>写入后无独立逐值回读（备份枚举见 <code>Modules/Backup.GameQos.ps1</code>）</td>
 <td><code>Modules/Backup.GameQos.ps1</code>（<code>Ensure-GameQosBackup</code>/<code>Restore-GameQosBackup</code>）策略级快照与还原（<code>gameqos-backup.json</code>）；吸收自 Kiwi-Tweaks</td>
+</tr>
+<tr>
+<td>GAMEQOS-002</td>
+<td>有线网卡低延迟与网卡/PCI/USB 节能关闭</td>
+<td>主菜单 <code>19</code>（<code>Modules/Network.ps1</code> / <code>Invoke-NetworkModule</code>）：每接口 <code>TcpAckFrequency=1</code>/<code>TCPNoDelay=1</code>、<code>WcmSvc</code> 策略、<code>Control\Class\{4d36e972...}</code> 与 <code>Enum</code> 既有的 REG_DWORD 节能值归零 + <code>PnPCapabilities=24</code>、<code>USBHUB3</code>/<code>pci</code>/<code>usbccgp</code> 节能开关</td>
+<td>电池/便携机箱/无线与虚拟网卡整段跳过；非 REG_DWORD 跳过</td>
+<td><code>Modules/Backup.Network.ps1</code>（<code>Ensure-NetworkBackup</code>/<code>Restore-NetworkBackup</code>）落 <code>network-backup.json</code>（逐值存在性/原类型/原值），支持失败回滚与按快照还原；吸收自 <code>xos-playbook</code> ①②</td>
 </tr>
 </tbody>
 </table>
@@ -7463,6 +7477,13 @@
 <td>写入后用 <code>Verify-RegDword</code> 回读；专用快照记录存在性与原值（机器绑定）</td>
 <td><code>driver-blocklist-backup.json</code> 记录原状态，内层 <code>3</code> 按快照恢复（原值写回，原本不存在则删除该值）；HVCI 开启时该值不解除强制黑名单，需重启后复核</td>
 </tr>
+<tr>
+<td>SECURITY-005</td>
+<td>安全削弱（XOS B 组 13 项）</td>
+<td>主菜单 <code>20</code>（<code>Modules/SecurityWeakening.ps1</code> / <code>Invoke-SecurityWeakeningModule</code>）：B01 篡改防护、B02 CI 信誉、B03 System Guard（HVCI 归菜单 10）、B04 Defender 云保护、B05 UAC、B06 管理代码签名、B07（参考菜单 1→3）、B08 svchost 缓解、B09 KeyGuard、B10 PowerShell 审计、B11 受保护事件日志、B12 内核 DMA 保护、B13 进程缓解（<code>Set-ProcessMitigation -System</code> + 9 镜像 <code>0x22</code>）</td>
+<td>逐项执行、默认不做；每项强制 <code>I-UNDERSTAND-RISK</code>（B13 用 <code>I-UNDERSTAND-MITIGATIONS-OFF</code>）；B13 回读 DEP=OFF</td>
+<td><code>Modules/Backup.TypedValues.ps1</code> + <code>Modules/Backup.SecurityWeakening.ps1</code>（<code>Ensure-SecurityWeakeningBackup</code>/<code>Restore-SecurityWeakeningBackup</code>）落 <code>security-weakening-backup.json</code>（含进程缓解 XML）；吸收自 <code>xos-playbook</code> 3.2 节 B 组</td>
+</tr>
 </tbody>
 </table>
 <p>对应知识文档：<a href="../../%E7%B3%BB%E7%BB%9F%E8%B0%83%E4%BC%98%E4%B8%8E%E5%AE%89%E5%85%A8/VBS%E4%B8%8E%E7%B3%BB%E7%BB%9F%E5%AE%89%E5%85%A8%E7%BC%93%E8%A7%A3/"><code>VBS 与系统安全缓解</code></a>。该文档已补充实际路径、选项入口、BitLocker 前置检查、重启后验证和“非精确回滚”边界。</p>
@@ -7639,7 +7660,7 @@
     <span class="md-icon" title="最后更新">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年9月13日 09:38:04 UTC">2026年9月13日</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月5日 09:10:35 UTC">2026年12月5日</span>
   </span>
 
     
