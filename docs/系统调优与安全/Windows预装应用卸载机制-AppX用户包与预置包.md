@@ -211,5 +211,5 @@ tweakbyjie 当前**不执行 AppX 删除**：它把「批量卸载预装应用�
 - [Remove-AppxProvisionedPackage（预置包语义）](https://learn.microsoft.com/en-us/powershell/module/dism/remove-appxprovisionedpackage?view=windowsserver2025-ps)
 - [Get-AppxProvisionedPackage（为新用户安装的包）](https://learn.microsoft.com/en-us/powershell/module/dism/get-appxprovisionedpackage?view=windowsserver2025-ps)
 - [Get-NonRemovableAppsPolicy（不可移除应用清单）](https://learn.microsoft.com/en-us/powershell/module/appx/get-nonremovableappspolicy?view=windowsserver2025-ps)
-- [Windows 11 预安装的 Microsoft Appx 应用程序功能介绍（pc528，2023-06-27）](https://www.pc528.net/202306271417.html)——附录清单的底稿；该文对部分包的描述已过时或笼统，附录按当前应用身份做了校正。
+- [Windows 11 预安装的 Microsoft Appx 应用程序功能介绍（pc528，2023-06-27，Internet Archive 存档）](https://web.archive.org/web/20240910234945/https://www.pc528.net/202306271417.html)——附录清单的底稿（原站 `pc528.net` 自 2026-12 起返回 502，已切换至 2024-09-10 存档快照）；该文对部分包的描述已过时或笼统，附录按当前应用身份做了校正。
 - [Atom-Tool-Box v0.2.0（DEBLOAT 实现样本）](https://github.com/ProjectAtomOS/Atom-Tool-Box/releases/tag/v0.2.0)
