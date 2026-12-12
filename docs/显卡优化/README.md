@@ -30,7 +30,7 @@ NVIDIA / AMD 显卡驱动、控制面板、DLSS、ReBAR 与接口知识分类。
 - [着色器缓存与清理边界](./着色器缓存与清理边界.md) — 缓存目录、可再生性与安全清理的三条规则
 
 ### 硬件能力与接口
-- [NVIDIA 进阶优化 - ReBAR 强制开启](./NVIDIA进阶优化-ReBAR强制开启.md) — Resizable BAR 的开启条件与验证
+- [NVIDIA 进阶优化 - ReBAR 强制开启](./NVIDIA进阶优化-ReBAR强制开启.md) — Resizable BAR 的白/黑名单机制、NPI `3.x` / `0x000BFA21` 调校与 `BAR1` 验证
 - [DP / HDMI 协议与速率关系表](./DP-HDMI协议与速率关系表.md) — 接口带宽、分辨率与刷新率速查
 
 ## 建议阅读顺序
