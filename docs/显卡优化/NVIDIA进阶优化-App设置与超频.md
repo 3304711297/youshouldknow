@@ -28,6 +28,8 @@ tweak_module: []
 
 **关于 Smooth Motion 的支持范围与开启方法**：原生支持 RTX 50 系；自 **GeForce 590.26 驱动（2025 年 7 月）**起扩展支持**全部 RTX 40 系（含笔记本显卡）**，RTX 30 及更早不支持。开启路径（官方）：英伟达 App → **图形 → 程序设置** → 选中游戏 → **驱动程序设置（Driver Settings）** → Smooth Motion 开（较新版本 App 另提供全局开关）。
 
+**关于 App `11.0.9+` 新增的逐游戏 Resizable BAR 开关**：同样位于 **图形 → 程序设置 → 驱动程序设置 → Resizable BAR**，与 NVIDIA Profile Inspector 读写同一驱动配置库里的 `0x000BFA21`（但 App 不含 `rBAR - Size Limit` 档位）。注意部分笔记本因 `IS_RESIZABLE_BAR` 接口返回 `result:5` 会在界面隐藏该项——详细操作与命令行验证见 [NVIDIA 进阶优化 - ReBAR 强制开启](./NVIDIA进阶优化-ReBAR强制开启.md)。
+
 **Smooth Motion 与 DLSS 的关系（重点）**：
 
 | 组合 | 能否同开 | 说明 |
@@ -102,3 +104,4 @@ App 的 **系统 → 性能 → 自动调优** 会自动扫描并小幅超频显
 - [Reddit r/nvidia — 自动调优实测讨论（幅度保守）](https://www.reddit.com/r/nvidia/comments/1d7x1vo/has_anyone_tried_the_automatic_tuning_in_nvidia/?tl=zh-hans)
 - [NGA — 自动调优扫描黑屏案例](https://ngabbs.com/read.php?tid=30186670)
 - [NVIDIA App 10.0.1 版本说明（性能面板与自动调优）](https://www.nvidia.cn/geforce/release-notes/NVAPP/10_0_1/Web/nvapp-v10_0_1-web-release-highlights/)
+- [NVIDIA App 11.0.9 更新说明（逐游戏 Resizable BAR 控制）](https://www.nvidia.com/en-us/software/nvidia-app/release-highlights/)

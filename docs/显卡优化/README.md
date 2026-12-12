@@ -20,6 +20,7 @@ NVIDIA / AMD 显卡驱动、控制面板、DLSS、ReBAR 与接口知识分类。
 ### 控制面板与应用设置
 - [NVIDIA 进阶优化 - 控制面板设置](./NVIDIA进阶优化-控制面板设置.md) — 全局/程序设置的取舍与验证
 - [NVIDIA 进阶优化 - App 设置与超频](./NVIDIA进阶优化-App设置与超频.md) — NVIDIA App 内的性能与超频路径
+- [NVIDIA 进阶优化 - Profile Inspector 深度调校](./NVIDIA进阶优化-ProfileInspector深度调校.md) — 无 App / 控制面板退场下的 DRS 底层参数、电源/P2/缓存/AA 伽马/DLSS OTA 机制与避坑
 
 ### DLSS / 帧生成与延迟
 - [DLSS 帧生成、低延时模式与延迟的关系](./DLSS帧生成低延时模式与延迟的关系.md) — 超分/帧生成/Reflex、刷新率与多帧生成倍率对帧率与延迟的影响
@@ -30,13 +31,13 @@ NVIDIA / AMD 显卡驱动、控制面板、DLSS、ReBAR 与接口知识分类。
 - [着色器缓存与清理边界](./着色器缓存与清理边界.md) — 缓存目录、可再生性与安全清理的三条规则
 
 ### 硬件能力与接口
-- [NVIDIA 进阶优化 - ReBAR 强制开启](./NVIDIA进阶优化-ReBAR强制开启.md) — Resizable BAR 的开启条件与验证
+- [NVIDIA 进阶优化 - ReBAR 强制开启](./NVIDIA进阶优化-ReBAR强制开启.md) — Resizable BAR 的白/黑名单机制、NPI `3.x` / `0x000BFA21` 调校与 `BAR1` 验证
 - [DP / HDMI 协议与速率关系表](./DP-HDMI协议与速率关系表.md) — 接口带宽、分辨率与刷新率速查
 
 ## 建议阅读顺序
 
 1. 先看 [NVCleanstall](./NVCleanstall精简安装NVIDIA显卡驱动.md) 确认驱动来源与组件取舍，避免精简过度；
-2. 再按需查 [控制面板](./NVIDIA进阶优化-控制面板设置.md) / [App 设置](./NVIDIA进阶优化-App设置与超频.md)；
+2. 再按需查 [控制面板](./NVIDIA进阶优化-控制面板设置.md) / [App 设置](./NVIDIA进阶优化-App设置与超频.md) / [Profile Inspector 深度调校](./NVIDIA进阶优化-ProfileInspector深度调校.md)；
 3. 关注帧率与延迟时，读 [DLSS 与延迟](./DLSS帧生成低延时模式与延迟的关系.md) 再决定是否开启帧生成；
 4. 涉及接口与带宽上限时，查 [DP/HDMI 速率表](./DP-HDMI协议与速率关系表.md)。
 

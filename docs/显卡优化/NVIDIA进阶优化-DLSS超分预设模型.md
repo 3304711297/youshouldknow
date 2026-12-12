@@ -92,6 +92,19 @@ DLSS 超分（Super Resolution）的画质取决于背后的**模型**。不同�
 - 出现闪退、黑屏、画面异常、反作弊提示或游戏无法启动时，先退出游戏，删除/移出 DLSSTweaks 替换文件并恢复原始 DLL，再回到游戏默认 DLSS 设置；联机游戏优先遵守游戏和反作弊系统的规则，不要在不确定时强行使用 DLL 替换；
 - DLSSTweaks 修改的是游戏运行时 DLL/配置，不等同于 NVCleanstall 中的 NVIDIA DLSS SDK，也不等同于 NVIDIA App 的官方模型覆盖。
 
+## 七、用 Profile Inspector 做驱动级覆写（无需 NVIDIA App）与注意事项
+
+如果不安装 NVIDIA App，也可直接使用 **NVIDIA Profile Inspector `3.0.2.1+`**（对应 `R570+` 驱动）在底层 DRS 中启用相同机制的驱动级覆写：
+
+- **核心开关**：`0x10E41E01`（`DLSS - Enable DLL Override` = `1`）、`0x10E41E02`（`DLSS-RR`）、`0x10E41E03`（`DLSS-FG`）与 `0x10E41DF3`（`Forced Preset Letter`，如 `0x00FFFFFF` 推荐或 `Preset K/M`）；
+- **无需 App 也能运行**：驱动会在游戏启动时通过内置 `nvngx_update.exe` 从 `%ProgramData%\NVIDIA\NGX\models\` 拉取 OTA 模型并在运行时替换，通常需进游戏触发后重启一次生效；
+- **重要避坑边界**：
+  1. **与 DLSS Swapper / 手动换游戏目录 DLL 互斥**：全局开着 `0x10E41E01`–`03 = 1` 时，驱动仍会用 `NGX\models\` 覆盖游戏目录里手动更换的 `nvngx_dlss*.dll`；习惯手工控版本的用户应将全局覆写关为 `0`；
+  2. **按单机游戏开，避开反作弊网游**：全局覆写会作用于未单独设定的多人游戏；
+  3. **勿全局开启 `0x10E41E06`（Streamline Override）**，且 **`0x10E41E04`/`05`（DLSS-NR / DLSS 5）目前官方仅限 RTX 50 / RTX Spark 启用**（RTX 40 尚在 Planned 阶段）。
+
+详细参数表与故障排查见[第（五）篇：Profile Inspector 深度调校与陷阱辨析](./NVIDIA进阶优化-ProfileInspector深度调校.md)。
+
 ---
 
 ## 事实核查记录
@@ -111,6 +124,7 @@ DLSS 超分（Super Resolution）的画质取决于背后的**模型**。不同�
 | Ultra Performance 比例 `0.11` / `0.17` / `0.25` | ⚠️ 算术示例：分别由 `240/2160`、`360/2160`、`540/2160` 换算，不能外推为所有版本配置字段或画质保证 |
 | `OverrideDlssHud = Force enable` 可显示实际渲染分辨率 | ⚠️ 版本相关：截图所示字段和显示行为需以当前 DLSSTweaks 版本验证，不能保证所有版本都存在 |
 | DLSSTweaks 文件替换可在游戏更新或完整性验证后保留 | ❌ 不成立：更新或完整性验证可能覆盖替换文件，需重新核对并准备原文件回滚 |
+| 不装 NVIDIA App 时可用 NPI（`0x10E41E01`–`03` + `0x10E41DF3`）通过 `%ProgramData%\NVIDIA\NGX\models\` 运行时覆写，且与目录手工替换互斥 | ✅ 属实：Streamline `ota.cpp` 源码、NPI 教程及社区工具 `dlssdl` 均证实该运行时加载优先级机制 |
 
 **参考来源：**
 
@@ -121,3 +135,5 @@ DLSS 超分（Super Resolution）的画质取决于背后的**模型**。不同�
 - [Reddit r/nvidia — DLSS Preset Selection Guide](https://www.reddit.com/r/nvidia/comments/1q5f3bd/dlss_preset_selection_guide/)
 - [Reddit r/nvidia — 激活预设 K 指南](https://www.reddit.com/r/nvidia/comments/1if7y27/little_guide_to_activating_dlls_preset_k_which_is/)
 - [GitHub — emoose/DLSSTweaks](https://github.com/emoose/DLSSTweaks)
+- [NVIDIA-RTX/Streamline — `source/core/sl.ota/ota.cpp`](https://github.com/NVIDIA-RTX/Streamline/blob/main/source/core/sl.ota/ota.cpp)
+- [NVProfileInspector.com — DLSS Override 机制说明](https://nvprofileinspector.com/dlss-override/)

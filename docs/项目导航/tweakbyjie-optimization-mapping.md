@@ -49,6 +49,7 @@ CORE-* 对应主菜单 `1` 的核心游戏优化与系统行为子项，是 Cove
 | CORE-017 | WPBT 注入防御 | `Modules/Registry.ps1`（`Invoke-RegistryModule`）`HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\DisableWpbtExecution` → DWORD `1` | 无回读 | 已纳入 Part 1 统一快照（`registry-backup.json` 系统行为组）；子项 4 按快照恢复；吸收自 Atom-Tool-Box |
 | CORE-018 | 任务栏直接结束任务 | `Modules/Registry.ps1`（`Invoke-RegistryModule`）`HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced\TaskbarDeveloperSettings\TaskbarEndTask` → DWORD `1` | 无回读 | 已纳入 Part 1 统一快照；子项 4 按快照恢复；吸收自 Atom-Tool-Box |
 | CORE-019 | PowerShell Core 遥测关闭 | `Modules/Registry.ps1`（`Invoke-RegistryModule`）`HKLM\Software\Policies\Microsoft\PowerShellCore\EnableTelemetry` → DWORD `0` | 无回读 | 已纳入 Part 1 统一快照；子项 4 按快照恢复；吸收自 Atom-Tool-Box |
+| CORE-020 | 可选偏好与系统行为（6 项） | 主菜单 `21`（`Modules/Preferences.ps1` / `Invoke-PreferenceModule`）：P1 鼠标加速（`MouseSpeed`/`Threshold1`/`2` REG_SZ `0`）、P2 FTH（`Enabled=0`）、P3 `LongPathsEnabled=1`、P4 PrtSc 直接截图（REG_DWORD `0`）、P5 输入应用预加载（仅 HKCU）、P6 `AutoColorization=0` | 逐项执行，默认不做；写入后校验 | `Modules/Backup.TypedValues.ps1`（`Ensure-TypedValueBackup`/`Restore-TypedValueBackup`）落 `preferences-backup.json`，按原类型原值恢复（原本不存在则删值）；吸收自 `xos-playbook` 第 4 节候选 |
 
 重叠关系：CORE-007=CPU-001、CORE-008=GPU-001、CORE-009=CPU-005、CORE-005=CPU-004、CORE-006=CPU-003、CORE-012=MEMORY-001、CORE-013=STORAGE-001、CORE-014=MEMORY-002、CORE-015=STORAGE-002。
 
@@ -57,6 +58,7 @@ CORE-* 对应主菜单 `1` 的核心游戏优化与系统行为子项，是 Cove
 | 编号 | tweakbyjie 实际项目 | 执行位置与目标 | 当前验证范围 | 恢复方式与状态 |
 | --- | --- | --- | --- | --- |
 | GAMEQOS-001 | 竞技游戏网络 QoS 策略 | `Modules/GameQos.ps1`（`Set-SingleGameQosPolicy`）`HKLM\SOFTWARE\Policies\Microsoft\Windows\QoS\<游戏名>` 组策略键：DSCP `46`（EF 加速转发）+ Throttle Rate `-1` | 写入后无独立逐值回读（备份枚举见 `Modules/Backup.GameQos.ps1`） | `Modules/Backup.GameQos.ps1`（`Ensure-GameQosBackup`/`Restore-GameQosBackup`）策略级快照与还原（`gameqos-backup.json`）；吸收自 Kiwi-Tweaks |
+| GAMEQOS-002 | 有线网卡低延迟与网卡/PCI/USB 节能关闭 | 主菜单 `19`（`Modules/Network.ps1` / `Invoke-NetworkModule`）：每接口 `TcpAckFrequency=1`/`TCPNoDelay=1`、`WcmSvc` 策略、`Control\Class\{4d36e972...}` 与 `Enum` 既有的 REG_DWORD 节能值归零 + `PnPCapabilities=24`、`USBHUB3`/`pci`/`usbccgp` 节能开关 | 电池/便携机箱/无线与虚拟网卡整段跳过；非 REG_DWORD 跳过 | `Modules/Backup.Network.ps1`（`Ensure-NetworkBackup`/`Restore-NetworkBackup`）落 `network-backup.json`（逐值存在性/原类型/原值），支持失败回滚与按快照还原；吸收自 `xos-playbook` ①② |
 
 ## CPU 逐项映射
 
@@ -128,6 +130,7 @@ CORE-* 对应主菜单 `1` 的核心游戏优化与系统行为子项，是 Cove
 | SECURITY-002 | VBS/HVCI/Credential Guard/Hyper-V 关闭 | 主菜单 `10` 子项 `1`；写入 5 个 Device Guard 相关注册表值为 `0`，设置 BCD `hypervisorlaunchtype off`、`isolatedcontext no`、`vsmlaunchtype off`，禁用 Hyper-V；源码 `Modules/Virtualization.ps1`+ `Modules/Common.ps1`（`Set-RegDword`/`Verify-BcdValue`） | BCD 有 `Verify-BcdValue`；注册表没有专门回读；运行状态需重启后检查 | 子项 `1` 关闭前自动快照 `vbs-backup.json`（机器绑定，备份失败阻止修改），子项 `3` 按快照恢复原始注册表/BCD/功能状态；子项 `2` 删除脚本覆盖并尝试启用 Hyper-V，仍不是原始状态精确回滚 |
 | SECURITY-003 | Device Guard EFI 锁定清除 | 主菜单 `9`；检查 BitLocker，复制/调用 `SecConfig.efi`，创建一次性 BCD 引导项清除 EFI 变量；源码 `Modules/Virtualization.ps1` | 重启后用 `msinfo32` 等检查；有临时 BCD 清理 | 没有 EFI 变量原始快照或精确恢复；清理子项只能删除临时引导项，EFI 状态重新启用需系统安全设置手工处理 |
 | SECURITY-004 | 易受攻击驱动黑名单 | 主菜单 `1` → 子项 `5`（易受攻击驱动黑名单）→ 内层 `2` 关闭；`HKLM\SYSTEM\CurrentControlSet\Control\CI\Config\VulnerableDriverBlocklistEnable=0`；源码 `Modules/Registry.ps1`（子项 5）+ `Modules/Backup.DriverBlocklist.ps1` | 写入后用 `Verify-RegDword` 回读；专用快照记录存在性与原值（机器绑定） | `driver-blocklist-backup.json` 记录原状态，内层 `3` 按快照恢复（原值写回，原本不存在则删除该值）；HVCI 开启时该值不解除强制黑名单，需重启后复核 |
+| SECURITY-005 | 安全削弱（XOS B 组 13 项） | 主菜单 `20`（`Modules/SecurityWeakening.ps1` / `Invoke-SecurityWeakeningModule`）：B01 篡改防护、B02 CI 信誉、B03 System Guard（HVCI 归菜单 10）、B04 Defender 云保护、B05 UAC、B06 管理代码签名、B07（参考菜单 1→3）、B08 svchost 缓解、B09 KeyGuard、B10 PowerShell 审计、B11 受保护事件日志、B12 内核 DMA 保护、B13 进程缓解（`Set-ProcessMitigation -System` + 9 镜像 `0x22`） | 逐项执行、默认不做；每项强制 `I-UNDERSTAND-RISK`（B13 用 `I-UNDERSTAND-MITIGATIONS-OFF`）；B13 回读 DEP=OFF | `Modules/Backup.TypedValues.ps1` + `Modules/Backup.SecurityWeakening.ps1`（`Ensure-SecurityWeakeningBackup`/`Restore-SecurityWeakeningBackup`）落 `security-weakening-backup.json`（含进程缓解 XML）；吸收自 `xos-playbook` 3.2 节 B 组 |
 
 对应知识文档：[`VBS 与系统安全缓解`](../系统调优与安全/VBS与系统安全缓解.md)。该文档已补充实际路径、选项入口、BitLocker 前置检查、重启后验证和“非精确回滚”边界。
 
