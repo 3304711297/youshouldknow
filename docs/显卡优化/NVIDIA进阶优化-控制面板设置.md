@@ -108,10 +108,26 @@ G-SYNC 消除画面撕裂的前提是**帧数始终处于 G-SYNC 范围内（低
 
 **对策：把帧数上限设在略低于最大刷新率的位置**——建议低于刷新率 2～3 帧：144Hz 显示器设 **141～142**、165Hz 设 **162～163**，以此类推。上限设置位置任选其一：游戏内帧数上限 / NVIDIA 控制面板「最大帧速率」（RTSS 亦可）。这是 Blur Busters（G-SYNC 101 系列）给出的标准做法，确保帧数永远不会冲出 G-SYNC 范围。
 
+> **Reflex 补充**：对于支持 **NVIDIA Reflex** 的游戏，开启 `G-SYNC + V-Sync（优先游戏内）+ Reflex` 后，Reflex 会自动将帧率限制在刷新率以下，**无需**再手动 `-3 FPS`；不支持 Reflex 的游戏再使用上述手动限帧。
+
 #### 刷新率设置方法
 
 1. **Windows 设置** → 系统 → 屏幕 → **高级显示设置** → 「选择刷新率」，把刷新率设为显示器支持的**最大值**（如 144Hz）；
 2. 若列表中没有目标刷新率：NVIDIA 控制面板 → **更改分辨率** → 自定义分辨率，手动创建对应刷新率的模式。
+
+#### Windows 11 系统级配套开关辨析（易混淆项）
+
+路径：`设置 → 系统 → 显示 → 图形`（对应注册表 `HKCU\Software\Microsoft\DirectX\UserGpuPreferences\DirectXUserGlobalSettings`）：
+
+| 设置项 | 注册表键 | 推荐值 | 说明 |
+| --- | --- | --- | --- |
+| **窗口化游戏优化** | `SwapEffectUpgradeEnable` | **开 (`1`)** | 将 DX10/DX11 窗口与无边框游戏从旧 `bitblt` 升级到 Flip 模型，降低延迟并支持 VRR / Auto HDR |
+| **硬件加速 GPU 计划 (HAGS)** | `HKLM\...\GraphicsDrivers\HwSchMode` | **开 (`2`)** | 降低 CPU 调度开销；RTX 40 系及以上启用 DLSS 帧生成必开 |
+| **系统级「可变刷新率 (VRR)」** | `VRROptimizeEnable` | **默认关 (`0`)** | **不是**开启 G-SYNC Compatible 的前提。它只负责尝试给不原生支持 VRR 的老 DX11 全屏 / 旧 `bitblt` 游戏补触发 VRR；常开可能让同样走 `bitblt` 的桌面程序（Chrome、Steam、Discord、Windows Terminal 等）误触发 VRR 导致闪烁或卡顿。仅在遇到特定老游戏确认 G-SYNC 不生效时临时开启 |
+
+> **游戏模式注册表辨析（Win11）**：实际决定游戏模式是否生效的是下面两项的 **AND**（参考 Windows 11 `BroadcastDVRComponent::EvaluateAppForGameMode` 逻辑）：① `HKLM\Software\Policies\Microsoft\Windows\GameDVR\AllowAutoGameMode`（缺失或 `1` 为允许）② `HKCU\Software\Microsoft\GameBar\AutoGameModeEnabled`（缺失或 `1` 为开启）。而 `HKCU\Software\Microsoft\GameBar\AllowAutoGameMode` 是早期 Windows 10 留下的旧用户键，现代 Windows 11 判定不读它，不必因该键为 `0` 误判为「半开」。
+
+> **MPO 说明**：`OverlayTestMode=5`（禁用多平面叠加）仅作为排障闪烁/黑屏的手段保留；若未遇到此类问题，建议保持 Windows 默认。详见 [Windows 图形管线与帧时间](../GPU与显示/Windows图形管线与帧时间.md)。
 
 ## 三、视频：调整视频颜色设置
 
@@ -162,6 +178,9 @@ G-SYNC 消除画面撕裂的前提是**帧数始终处于 G-SYNC 范围内（低
 | 首选刷新率「最高可用」：覆盖游戏刷新率偏好，G-SYNC 启用时自动选中 | ✅ 属实：Blur Busters G-SYNC 101 原文——G-SYNC 启用后自动选择最高可用并覆盖游戏内偏好 |
 | 笔记本全局「最高性能优先」影响空闲功耗 | ✅ 属实：最高性能模式抑制降频，待机功耗与发热上升，建议按游戏单独设置 |
 | 外接显示器时视频颜色交给播放器 + 显示器 OSD | 💡 作者经验建议：外接显示设备（尤其电视）色彩链路以 OSD 校准为准 |
+| Windows 11 系统级 `VRROptimizeEnable` 默认 `0` 且非 G-SYNC Compatible 必需；常开可能误触发 `bitblt` 桌面程序 | ✅ 属实：ElevenForum 与 Blur Busters 论坛讨论均明确其默认关闭、仅补充老 DX11 全屏 / 旧 `bitblt` 交换链场景 |
+| 游戏模式在 Win11 实际由 `HKLM\...\Policies\Microsoft\Windows\GameDVR\AllowAutoGameMode` 与 `HKCU\...\GameBar\AutoGameModeEnabled` 的 AND 判定 | ✅ 属实：见 Noverse 对 Win11 23H2/25H2 `BroadcastDVRComponent::EvaluateAppForGameMode` 的逆向记录；`HKCU\...\GameBar\AllowAutoGameMode` 为旧 Win10 用户键 |
+| 支持 NVIDIA Reflex 的游戏在 `G-SYNC + V-Sync + Reflex` 下自动限帧，无需手动 `-3 FPS` | ✅ 属实：Blur Busters 论坛 2026 年讨论明确 Reflex 自动将帧率压在刷新率以下 |
 
 **参考来源：**
 
@@ -171,6 +190,11 @@ G-SYNC 消除画面撕裂的前提是**帧数始终处于 G-SYNC 范围内（低
 - [Blur Busters — G-SYNC 101：输入延迟测试与推荐设置](https://blurbusters.com/gsync/gsync101-input-lag-tests-and-settings/)
 - [Blur Busters 论坛 — 帧数上限设低于刷新率 3 帧的原因](https://forums.blurbusters.com/viewtopic.php?t=7288)
 - [Blur Busters 论坛 — Low Latency Mode 实测讨论](https://forums.blurbusters.com/viewtopic.php?t=7317)
+- [Blur Busters 论坛 — Windows 10/11 Variable Refresh Rate 开关讨论](https://forums.blurbusters.com/viewtopic.php?t=11937)
+- [Blur Busters 论坛 — G-SYNC / V-Sync / Reflex 较新建议讨论](https://forums.blurbusters.com/viewtopic.php?t=15267)
+- [Microsoft Support — Optimizations for windowed games in Windows 11](https://support.microsoft.com/en-us/windows/hardware/display-graphics/optimizations-for-windowed-games-in-windows-11)
+- [ElevenForum — Enable or Disable Variable Refresh Rate for Games in Windows 11](https://www.elevenforum.com/t/enable-or-disable-variable-refresh-rate-for-games-in-windows-11.12052/)
+- [Noverse — Windows 11 Game Mode 逆向文档](https://noverse.dev/docs/win-config/system/game-mode/)
 - [NVIDIA 官方 — G-SYNC Compatible 与 VESA VRR 设置说明](https://www.nvidia.com/content/Control-Panel-Help/vLatest/en-us/mergedProjects/nvdsp/To_use_variable_refresh_rates.htm)
 - [Guru3D — Ultra Low Latency Mode 各档位原理与利弊](https://forums.guru3d.com/threads/new-ultra-low-latency-mode-from-nvidia-in-new-drivers-pros-and-cons.428179/)
 - [NVIDIA 官方 — G-SYNC 技术页](https://www.nvidia.com/en-us/geforce/products/g-sync-monitors/)

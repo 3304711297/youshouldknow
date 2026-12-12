@@ -107,7 +107,7 @@ tweak_module: []
 | CORE-007 | PriorityControl | `Win32PrioritySeparation` | DWORD `38/0x26` | `:796` | `Verify-RegDword:813`；无快照 |
 | CORE-008 | GraphicsDrivers | `HwSchMode` | DWORD `2` | `:798` | `Verify-RegDword:814`；无快照，需重启 |
 | CORE-009 | Tasks\Games | 七个值 | DWORD/SZ，见 CPU-005 | `:800-807` | 无逐项回读/快照 |
-| CORE-010 | `HKCU\Software\Microsoft\GameBar` | `AutoGameModeEnabled`、`AllowAutoGameMode` | DWORD `0` | `:809-810` | 实际是关闭自动 Game Mode；无回读/快照 |
+| CORE-010 | `HKCU\Software\Microsoft\GameBar` | `AutoGameModeEnabled`、`AllowAutoGameMode` | DWORD `0` | `:809-810` | 实际是关闭自动 Game Mode（无回读/快照）。注：Win11 实际判定读取 `HKLM\Software\Policies\Microsoft\Windows\GameDVR\AllowAutoGameMode` 与 `HKCU\...\GameBar\AutoGameModeEnabled` 的 AND；`HKCU\...\GameBar\AllowAutoGameMode` 为旧 Win10 键，单独设 `0` 不影响现代 Win11 判定 |
 
 ### CORE-011 至 CORE-013：系统行为子项
 
