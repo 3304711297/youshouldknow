@@ -13,7 +13,7 @@ tweak_module: []
 >
 > **适用场景**：NVIDIA 控制面板（经典控制面板，非英伟达 App）的 3D 设置、显示设置（更改分辨率 / 桌面缩放 / G-SYNC）、视频颜色三部分的推荐配置。全部以文字清单呈现，照表逐项设置即可。
 >
-> 设置项均真实存在；推荐值属社区主流的「画质 / 延迟 / 性能」取向，非唯一正确答案。其中「缩放模式」一项按作者勘误修正为**纵横比**（早期版本截图有误），文中有标注。
+> 设置项均真实存在；推荐值属社区主流的「画质 / 延迟 / 性能」取向，非唯一正确答案。其中「缩放模式」一项按作者勘误修正为**纵横比**（早期版本截图有误），文中有标注；无经典控制面板或需改驱动隐藏项时，可对照 [Profile Inspector 深度调校](./NVIDIA进阶优化-ProfileInspector深度调校.md)。
 
 ---
 
@@ -33,19 +33,19 @@ tweak_module: []
 | 4 | DSR - 因数 | Off | — |
 | 5 | OpenGL GDI 兼容性 | 默认 | — |
 | 6 | OpenGL 渲染 GPU | **本机最强 GPU**（笔记本选独显） | 混合显卡平台上「自动选择」可能把 OpenGL 任务路由到核显，显式指定独显更稳妥 |
-| 7 | Vulkan / OpenGL 现行方法 | 优先本机（按需，见下注） | 「优先在 DXGI 交换链上分层」会把 Vulkan/OpenGL 程序当作 DX11/12 运行，走 Windows 全屏优化路径——好处是切回桌面不黑屏，坏处是失去真正的全屏独占；「优先本机」则是真全屏独占。按「独占性能」还是「切换体验」自行取舍 |
+| 7 | Vulkan / OpenGL 现行方法 | **自动**（默认，按需选） | **驱动默认实为「自动（`Auto`）」而非「优先本机」**。「优先在 DXGI 交换链上分层」可让 Vulkan/OpenGL 在 Win11 上支持 Auto HDR、VRR 及无黑屏切窗；「优先本机」走原生呈现路径。无特殊兼容需求推荐保持「自动」，单游戏再按需指定分层或原生 |
 | 8 | 三重缓冲 | 关闭 | — |
 | 9 | 低延时模式 | **开** | 选项实际只有**关 / 开 / 超高**三档。全局选「开」（渲染队列压至 1 帧，无副作用）；「超高」逐帧即时提交、延迟最低但可能损失少量帧数，且 GPU 未跑满时收益甚微甚至略增延迟——仅 GPU 满载的竞技场景值得开。支持 Reflex 的游戏以游戏内 Reflex 开关为准，此项对其不起作用 |
 | 10 | 各向异性过滤 | 应用程序控制 | 在游戏内调，建议不低于 8x |
 | 11 | 后台应用程序最大帧速率 | 关 | — |
 | 12 | 垂直同步 | **关**（前提：G-SYNC 已开启） | 防撕裂交给 G-SYNC，强制开垂直同步反而在帧数顶到刷新率时引入延迟。机制说明：①全局设「关/开」都会覆盖游戏内的垂直同步开关（游戏里开/关不再生效），此为预期行为；②不开 G-SYNC 的普通屏则建议改回「使用 3D 应用程序设置」，把控制权交给游戏；③新电脑或未设置过时此项可能为**空白**，需手动设置 |
 | 13 | 多帧采样 AA（MFAA） | 关 | — |
-| 14 | 平滑处理 - 模式 / 设置 / 灰度纠正 | 应用程序控制的（或关） | 反锯齿系列子项 |
+| 14 | 平滑处理 - 模式 / 设置 / 灰度纠正 | 应用程序控制的（灰度纠正默认开） | 现代游戏多用引擎自带 TAA / DLAA，前两项由程序控制即可。「灰度纠正」（Gamma correction，Fermi+ 默认开）**仅作用于 OpenGL 与传统硬件 MSAA 边缘的线性空间混合**，不会修改显示器 Gamma 或现代 HDR 游戏色彩配置；若 **OpenGL 游戏开光影（如《我的世界》Java 版）遇到纹理边界异常**，可在对应程序单独关闭 |
 | 15 | 最大帧速率 | 关 | — |
 | 16 | 环境光吸收 | 关 | — |
 | 17 | 电源管理模式 | 最高性能优先 | 笔记本见下方「重要提示」 |
 | 18 | 监视器技术 | G-SYNC | 不支持的屏选「固定刷新率」；对延迟有极致要求的也可选「固定刷新」——G-SYNC 会略增延迟，但显著减少画面撕裂。FreeSync / Adaptive-Sync 屏经 G-SYNC Compatible 机制同样适用（见 2.3 节说明） |
-| 19 | 着色器缓存大小 | 无限制（或 10GB/100GB） | **强烈建议手动调大，避免使用「驱动默认」**：默认上限通常仅 1~4GB（早期驱动甚至仅 128MB~512MB）。现代大型游戏（尤其是含 DXVK/VKD3D 转译或虚幻引擎着色器密集型游戏）单款即可产生 2~4GB 缓存。一旦缓存超出上限，NVIDIA 驱动会遵循 LRU 规则**静默驱逐淘汰较早的着色器文件**，导致再次进入游戏或切换地图时被迫重新编译，引发隐蔽的周期性突发掉帧（Shader Eviction Stutter）；设为「无限制」或「10GB/100GB」（视 C 盘剩余空间而定）可彻底杜绝这一反复卡顿源 |
+| 19 | 着色器缓存大小 | 驱动程序默认（`16GB`）或 `10GB`/`100GB`/`无限制` | **更正过时认知：现代驱动（R495+）的「驱动程序默认」上限已是 `16 GB`（`0x4000`）**，不再是早年传言的 1~4 GB（128~512MB 更属远古时代）。设为「无限制」时需注意：**常规覆盖升级驱动与 Windows 磁盘清理均不会清空 `DXCache`**（仅 DDU 清理或手动删目录才重置）；小容量 `C:` 盘且不用 DDU 重装者建议保持 `16GB` 默认或适配余量的固定上限，明确定期用 DDU 清缓存的用户才适合开「无限制」 |
 | 20 | 三线性优化 / 各向异性采样优化 | 关 | 两项是「降采样精度换帧数」的优化：开启会轻微降低三线性 / 各向异性过滤效果。关闭 = 完整采样精度（画质取向），性能代价极小；追求极限帧数的低端卡可开 |
 | 21 | 负 LOD 偏移 | 锁定 | 「允许」= 应用可指定负偏移使纹理更锐利，但可能带来闪烁 / 摩尔纹（DLSS 等时间性放大下更明显）；「锁定」= 禁止负偏移，纹理锐度由 AF 正常提供、画面更稳。少数依赖负偏移锐化的老游戏（Doom 3 时代）可按需改「允许」 |
 | 22 | 纹理过滤 - 质量 | 质量 | 一站式控制纹理过滤的采样策略，档位从低到高：高性能 → 性能 → **质量** → 高质量。「质量」是画质与性能的主流平衡点；「高质量」强制全程完全三线性，画质提升属边际、开销更大。注意：此项会覆盖 #20 那两项优化的独立开关效果 |
@@ -154,11 +154,12 @@ G-SYNC 消除画面撕裂的前提是**帧数始终处于 G-SYNC 范围内（低
 | --- | --- |
 | 上述设置项均存在于 NVIDIA 控制面板 | ✅ 属实：均为控制面板「管理 3D 设置 / 显示 / 视频」中的真实选项（详见官方控制面板帮助） |
 | 低延时模式 / 电源管理模式 / G-SYNC / 着色器缓存等推荐值 | 💡 社区主流取向（延迟 / 性能 / 画质权衡），非官方规定；逐项按需取舍 |
-| 着色器缓存设为无限制/10GB+ 可防驱逐卡顿 | ✅ 属实：NVIDIA 驱动默认配额超限后会遵循 LRU 机制淘汰旧着色器，再次运行游戏引发重编译与帧时间尖峰 |
+| 着色器缓存设为固定较大上限或无限制可防驱逐卡顿；现代驱动默认已为 16 GB | ✅ 2026-12 复核更新：驱动超限确会按 LRU 淘汰旧着色器；但依据 `NvApiDriverSettings.h` 与 NVIDIA KB `#5735`，现代驱动 `Driver Default` 已提升至 `16 GB`（`0x4000`），不再是 1~4 GB，且常规驱动覆盖安装不清理 `DXCache`，无 DDU 习惯的小系统盘应避免选无限制 |
 | 缩放模式应为「纵横比」 | ✅ 作者勘误：早期截图版本此处的选择有误；完整规则为——纵横比一致时选纵横比+显示器缩放，不一致时选全屏+GPU 缩放+勾选覆盖（补充后与社区通用指南一致） |
 | 显示器缩放延迟低于 GPU 缩放；高刷屏 / 低端卡选显示器 | 💡 社区通用建议：显示器端缩放不占 GPU 资源，逻辑成立 |
 | G-SYNC 略增延迟但减少撕裂；极致延迟可选固定刷新 | ✅ 属实：VRR 同步机制以少量延迟换取无撕裂，与 Blur Busters 等权威测试结论一致 |
-| 「优先在 DXGI 交换链上分层」= Vulkan/OpenGL 走 Windows 全屏优化路径，切桌面不黑屏但失去全屏独占 | ✅ 属实：该选项语义与 Windows 全屏优化（DXGI 翻转模型分层）机制描述准确 |
+| 「优先在 DXGI 交换链上分层」与 `Vulkan / OpenGL 现行方法` 默认值 | ✅ 2026-12 复核补充：`NvApiDriverSettings.h` 确认 `OGL_CPL_PREFER_DXPRESENT_DEFAULT` 为 `Auto (2)`（非 `0` 优先本机）；开启 DXGI 交换链分层有利于 Win11 Auto HDR 与无边框切换（详见 NPI 设置对照与窗口化优化） |
+| 「灰度纠正（Gamma correction）」仅管 OpenGL / 传统 MSAA 线性混合，不改现代 HDR 游戏调色 | ✅ 属实：NVIDIA 官方 3D 设置参考与 iTechGuides 文档均标明该项面向 OpenGL 边缘色彩与质量 |
 | 动态范围「完全」= 0-255 全范围输出，「有限」= 16-235 | ✅ 属实：NVIDIA 输出范围标准定义；笔记本屏为全范围设备，选完全避免发灰 |
 | 更改分辨率页：输出颜色格式 RGB、颜色深度最高有效值、动态范围完全 | ✅ 设置项真实存在；RGB + 全范围为 PC 显示器标准输出组合，10bpc 按屏 / 线材支持取舍 |
 | G-SYNC 设置页：启用 G-SYNC，可选全屏模式或窗口和全屏模式 | ✅ 属实：控制面板「设置 G-SYNC」页的真实选项 |
@@ -198,4 +199,8 @@ G-SYNC 消除画面撕裂的前提是**帧数始终处于 G-SYNC 范围内（低
 - [NVIDIA 官方 — G-SYNC Compatible 与 VESA VRR 设置说明](https://www.nvidia.com/content/Control-Panel-Help/vLatest/en-us/mergedProjects/nvdsp/To_use_variable_refresh_rates.htm)
 - [Guru3D — Ultra Low Latency Mode 各档位原理与利弊](https://forums.guru3d.com/threads/new-ultra-low-latency-mode-from-nvidia-in-new-drivers-pros-and-cons.428179/)
 - [NVIDIA 官方 — G-SYNC 技术页](https://www.nvidia.com/en-us/geforce/products/g-sync-monitors/)
-- 本系列第（一）篇：ReBAR 强制开启 · 第（二）篇：App 设置与超频（见本目录）
+- [NVIDIA 官方 — KB #5735：Deleting NVIDIA Shader Cache files（默认 16 GB）](https://nvidia.custhelp.com/app/answers/detail/a_id/5735/~/deleting-nvidia-shader-cache-files)
+- [NVIDIA / nvapi — `NvApiDriverSettings.h`（驱动默认枚举真源）](https://github.com/NVIDIA/nvapi/blob/main/NvApiDriverSettings.h)
+- [NVProfileInspector.com — 控制面板与 NPI 全设置对照](https://nvprofileinspector.com/nvidia-control-panel/)
+- [iTechGuides — Nvidia Anti Aliasing Gamma Correction: On or Off?](https://www.itechguides.com/nvidia-anti-aliasing-gamma-correction-what-it-does-and-whether-to-enable-it/)
+- 本系列第（一）篇：ReBAR 强制开启 · 第（二）篇：App 设置与超频 · 第（五）篇：Profile Inspector 深度调校（见本目录）
