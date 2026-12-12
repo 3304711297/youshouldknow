@@ -3839,6 +3839,8 @@
       
         
       
+        
+      
     
     
     
@@ -3966,6 +3968,34 @@
     
   
     NVIDIA 进阶优化 - App 设置与超频
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E6%98%BE%E5%8D%A1%E4%BC%98%E5%8C%96/NVIDIA%E8%BF%9B%E9%98%B6%E4%BC%98%E5%8C%96-ProfileInspector%E6%B7%B1%E5%BA%A6%E8%B0%83%E6%A0%A1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NVIDIA 进阶优化 - Profile Inspector 深度调校
   
 
     
@@ -6798,9 +6828,9 @@
 <li>引导模式：CSM 必须关闭，GPT 分区 + 纯 UEFI 启动；</li>
 <li>BIOS 设置顺位：先开启 Above 4G Decoding，随后将出现的 Resizable BAR 设为 Auto 或 Enabled。</li>
 <li><strong>验证机制（“四灯”完整验证法，避免 Enabled 假象）</strong>：</li>
-<li><strong>第一灯（驱动面板）</strong>：NVIDIA 控制面板「系统信息」中 <code>可重设大小的基底位</code> 显示为 <code>是</code>；AMD 驱动中心「显存直通达 / SAM」显示为开启；</li>
+<li><strong>第一灯（驱动面板 / CLI 兜底）</strong>：NVIDIA 控制面板「系统信息」中 <code>可重设大小的基底位</code> 显示为 <code>是</code>；AMD 驱动中心「显存直通达 / SAM」显示为开启。注意自 <strong>2026 年 5 月</strong>起新 NVIDIA 驱动不再自带控制面板，且部分笔记本会因 <code>NVCPLAPI_SETTING_IS_RESIZABLE_BAR</code> 返回 <code>result:5</code> 而<strong>整行缺失</strong>（并非 <code>否</code>），此时直接看第三灯或执行 <code>nvidia-smi -q -d MEMORY</code>；</li>
 <li><strong>第二灯（GPU-Z 状态）</strong>：GPU-Z 主界面右下角 <code>Resizable BAR</code> 参数列显示为 <code>Enabled</code>；</li>
-<li><strong>第三灯（窗口大小拉满，最关键排查点）</strong>：切到 GPU-Z「Advanced」标签页选择 <code>PCIe Resizable BAR</code>（或在设备管理器显卡属性中查看资源内存范围 <code>Memory Range</code>）——<strong>显存窗口大小必须接近物理显存容量</strong>（例如 8GB 显卡约为 8192MB，16GB 显卡约为 16384MB）。若出现 <strong><code>Enabled + 256 MB</code></strong>，说明系统能力位虽开，但底层显存大窗并未真正拉满（常见于驱动过旧、VBIOS 未激活大窗口或看成了核显节点）；</li>
+<li><strong>第三灯（窗口大小拉满，最关键排查点）</strong>：切到 GPU-Z「Advanced」标签页选择 <code>PCIe Resizable BAR</code>、在设备管理器显卡属性查看资源内存范围 <code>Memory Range</code>，或对 NVIDIA 显卡运行 <code>nvidia-smi -q -d MEMORY</code> 检查 <code>BAR1 Memory Usage -&gt; Total</code>——<strong>显存窗口大小必须接近物理显存容量</strong>（例如 8GB 显卡约为 <code>8192 MiB/MB</code>，16GB 显卡约为 <code>16384 MiB/MB</code>）。若出现 <strong><code>Enabled + 256 MB/MiB</code></strong>，说明系统能力位虽开，但底层显存大窗并未真正拉满（常见于驱动过旧、VBIOS 未激活大窗口或看成了核显节点）；</li>
 <li><strong>第四灯（游戏实测对照）</strong>：对比开启前后的 1% Low 帧。</li>
 </ul>
 <h2 id="_1">实测收益与平台差异<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
@@ -6827,7 +6857,7 @@
 <li><a href="https://www.bilibili.com/video/BV1drY86aEzY/">电脑 BIOS 选项全科普 EP17/Resizable BAR【暮里学姐】（重制版，BV1drY86aEzY）</a></li>
 <li><a href="https://www.bilibili.com/video/BV1LFEt6QE4e/">电脑 BIOS 选项全科普 EP07/Above 4G【暮里学姐】（旧版，BV1LFEt6QE4e，已由重制版 EP16 替代）</a></li>
 <li><a href="https://www.bilibili.com/video/BV11tEu6SEKX/">电脑 BIOS 选项全科普 EP08/Resizable BAR【暮里学姐】（旧版，BV11tEu6SEKX，已由重制版 EP17 替代）</a></li>
-<li>联动篇目：<a href="../UEFI-Legacy-CSM%E4%B8%8E%E5%88%86%E5%8C%BA%E8%A1%A8/">UEFI、Legacy 与 CSM 兼容支持模块</a>、<a href="../NVMe%E8%AF%86%E5%88%AB%E5%85%A8%E9%93%BE%E8%B7%AF%E4%B8%8E%E6%95%85%E9%9A%9C%E6%8E%92%E6%9F%A5/">NVMe 识别全链路与故障排查</a>、<a href="../M2%E9%80%9A%E9%81%93%E5%88%86%E9%85%8D%E4%B8%8E%E6%98%BE%E5%8D%A1PCIe%E9%99%8D%E9%80%9F/">M.2 通道分配与显卡 PCIe 降速</a></li>
+<li>联动篇目：<a href="../UEFI-Legacy-CSM%E4%B8%8E%E5%88%86%E5%8C%BA%E8%A1%A8/">UEFI、Legacy 与 CSM 兼容支持模块</a>、<a href="../NVMe%E8%AF%86%E5%88%AB%E5%85%A8%E9%93%BE%E8%B7%AF%E4%B8%8E%E6%95%85%E9%9A%9C%E6%8E%92%E6%9F%A5/">NVMe 识别全链路与故障排查</a>、<a href="../M2%E9%80%9A%E9%81%93%E5%88%86%E9%85%8D%E4%B8%8E%E6%98%BE%E5%8D%A1PCIe%E9%99%8D%E9%80%9F/">M.2 通道分配与显卡 PCIe 降速</a>、<a href="../../%E6%98%BE%E5%8D%A1%E4%BC%98%E5%8C%96/NVIDIA%E8%BF%9B%E9%98%B6%E4%BC%98%E5%8C%96-ReBAR%E5%BC%BA%E5%88%B6%E5%BC%80%E5%90%AF/">NVIDIA 进阶优化 - ReBAR 强制开启</a></li>
 </ul>
 
 
@@ -6851,7 +6881,7 @@
     <span class="md-icon" title="最后更新">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年9月14日 09:03:21 UTC">2026年9月14日</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月12日 05:40:54 UTC">2026年12月12日</span>
   </span>
 
     

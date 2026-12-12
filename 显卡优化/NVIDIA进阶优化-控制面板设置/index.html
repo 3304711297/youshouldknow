@@ -3736,6 +3736,8 @@
       
         
       
+        
+      
     
     
     
@@ -3994,6 +3996,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#windows-11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Windows 11 系统级配套开关辨析（易混淆项）
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -4050,6 +4063,34 @@
     
   
     NVIDIA 进阶优化 - App 设置与超频
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../NVIDIA%E8%BF%9B%E9%98%B6%E4%BC%98%E5%8C%96-ProfileInspector%E6%B7%B1%E5%BA%A6%E8%B0%83%E6%A0%A1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NVIDIA 进阶优化 - Profile Inspector 深度调校
   
 
     
@@ -6857,6 +6898,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#windows-11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Windows 11 系统级配套开关辨析（易混淆项）
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -6930,7 +6982,7 @@
 <blockquote>
 <p><strong>分类</strong>：显卡优化 · NVIDIA</p>
 <p><strong>适用场景</strong>：NVIDIA 控制面板（经典控制面板，非英伟达 App）的 3D 设置、显示设置（更改分辨率 / 桌面缩放 / G-SYNC）、视频颜色三部分的推荐配置。全部以文字清单呈现，照表逐项设置即可。</p>
-<p>设置项均真实存在；推荐值属社区主流的「画质 / 延迟 / 性能」取向，非唯一正确答案。其中「缩放模式」一项按作者勘误修正为<strong>纵横比</strong>（早期版本截图有误），文中有标注。</p>
+<p>设置项均真实存在；推荐值属社区主流的「画质 / 延迟 / 性能」取向，非唯一正确答案。其中「缩放模式」一项按作者勘误修正为<strong>纵横比</strong>（早期版本截图有误），文中有标注；无经典控制面板或需改驱动隐藏项时，可对照 <a href="../NVIDIA%E8%BF%9B%E9%98%B6%E4%BC%98%E5%8C%96-ProfileInspector%E6%B7%B1%E5%BA%A6%E8%B0%83%E6%A0%A1/">Profile Inspector 深度调校</a>。</p>
 </blockquote>
 <hr />
 <h2 id="3d">一、3D 设置<a class="headerlink" href="#3d" title="Permanent link">&para;</a></h2>
@@ -6986,8 +7038,8 @@
 <tr>
 <td>7</td>
 <td>Vulkan / OpenGL 现行方法</td>
-<td>优先本机（按需，见下注）</td>
-<td>「优先在 DXGI 交换链上分层」会把 Vulkan/OpenGL 程序当作 DX11/12 运行，走 Windows 全屏优化路径——好处是切回桌面不黑屏，坏处是失去真正的全屏独占；「优先本机」则是真全屏独占。按「独占性能」还是「切换体验」自行取舍</td>
+<td><strong>自动</strong>（默认，按需选）</td>
+<td><strong>驱动默认实为「自动（<code>Auto</code>）」而非「优先本机」</strong>。「优先在 DXGI 交换链上分层」可让 Vulkan/OpenGL 在 Win11 上支持 Auto HDR、VRR 及无黑屏切窗；「优先本机」走原生呈现路径。无特殊兼容需求推荐保持「自动」，单游戏再按需指定分层或原生</td>
 </tr>
 <tr>
 <td>8</td>
@@ -7028,8 +7080,8 @@
 <tr>
 <td>14</td>
 <td>平滑处理 - 模式 / 设置 / 灰度纠正</td>
-<td>应用程序控制的（或关）</td>
-<td>反锯齿系列子项</td>
+<td>应用程序控制的（灰度纠正默认开）</td>
+<td>现代游戏多用引擎自带 TAA / DLAA，前两项由程序控制即可。「灰度纠正」（Gamma correction，Fermi+ 默认开）<strong>仅作用于 OpenGL 与传统硬件 MSAA 边缘的线性空间混合</strong>，不会修改显示器 Gamma 或现代 HDR 游戏色彩配置；若 <strong>OpenGL 游戏开光影（如《我的世界》Java 版）遇到纹理边界异常</strong>，可在对应程序单独关闭</td>
 </tr>
 <tr>
 <td>15</td>
@@ -7058,8 +7110,8 @@
 <tr>
 <td>19</td>
 <td>着色器缓存大小</td>
-<td>无限制（或 10GB/100GB）</td>
-<td><strong>强烈建议手动调大，避免使用「驱动默认」</strong>：默认上限通常仅 1~4GB（早期驱动甚至仅 128MB~512MB）。现代大型游戏（尤其是含 DXVK/VKD3D 转译或虚幻引擎着色器密集型游戏）单款即可产生 2~4GB 缓存。一旦缓存超出上限，NVIDIA 驱动会遵循 LRU 规则<strong>静默驱逐淘汰较早的着色器文件</strong>，导致再次进入游戏或切换地图时被迫重新编译，引发隐蔽的周期性突发掉帧（Shader Eviction Stutter）；设为「无限制」或「10GB/100GB」（视 C 盘剩余空间而定）可彻底杜绝这一反复卡顿源</td>
+<td>驱动程序默认（<code>16GB</code>）或 <code>10GB</code>/<code>100GB</code>/<code>无限制</code></td>
+<td><strong>更正过时认知：现代驱动（R495+）的「驱动程序默认」上限已是 <code>16 GB</code>（<code>0x4000</code>）</strong>，不再是早年传言的 1~4 GB（128~512MB 更属远古时代）。设为「无限制」时需注意：<strong>常规覆盖升级驱动与 Windows 磁盘清理均不会清空 <code>DXCache</code></strong>（仅 DDU 清理或手动删目录才重置）；小容量 <code>C:</code> 盘且不用 DDU 重装者建议保持 <code>16GB</code> 默认或适配余量的固定上限，明确定期用 DDU 清缓存的用户才适合开「无限制」</td>
 </tr>
 <tr>
 <td>20</td>
@@ -7198,11 +7250,50 @@
 <h4 id="_2">防撕裂什么情况下不生效（重点）<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h4>
 <p>G-SYNC 消除画面撕裂的前提是<strong>帧数始终处于 G-SYNC 范围内（低于显示器最大刷新率）</strong>。一旦帧数超过最大刷新率，G-SYNC 即失效——画面重新撕裂（垂直同步关时），或退回普通垂直同步引入缓冲延迟（垂直同步开时）。</p>
 <p><strong>对策：把帧数上限设在略低于最大刷新率的位置</strong>——建议低于刷新率 2～3 帧：144Hz 显示器设 <strong>141～142</strong>、165Hz 设 <strong>162～163</strong>，以此类推。上限设置位置任选其一：游戏内帧数上限 / NVIDIA 控制面板「最大帧速率」（RTSS 亦可）。这是 Blur Busters（G-SYNC 101 系列）给出的标准做法，确保帧数永远不会冲出 G-SYNC 范围。</p>
+<blockquote>
+<p><strong>Reflex 补充</strong>：对于支持 <strong>NVIDIA Reflex</strong> 的游戏，开启 <code>G-SYNC + V-Sync（优先游戏内）+ Reflex</code> 后，Reflex 会自动将帧率限制在刷新率以下，<strong>无需</strong>再手动 <code>-3 FPS</code>；不支持 Reflex 的游戏再使用上述手动限帧。</p>
+</blockquote>
 <h4 id="_3">刷新率设置方法<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h4>
 <ol>
 <li><strong>Windows 设置</strong> → 系统 → 屏幕 → <strong>高级显示设置</strong> → 「选择刷新率」，把刷新率设为显示器支持的<strong>最大值</strong>（如 144Hz）；</li>
 <li>若列表中没有目标刷新率：NVIDIA 控制面板 → <strong>更改分辨率</strong> → 自定义分辨率，手动创建对应刷新率的模式。</li>
 </ol>
+<h4 id="windows-11">Windows 11 系统级配套开关辨析（易混淆项）<a class="headerlink" href="#windows-11" title="Permanent link">&para;</a></h4>
+<p>路径：<code>设置 → 系统 → 显示 → 图形</code>（对应注册表 <code>HKCU\Software\Microsoft\DirectX\UserGpuPreferences\DirectXUserGlobalSettings</code>）：</p>
+<table>
+<thead>
+<tr>
+<th>设置项</th>
+<th>注册表键</th>
+<th>推荐值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>窗口化游戏优化</strong></td>
+<td><code>SwapEffectUpgradeEnable</code></td>
+<td><strong>开 (<code>1</code>)</strong></td>
+<td>将 DX10/DX11 窗口与无边框游戏从旧 <code>bitblt</code> 升级到 Flip 模型，降低延迟并支持 VRR / Auto HDR</td>
+</tr>
+<tr>
+<td><strong>硬件加速 GPU 计划 (HAGS)</strong></td>
+<td><code>HKLM\...\GraphicsDrivers\HwSchMode</code></td>
+<td><strong>开 (<code>2</code>)</strong></td>
+<td>降低 CPU 调度开销；RTX 40 系及以上启用 DLSS 帧生成必开</td>
+</tr>
+<tr>
+<td><strong>系统级「可变刷新率 (VRR)」</strong></td>
+<td><code>VRROptimizeEnable</code></td>
+<td><strong>默认关 (<code>0</code>)</strong></td>
+<td><strong>不是</strong>开启 G-SYNC Compatible 的前提。它只负责尝试给不原生支持 VRR 的老 DX11 全屏 / 旧 <code>bitblt</code> 游戏补触发 VRR；常开可能让同样走 <code>bitblt</code> 的桌面程序（Chrome、Steam、Discord、Windows Terminal 等）误触发 VRR 导致闪烁或卡顿。仅在遇到特定老游戏确认 G-SYNC 不生效时临时开启</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>游戏模式注册表辨析（Win11）</strong>：实际决定游戏模式是否生效的是下面两项的 <strong>AND</strong>（参考 Windows 11 <code>BroadcastDVRComponent::EvaluateAppForGameMode</code> 逻辑）：① <code>HKLM\Software\Policies\Microsoft\Windows\GameDVR\AllowAutoGameMode</code>（缺失或 <code>1</code> 为允许）② <code>HKCU\Software\Microsoft\GameBar\AutoGameModeEnabled</code>（缺失或 <code>1</code> 为开启）。而 <code>HKCU\Software\Microsoft\GameBar\AllowAutoGameMode</code> 是早期 Windows 10 留下的旧用户键，现代 Windows 11 判定不读它，不必因该键为 <code>0</code> 误判为「半开」。</p>
+<p><strong>MPO 说明</strong>：<code>OverlayTestMode=5</code>（禁用多平面叠加）仅作为排障闪烁/黑屏的手段保留；若未遇到此类问题，建议保持 Windows 默认。详见 <a href="../../GPU%E4%B8%8E%E6%98%BE%E7%A4%BA/Windows%E5%9B%BE%E5%BD%A2%E7%AE%A1%E7%BA%BF%E4%B8%8E%E5%B8%A7%E6%97%B6%E9%97%B4/">Windows 图形管线与帧时间</a>。</p>
+</blockquote>
 <h2 id="_4">三、视频：调整视频颜色设置<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
 <p>按<strong>是否外接显示器</strong>分两种情况：</p>
 <p><strong>情况 1：外接了显示器</strong></p>
@@ -7238,8 +7329,8 @@
 <td>💡 社区主流取向（延迟 / 性能 / 画质权衡），非官方规定；逐项按需取舍</td>
 </tr>
 <tr>
-<td>着色器缓存设为无限制/10GB+ 可防驱逐卡顿</td>
-<td>✅ 属实：NVIDIA 驱动默认配额超限后会遵循 LRU 机制淘汰旧着色器，再次运行游戏引发重编译与帧时间尖峰</td>
+<td>着色器缓存设为固定较大上限或无限制可防驱逐卡顿；现代驱动默认已为 16 GB</td>
+<td>✅ 2026-12 复核更新：驱动超限确会按 LRU 淘汰旧着色器；但依据 <code>NvApiDriverSettings.h</code> 与 NVIDIA KB <code>#5735</code>，现代驱动 <code>Driver Default</code> 已提升至 <code>16 GB</code>（<code>0x4000</code>），不再是 1~4 GB，且常规驱动覆盖安装不清理 <code>DXCache</code>，无 DDU 习惯的小系统盘应避免选无限制</td>
 </tr>
 <tr>
 <td>缩放模式应为「纵横比」</td>
@@ -7254,8 +7345,12 @@
 <td>✅ 属实：VRR 同步机制以少量延迟换取无撕裂，与 Blur Busters 等权威测试结论一致</td>
 </tr>
 <tr>
-<td>「优先在 DXGI 交换链上分层」= Vulkan/OpenGL 走 Windows 全屏优化路径，切桌面不黑屏但失去全屏独占</td>
-<td>✅ 属实：该选项语义与 Windows 全屏优化（DXGI 翻转模型分层）机制描述准确</td>
+<td>「优先在 DXGI 交换链上分层」与 <code>Vulkan / OpenGL 现行方法</code> 默认值</td>
+<td>✅ 2026-12 复核补充：<code>NvApiDriverSettings.h</code> 确认 <code>OGL_CPL_PREFER_DXPRESENT_DEFAULT</code> 为 <code>Auto (2)</code>（非 <code>0</code> 优先本机）；开启 DXGI 交换链分层有利于 Win11 Auto HDR 与无边框切换（详见 NPI 设置对照与窗口化优化）</td>
+</tr>
+<tr>
+<td>「灰度纠正（Gamma correction）」仅管 OpenGL / 传统 MSAA 线性混合，不改现代 HDR 游戏调色</td>
+<td>✅ 属实：NVIDIA 官方 3D 设置参考与 iTechGuides 文档均标明该项面向 OpenGL 边缘色彩与质量</td>
 </tr>
 <tr>
 <td>动态范围「完全」= 0-255 全范围输出，「有限」= 16-235</td>
@@ -7333,6 +7428,18 @@
 <td>外接显示器时视频颜色交给播放器 + 显示器 OSD</td>
 <td>💡 作者经验建议：外接显示设备（尤其电视）色彩链路以 OSD 校准为准</td>
 </tr>
+<tr>
+<td>Windows 11 系统级 <code>VRROptimizeEnable</code> 默认 <code>0</code> 且非 G-SYNC Compatible 必需；常开可能误触发 <code>bitblt</code> 桌面程序</td>
+<td>✅ 属实：ElevenForum 与 Blur Busters 论坛讨论均明确其默认关闭、仅补充老 DX11 全屏 / 旧 <code>bitblt</code> 交换链场景</td>
+</tr>
+<tr>
+<td>游戏模式在 Win11 实际由 <code>HKLM\...\Policies\Microsoft\Windows\GameDVR\AllowAutoGameMode</code> 与 <code>HKCU\...\GameBar\AutoGameModeEnabled</code> 的 AND 判定</td>
+<td>✅ 属实：见 Noverse 对 Win11 23H2/25H2 <code>BroadcastDVRComponent::EvaluateAppForGameMode</code> 的逆向记录；<code>HKCU\...\GameBar\AllowAutoGameMode</code> 为旧 Win10 用户键</td>
+</tr>
+<tr>
+<td>支持 NVIDIA Reflex 的游戏在 <code>G-SYNC + V-Sync + Reflex</code> 下自动限帧，无需手动 <code>-3 FPS</code></td>
+<td>✅ 属实：Blur Busters 论坛 2026 年讨论明确 Reflex 自动将帧率压在刷新率以下</td>
+</tr>
 </tbody>
 </table>
 <p><strong>参考来源：</strong></p>
@@ -7343,10 +7450,19 @@
 <li><a href="https://blurbusters.com/gsync/gsync101-input-lag-tests-and-settings/">Blur Busters — G-SYNC 101：输入延迟测试与推荐设置</a></li>
 <li><a href="https://forums.blurbusters.com/viewtopic.php?t=7288">Blur Busters 论坛 — 帧数上限设低于刷新率 3 帧的原因</a></li>
 <li><a href="https://forums.blurbusters.com/viewtopic.php?t=7317">Blur Busters 论坛 — Low Latency Mode 实测讨论</a></li>
+<li><a href="https://forums.blurbusters.com/viewtopic.php?t=11937">Blur Busters 论坛 — Windows 10/11 Variable Refresh Rate 开关讨论</a></li>
+<li><a href="https://forums.blurbusters.com/viewtopic.php?t=15267">Blur Busters 论坛 — G-SYNC / V-Sync / Reflex 较新建议讨论</a></li>
+<li><a href="https://support.microsoft.com/en-us/windows/hardware/display-graphics/optimizations-for-windowed-games-in-windows-11">Microsoft Support — Optimizations for windowed games in Windows 11</a></li>
+<li><a href="https://www.elevenforum.com/t/enable-or-disable-variable-refresh-rate-for-games-in-windows-11.12052/">ElevenForum — Enable or Disable Variable Refresh Rate for Games in Windows 11</a></li>
+<li><a href="https://noverse.dev/docs/win-config/system/game-mode/">Noverse — Windows 11 Game Mode 逆向文档</a></li>
 <li><a href="https://www.nvidia.com/content/Control-Panel-Help/vLatest/en-us/mergedProjects/nvdsp/To_use_variable_refresh_rates.htm">NVIDIA 官方 — G-SYNC Compatible 与 VESA VRR 设置说明</a></li>
 <li><a href="https://forums.guru3d.com/threads/new-ultra-low-latency-mode-from-nvidia-in-new-drivers-pros-and-cons.428179/">Guru3D — Ultra Low Latency Mode 各档位原理与利弊</a></li>
 <li><a href="https://www.nvidia.com/en-us/geforce/products/g-sync-monitors/">NVIDIA 官方 — G-SYNC 技术页</a></li>
-<li>本系列第（一）篇：ReBAR 强制开启 · 第（二）篇：App 设置与超频（见本目录）</li>
+<li><a href="https://nvidia.custhelp.com/app/answers/detail/a_id/5735/~/deleting-nvidia-shader-cache-files">NVIDIA 官方 — KB #5735：Deleting NVIDIA Shader Cache files（默认 16 GB）</a></li>
+<li><a href="https://github.com/NVIDIA/nvapi/blob/main/NvApiDriverSettings.h">NVIDIA / nvapi — <code>NvApiDriverSettings.h</code>（驱动默认枚举真源）</a></li>
+<li><a href="https://nvprofileinspector.com/nvidia-control-panel/">NVProfileInspector.com — 控制面板与 NPI 全设置对照</a></li>
+<li><a href="https://www.itechguides.com/nvidia-anti-aliasing-gamma-correction-what-it-does-and-whether-to-enable-it/">iTechGuides — Nvidia Anti Aliasing Gamma Correction: On or Off?</a></li>
+<li>本系列第（一）篇：ReBAR 强制开启 · 第（二）篇：App 设置与超频 · 第（五）篇：Profile Inspector 深度调校（见本目录）</li>
 </ul>
 
 
@@ -7370,7 +7486,7 @@
     <span class="md-icon" title="最后更新">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年9月14日 08:29:08 UTC">2026年9月14日</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月12日 06:56:18 UTC">2026年12月12日</span>
   </span>
 
     

@@ -1,0 +1,7474 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Windows 系统、硬件、游戏性能与日常使用知识库">
+      
+      
+      
+        <link rel="canonical" href="https://3304711297.github.io/youshouldknow/%E6%98%BE%E5%8D%A1%E4%BC%98%E5%8C%96/NVIDIA%E8%BF%9B%E9%98%B6%E4%BC%98%E5%8C%96-ProfileInspector%E6%B7%B1%E5%BA%A6%E8%B0%83%E6%A0%A1/">
+      
+      
+        <link rel="prev" href="../NVIDIA%E8%BF%9B%E9%98%B6%E4%BC%98%E5%8C%96-App%E8%AE%BE%E7%BD%AE%E4%B8%8E%E8%B6%85%E9%A2%91/">
+      
+      
+        <link rel="next" href="../DLSS%E5%B8%A7%E7%94%9F%E6%88%90%E4%BD%8E%E5%BB%B6%E6%97%B6%E6%A8%A1%E5%BC%8F%E4%B8%8E%E5%BB%B6%E8%BF%9F%E7%9A%84%E5%85%B3%E7%B3%BB/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>NVIDIA 进阶优化 - Profile Inspector 深度调校 - YouShouldKnow</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#nvidia-profile-inspector" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="../.." title="YouShouldKnow" class="md-header__button md-logo" aria-label="YouShouldKnow" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            YouShouldKnow
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              NVIDIA 进阶优化 - Profile Inspector 深度调校
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/3304711297/youshouldknow" title="前往仓库" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="标签" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  首页
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../%E9%AA%8C%E6%9C%BA%E7%9B%B8%E5%85%B3/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  验机相关
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../BIOS%E4%B8%8E%E5%9B%BA%E4%BB%B6/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  BIOS与固件
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../%E7%B3%BB%E7%BB%9F%E7%9F%A5%E8%AF%86/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  系统知识
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../CPU%E4%B8%8E%E5%BB%B6%E8%BF%9F/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  CPU与延迟
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../GPU%E4%B8%8E%E6%98%BE%E7%A4%BA/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  GPU与显示
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../%E5%86%85%E5%AD%98%E4%B8%8E%E5%AD%98%E5%82%A8/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  内存与存储
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../%E5%86%85%E5%AD%98%E8%B6%85%E9%A2%91/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  内存超频
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  显卡优化
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../%E7%AC%94%E7%94%B5%E7%9B%B8%E5%85%B3/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  笔电相关
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../%E7%B3%BB%E7%BB%9F%E8%B0%83%E4%BC%98%E4%B8%8E%E5%AE%89%E5%85%A8/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  系统调优与安全
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../%E7%BD%91%E7%BB%9C%E9%80%9A%E4%BF%A1/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  网络通信
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../%E8%BD%AF%E4%BB%B6%E6%8A%80%E5%B7%A7/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  软件技巧
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../AI%E5%B7%A5%E5%85%B7/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  AI工具
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../%E9%A1%B9%E7%9B%AE%E5%AF%BC%E8%88%AA/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  项目导航
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="YouShouldKnow" class="md-nav__button md-logo" aria-label="YouShouldKnow" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    YouShouldKnow
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/3304711297/youshouldknow" title="前往仓库" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首页
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../%E9%AA%8C%E6%9C%BA%E7%9B%B8%E5%85%B3/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    验机相关
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    验机相关
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E9%AA%8C%E6%9C%BA%E7%9B%B8%E5%85%B3/Windows%E5%AE%A1%E6%A0%B8%E6%A8%A1%E5%BC%8F_AuditMode%E4%B8%8EOOBE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Windows 审核模式 AuditMode 与 OOBE
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E9%AA%8C%E6%9C%BA%E7%9B%B8%E5%85%B3/Windows-11-%E8%B7%B3%E8%BF%87%E8%81%94%E7%BD%91%E6%BF%80%E6%B4%BB%E5%B9%B6%E5%88%9B%E5%BB%BA%E6%9C%AC%E5%9C%B0%E8%B4%A6%E6%88%B7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Windows 11 跳过联网激活并创建本地账户
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E9%AA%8C%E6%9C%BA%E7%9B%B8%E5%85%B3/Windows%E6%BF%80%E6%B4%BB%E4%B8%8E%E6%95%B0%E5%AD%97%E8%AE%B8%E5%8F%AF%E8%AF%81%E9%AA%8C%E6%9C%BA%E6%8C%87%E5%8D%97/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Windows 激活与数字许可证验机指南
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E9%AA%8C%E6%9C%BA%E7%9B%B8%E5%85%B3/%E8%A3%85%E6%9C%BA%E6%B3%95/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    装机法
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../BIOS%E4%B8%8E%E5%9B%BA%E4%BB%B6/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BIOS与固件
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    BIOS与固件
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BIOS%E4%B8%8E%E5%9B%BA%E4%BB%B6/BIOS%E9%80%89%E9%A1%B9%E7%A7%91%E6%99%AE%E7%B3%BB%E5%88%97%E6%80%BB%E8%A7%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BIOS 选项科普系列总览
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BIOS%E4%B8%8E%E5%9B%BA%E4%BB%B6/BIOS%E5%85%A5%E9%97%A8%E8%BF%9B%E5%85%A5%E9%80%80%E5%87%BA%E4%B8%8E%E6%A8%A1%E5%BC%8F%E5%88%87%E6%8D%A2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BIOS 入门：进入、退出与模式切换
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BIOS%E4%B8%8E%E5%9B%BA%E4%BB%B6/BIOS%E6%81%A2%E5%A4%8D%E9%BB%98%E8%AE%A4%E8%AE%BE%E7%BD%AE%E7%9A%84%E4%B8%89%E7%A7%8D%E6%96%B9%E6%B3%95/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BIOS 恢复默认设置的三种方法
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BIOS%E4%B8%8E%E5%9B%BA%E4%BB%B6/%E5%90%AF%E5%8A%A8%E9%A1%BA%E5%BA%8F%E4%B8%8EBootOverride/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    启动顺序与 Boot Override
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BIOS%E4%B8%8E%E5%9B%BA%E4%BB%B6/UEFI-Legacy-CSM%E4%B8%8E%E5%88%86%E5%8C%BA%E8%A1%A8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UEFI、Legacy 与 CSM 兼容支持模块
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BIOS%E4%B8%8E%E5%9B%BA%E4%BB%B6/SecureBoot%E5%AE%89%E5%85%A8%E5%90%AF%E5%8A%A8%E4%B8%8E%E5%AF%86%E9%92%A5%E7%AE%A1%E7%90%86/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Secure Boot 安全启动与密钥管理
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BIOS%E4%B8%8E%E5%9B%BA%E4%BB%B6/TPM-PTT-fTPM%E4%B8%8E%E6%B8%85%E9%99%A4%E9%A3%8E%E9%99%A9/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TPM/PTT/fTPM 与清除风险
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BIOS%E4%B8%8E%E5%9B%BA%E4%BB%B6/FastBoot%E5%BF%AB%E9%80%9F%E5%90%AF%E5%8A%A8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    快速启动 Fast Boot
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BIOS%E4%B8%8E%E5%9B%BA%E4%BB%B6/Above4G%E8%A7%A3%E7%A0%81%E4%B8%8EResizableBAR/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Above 4G 解码与 Resizable BAR
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BIOS%E4%B8%8E%E5%9B%BA%E4%BB%B6/%E9%A3%8E%E6%89%87%E8%B0%83%E9%80%9FPWM-DC%E4%B8%8E%E9%A3%8E%E6%89%87%E6%9B%B2%E7%BA%BF/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    风扇调速 PWM/DC 与风扇曲线
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BIOS%E4%B8%8E%E5%9B%BA%E4%BB%B6/%E6%98%BE%E7%A4%BA%E8%BE%93%E5%87%BA%E4%BC%98%E5%85%88%E7%BA%A7%E4%B8%8E%E6%A0%B8%E6%98%BE%E8%B0%83%E7%94%A8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    显示输出优先级与核显调用
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BIOS%E4%B8%8E%E5%9B%BA%E4%BB%B6/SATA%E6%A8%A1%E5%BC%8F%E4%B8%8EIntel-VMD/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SATA 模式与 Intel VMD
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BIOS%E4%B8%8E%E5%9B%BA%E4%BB%B6/M2%E9%80%9A%E9%81%93%E5%88%86%E9%85%8D%E4%B8%8E%E6%98%BE%E5%8D%A1PCIe%E9%99%8D%E9%80%9F/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    M.2 通道分配与显卡 PCIe 降速
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BIOS%E4%B8%8E%E5%9B%BA%E4%BB%B6/NVMe%E8%AF%86%E5%88%AB%E5%85%A8%E9%93%BE%E8%B7%AF%E4%B8%8E%E6%95%85%E9%9A%9C%E6%8E%92%E6%9F%A5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NVMe 识别全链路与故障排查
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BIOS%E4%B8%8E%E5%9B%BA%E4%BB%B6/%E5%8E%82%E5%95%86%E8%BD%AF%E4%BB%B6%E8%87%AA%E5%8A%A8%E5%AE%89%E8%A3%85%E5%BC%80%E5%85%B3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    厂商软件自动安装开关
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BIOS%E4%B8%8E%E5%9B%BA%E4%BB%B6/BIOS%E4%BF%A1%E6%81%AF%E6%9F%A5%E7%9C%8B%E4%B8%8E%E5%AE%89%E5%85%A8%E5%B0%8F%E9%A1%B9/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BIOS 信息查看与安全小项
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BIOS%E4%B8%8E%E5%9B%BA%E4%BB%B6/DDR5%E5%86%85%E5%AD%98%E8%AE%AD%E7%BB%83%E4%B8%8EMCR-PD/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DDR5 内存训练与 MCR/PD
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BIOS%E4%B8%8E%E5%9B%BA%E4%BB%B6/CPU%E8%B0%83%E9%A2%91%E4%B8%8E%E7%94%B5%E6%BA%90%E7%AE%A1%E7%90%86%E6%9C%BA%E5%88%B6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CPU 调频与电源管理机制
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BIOS%E4%B8%8E%E5%9B%BA%E4%BB%B6/PBO%E5%9F%BA%E7%A1%80%E4%B8%8E%E6%80%A7%E8%83%BD%E9%87%8A%E6%94%BE%E6%80%BB%E9%97%B8%E9%97%A8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PBO 基础与性能释放总闸门
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BIOS%E4%B8%8E%E5%9B%BA%E4%BB%B6/PPT-TDC-EDC%E4%B8%8E%E6%B8%A9%E5%BA%A6%E9%99%90%E5%88%B6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PPT、TDC、EDC 与温度限制
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BIOS%E4%B8%8E%E5%9B%BA%E4%BB%B6/PBO%E8%BF%9B%E9%98%B6%E6%97%8B%E9%92%AE%E6%A0%87%E9%87%8F%E9%A2%91%E7%8E%87%E5%81%8F%E7%A7%BB%E4%B8%8EAGESA/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PBO 进阶旋钮标量与频率偏移
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BIOS%E4%B8%8E%E5%9B%BA%E4%BB%B6/CPPC%E9%A6%96%E9%80%89%E6%A0%B8-CState%E4%B8%8ESMT%E8%B0%83%E5%BA%A6%E6%9C%BA%E5%88%B6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CPPC 首选核与 C-State 及 SMT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BIOS%E4%B8%8E%E5%9B%BA%E4%BB%B6/CurveOptimizer%E5%8E%9F%E7%90%86%E6%9C%BA%E5%88%B6%E4%B8%8E%E9%AA%8C%E8%AF%81%E5%B7%A5%E5%85%B7%E7%AE%B1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Curve Optimizer 原理与验证工具箱
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BIOS%E4%B8%8E%E5%9B%BA%E4%BB%B6/CurveOptimizer%E5%AE%9E%E6%93%8D%E5%88%86%E6%A0%B8%E7%B2%BE%E8%B0%83%E4%B8%8E%E7%BF%BB%E8%BD%A6%E6%8E%92%E6%9F%A5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Curve Optimizer 实操与翻车排查
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BIOS%E4%B8%8E%E5%9B%BA%E4%BB%B6/CurveShaper%E5%8E%9F%E7%90%86%E6%9C%BA%E5%88%B6%E4%B8%8E%E5%A4%9A%E5%8C%BA%E9%97%B4%E8%B0%83%E6%A0%A1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Curve Shaper 原理机制与多区间调校
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BIOS%E4%B8%8E%E5%9B%BA%E4%BB%B6/X3D%E6%9E%B6%E6%9E%84%E5%85%B3%E6%A0%B8%E4%B8%8E%E8%B0%83%E5%BA%A6%E6%9C%BA%E5%88%B6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    X3D 架构关核与调度机制
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BIOS%E4%B8%8E%E5%9B%BA%E4%BB%B6/TurboBoost%E4%B8%8ETVB%E5%8A%A0%E9%80%9F%E6%9C%BA%E5%88%B6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Turbo Boost 与 TVB 加速机制
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BIOS%E4%B8%8E%E5%9B%BA%E4%BB%B6/Intel%E7%94%B5%E6%BA%90%E7%8A%B6%E6%80%81%E4%B8%89%E4%BB%B6%E5%A5%97/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Intel 电源状态三件套
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BIOS%E4%B8%8E%E5%9B%BA%E4%BB%B6/Intel%E9%BB%98%E8%AE%A4%E8%AE%BE%E7%BD%AE%E4%B8%8E%E5%8E%82%E5%95%86%E6%A1%A3%E4%BD%8D/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Intel 默认设置与厂商档位
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BIOS%E4%B8%8E%E5%9B%BA%E4%BB%B6/Intel%E5%8A%9F%E8%80%97%E5%A2%99%E5%9B%9B%E9%81%93%E9%97%B8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Intel 功耗墙四道闸
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BIOS%E4%B8%8E%E5%9B%BA%E4%BB%B6/CEP-UVP%E4%B8%8E%E5%BE%AE%E7%A0%81%E6%9C%BA%E5%88%B6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CEP、UVP 与微码机制
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BIOS%E4%B8%8E%E5%9B%BA%E4%BB%B6/AC%E4%B8%8EDC%E8%B4%9F%E8%BD%BD%E7%BA%BF%E5%8E%9F%E7%90%86/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AC 与 DC 负载线原理
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BIOS%E4%B8%8E%E5%9B%BA%E4%BB%B6/Intel%E7%94%B5%E5%8E%8B%E6%A8%A1%E5%BC%8F%E4%B8%8E%E9%98%B2%E6%8E%89%E5%8E%8B/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Intel 电压模式与防掉压
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BIOS%E4%B8%8E%E5%9B%BA%E4%BB%B6/AVX%E5%81%8F%E7%A7%BB%E4%B8%8EAVX-512%E6%9C%BA%E5%88%B6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AVX 偏移与 AVX-512 机制
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BIOS%E4%B8%8E%E5%9B%BA%E4%BB%B6/%E5%80%8D%E9%A2%91%E8%B6%85%E7%BA%BF%E7%A8%8B%E4%B8%8E%E6%A0%B8%E5%BF%83%E5%90%AF%E7%94%A8%E6%95%B0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    倍频、超线程与核心启用数
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BIOS%E4%B8%8E%E5%9B%BA%E4%BB%B6/Ring-Cache%E6%AF%94%E7%8E%87%E4%B8%8ERingDownBin/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ring／Cache 比率与 Ring Down Bin
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BIOS%E4%B8%8E%E5%9B%BA%E4%BB%B6/%E5%86%85%E5%AD%98%E9%A2%91%E7%8E%87%E4%B8%8E%E5%88%86%E9%A2%91%E6%80%BB%E8%A7%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    内存频率与分频总览
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BIOS%E4%B8%8E%E5%9B%BA%E4%BB%B6/%E5%86%85%E5%AD%98%E5%88%86%E9%A2%91Gear%E6%A8%A1%E5%BC%8F%E4%B8%8EFCLK/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    内存分频：Gear 模式与 FCLK
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BIOS%E4%B8%8E%E5%9B%BA%E4%BB%B6/AMD-PBO%E4%B8%8ECurveOptimizer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AMD PBO 与 Curve Optimizer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BIOS%E4%B8%8E%E5%9B%BA%E4%BB%B6/%E5%8A%9F%E8%80%97%E5%A2%99%E7%94%B5%E6%B5%81%E5%A2%99%E4%B8%8ECEP%E7%94%B5%E6%B5%81%E4%BF%9D%E6%8A%A4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    功耗墙、电流墙与 CEP 电流保护
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BIOS%E4%B8%8E%E5%9B%BA%E4%BB%B6/CPU%E5%80%8D%E9%A2%91%E4%B8%8E%E5%A4%96%E9%A2%91%E8%B6%85%E9%A2%91%E5%9F%BA%E7%A1%80/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CPU 倍频与外频超频基础
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BIOS%E4%B8%8E%E5%9B%BA%E4%BB%B6/CPU%E7%94%B5%E5%8E%8B%E4%B8%8ELLC%E9%98%B2%E6%8E%89%E5%8E%8B/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CPU 电压与 LLC 防掉压
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BIOS%E4%B8%8E%E5%9B%BA%E4%BB%B6/BIOS%E4%B8%8EUEFI%E5%9B%BA%E4%BB%B6%E5%88%B7%E5%86%99%E5%8F%8A%E5%BC%80%E6%9C%BALogo%E4%BF%AE%E6%94%B9%E6%8C%87%E5%8D%97/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BIOS 与 UEFI 固件刷写及开机 Logo 修改指南
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BIOS%E4%B8%8E%E5%9B%BA%E4%BB%B6/UEFI-Editor%E9%A1%B9%E7%9B%AE%E8%AF%B4%E6%98%8E/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UEFI Editor 项目说明
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BIOS%E4%B8%8E%E5%9B%BA%E4%BB%B6/%E6%9C%BA%E6%A2%B0%E9%9D%A9%E5%91%BD%E7%AC%94%E8%AE%B0%E6%9C%ACBIOS%E9%80%89%E9%A1%B9%E4%B8%8E%E8%B6%85%E9%A2%91%E9%99%8D%E5%8E%8B%E9%A3%8E%E9%99%A9%E8%AF%B4%E6%98%8E/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    机械革命笔记本 BIOS 选项与超频降压风险说明
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../BIOS%E4%B8%8E%E5%9B%BA%E4%BB%B6/%E5%90%8C%E6%96%B9%E6%A8%A1%E5%85%B7%E7%AC%94%E8%AE%B0%E6%9C%AC%E8%A7%A3%E9%94%81BIOS%E5%85%A8%E5%8A%9F%E8%83%BD%E8%8F%9C%E5%8D%95-AMITSE%E4%B8%8EAMIBCP%E8%B7%AF%E7%BA%BF/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    同方模具笔记本解锁 BIOS 全功能菜单（AMITSE 与 AMIBCP 路线）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../%E7%B3%BB%E7%BB%9F%E7%9F%A5%E8%AF%86/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    系统知识
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    系统知识
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E7%B3%BB%E7%BB%9F%E7%9F%A5%E8%AF%86/%E7%94%B5%E6%BA%90%E8%AE%A1%E5%88%92%E5%88%9B%E5%BB%BA%E4%B8%8E%E4%BC%98%E5%8C%96%E6%8C%87%E5%8D%97/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    电源计划创建与优化指南
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E7%B3%BB%E7%BB%9F%E7%9F%A5%E8%AF%86/%E6%B8%B8%E6%88%8F%E7%AF%A1%E6%94%B9%E7%94%B5%E6%BA%90%E8%AE%A1%E5%88%92%E7%9A%84%E6%A3%80%E6%B5%8B%E4%B8%8E%E6%81%A2%E5%A4%8D/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    游戏篡改电源计划的检测与恢复
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E7%B3%BB%E7%BB%9F%E7%9F%A5%E8%AF%86/Windows-%E7%9D%A1%E7%9C%A0-%E4%BC%91%E7%9C%A0%E4%B8%8E%E6%B7%B7%E5%90%88%E7%9D%A1%E7%9C%A0%E8%AF%A6%E8%A7%A3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Windows 睡眠、休眠与混合睡眠详解
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E7%B3%BB%E7%BB%9F%E7%9F%A5%E8%AF%86/Windows%E5%90%AF%E5%8A%A8%E9%85%8D%E7%BD%AE%E4%B8%8Etweakbyjie%E5%AF%B9%E5%BA%94%E8%AF%B4%E6%98%8E/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Windows 启动配置与 tweakbyjie 对应说明
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E7%B3%BB%E7%BB%9F%E7%9F%A5%E8%AF%86/UEFI-WPBT%E5%9B%BA%E4%BB%B6%E8%87%AA%E5%8A%A8%E6%B3%A8%E5%85%A5%E4%B8%8EWindows%E9%98%B2%E5%BE%A1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UEFI WPBT 固件自动注入与 Windows 防御
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E7%B3%BB%E7%BB%9F%E7%9F%A5%E8%AF%86/Windows%E5%86%85%E5%AD%98%E5%8E%8B%E7%BC%A9%E5%8A%9F%E8%83%BD%E4%B8%8EMMAgent%E8%AE%BE%E7%BD%AE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Windows 内存压缩功能与 MMAgent 设置
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E7%B3%BB%E7%BB%9F%E7%9F%A5%E8%AF%86/Windows%E8%99%9A%E6%8B%9F%E5%86%85%E5%AD%98%E8%AE%BE%E7%BD%AE%E6%8C%87%E5%8D%97/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Windows 虚拟内存设置指南
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E7%B3%BB%E7%BB%9F%E7%9F%A5%E8%AF%86/Windows%E6%96%B0%E9%A9%B1%E5%8A%A8%E7%A8%8B%E5%BA%8F%E7%AD%96%E7%95%A5%E4%B8%8E%E5%85%B3%E9%97%AD%E6%96%B9%E6%B3%95/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Windows 新驱动程序策略与关闭方法
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E7%B3%BB%E7%BB%9F%E7%9F%A5%E8%AF%86/Windows%E7%B3%BB%E7%BB%9F%E6%9C%8D%E5%8A%A1%E5%AF%B9%E5%BA%94%E6%B3%A8%E5%86%8C%E8%A1%A8%E8%B7%AF%E5%BE%84/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Windows 系统服务对应注册表路径
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E7%B3%BB%E7%BB%9F%E7%9F%A5%E8%AF%86/Windows%E5%B8%B8%E7%94%A8%E5%91%BD%E4%BB%A4%E5%88%97%E8%A1%A8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Windows 常用命令列表
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--reference"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E7%B3%BB%E7%BB%9F%E7%9F%A5%E8%AF%86/Windows%E5%B8%B8%E7%94%A8%E7%8E%AF%E5%A2%83%E5%8F%98%E9%87%8F%E5%88%97%E8%A1%A8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Windows 常用环境变量列表
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--reference"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E7%B3%BB%E7%BB%9F%E7%9F%A5%E8%AF%86/%E5%AE%89%E8%A3%85%E7%B3%BB%E7%BB%9F%E6%97%B6%E8%B7%B3%E8%BF%87%E7%A1%AC%E4%BB%B6%E5%92%8CTPM%E6%A3%80%E6%B5%8B/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    安装系统时跳过硬件和 TPM 检测
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E7%B3%BB%E7%BB%9F%E7%9F%A5%E8%AF%86/%E7%94%A8%E4%BA%8B%E4%BB%B6%E6%9F%A5%E7%9C%8B%E5%99%A8%E6%8E%92%E6%9F%A5%E9%BB%91%E5%B1%8F%E8%93%9D%E5%B1%8F%E7%BB%BF%E5%B1%8F%E5%B4%A9%E6%BA%83/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    用事件查看器排查黑屏蓝屏绿屏崩溃
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--reference"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E7%B3%BB%E7%BB%9F%E7%9F%A5%E8%AF%86/Defender%E5%88%A0%E9%99%A4%E8%84%9A%E6%9C%AC%E9%A3%8E%E9%99%A9%E4%B8%8E%E6%81%A2%E5%A4%8D%E8%BE%B9%E7%95%8C/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Defender 删除脚本风险与恢复边界
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E7%B3%BB%E7%BB%9F%E7%9F%A5%E8%AF%86/%E5%88%A0%E9%99%A4%E6%AD%A4%E7%94%B5%E8%84%91%E4%B8%AD%E5%A4%9A%E4%BD%99%E8%BD%AF%E4%BB%B6%E5%BF%AB%E6%8D%B7%E6%96%B9%E5%BC%8F%E5%9B%BE%E6%A0%87/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    删除此电脑中多余软件快捷方式图标
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E7%B3%BB%E7%BB%9F%E7%9F%A5%E8%AF%86/%E7%A6%81%E7%94%A8Windows%E9%80%9A%E7%9F%A5%E4%B8%AD%E5%BF%83%E4%B8%8E%E6%93%8D%E4%BD%9C%E4%B8%AD%E5%BF%83/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    禁用 Windows 通知中心与操作中心
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E7%B3%BB%E7%BB%9F%E7%9F%A5%E8%AF%86/%E8%B0%83%E6%95%B4Windows%E6%BB%9A%E5%8A%A8%E6%9D%A1%E5%AE%BD%E5%BA%A6%E4%B8%8E%E9%AB%98%E5%BA%A6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    调整 Windows 滚动条宽度与高度
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E7%B3%BB%E7%BB%9F%E7%9F%A5%E8%AF%86/Windows%E7%9B%AE%E5%BD%95%E8%81%94%E6%8E%A5Junction%E4%B8%8E%E7%AC%A6%E5%8F%B7%E9%93%BE%E6%8E%A5%E8%BE%A8%E6%9E%90/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Windows 目录联接 Junction 与符号链接辨析
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E7%B3%BB%E7%BB%9F%E7%9F%A5%E8%AF%86/%E7%89%B9%E6%AE%8A%E7%9A%84Windows%E7%89%88%E6%9C%AC%E7%9B%98%E7%82%B9-%E8%AF%84%E4%BC%B0%E7%89%88-N%E7%89%88-K%E7%89%88-%E7%AE%80%E6%98%93%E7%89%88-%E5%B5%8C%E5%85%A5%E7%89%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    特殊的 Windows 版本盘点：评估版、N 版、K/KN 版、简易版与嵌入版
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../CPU%E4%B8%8E%E5%BB%B6%E8%BF%9F/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CPU与延迟
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    CPU与延迟
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CPU%E4%B8%8E%E5%BB%B6%E8%BF%9F/CPU%E8%B0%83%E5%BA%A6%E4%B8%8E%E6%B8%B8%E6%88%8F%E7%BA%BF%E7%A8%8B/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CPU 调度与游戏线程
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CPU%E4%B8%8E%E5%BB%B6%E8%BF%9F/Intel-12%E4%BB%A3%E7%A7%BB%E5%8A%A8%E6%A0%87%E5%8E%8BHX%E9%99%8D%E5%8E%8B%E9%BB%91%E5%B1%8F%E6%8E%92%E9%9A%9C%E4%B8%8E%E5%8D%95%E8%BD%A8%E8%81%94%E5%8A%A8%E6%9C%BA%E5%88%B6%E5%AE%9E%E6%B5%8B/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Intel 12 代移动标压 (HX) 降压黑屏排障与 Core/Cache 单轨联动机制实测
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CPU%E4%B8%8E%E5%BB%B6%E8%BF%9F/Windows%E9%94%AE%E9%BC%A0%E4%B8%8ETCP%E4%BD%8E%E5%BB%B6%E8%BF%9F%E5%8F%AF%E9%80%89%E5%AE%9E%E9%AA%8C%E8%AE%BE%E7%BD%AE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Windows 键鼠与 TCP 低延迟可选实验设置
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CPU%E4%B8%8E%E5%BB%B6%E8%BF%9F/%E5%BC%82%E7%B1%BB%E7%BA%BF%E7%A8%8B%E8%B0%83%E5%BA%A6%E7%AD%96%E7%95%A5%E4%B8%8E%E5%A4%A7%E5%B0%8F%E6%A0%B8%E8%B0%83%E5%BA%A6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    异类线程调度策略与大小核调度
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CPU%E4%B8%8E%E5%BB%B6%E8%BF%9F/HPET%E4%B8%8E%E4%B8%AD%E6%96%AD%E4%BA%B2%E5%92%8C%E6%80%A7%E8%BE%A8%E6%9E%90/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HPET、平台时钟与中断亲和性辨析
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../GPU%E4%B8%8E%E6%98%BE%E7%A4%BA/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GPU与显示
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    GPU与显示
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../GPU%E4%B8%8E%E6%98%BE%E7%A4%BA/Windows%E5%9B%BE%E5%BD%A2%E7%AE%A1%E7%BA%BF%E4%B8%8E%E5%B8%A7%E6%97%B6%E9%97%B4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Windows 图形管线、驱动与帧时间
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../%E5%86%85%E5%AD%98%E4%B8%8E%E5%AD%98%E5%82%A8/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    内存与存储
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    内存与存储
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E5%86%85%E5%AD%98%E4%B8%8E%E5%AD%98%E5%82%A8/Windows%E5%86%85%E5%AD%98%E7%AE%A1%E7%90%86%E4%B8%8E%E6%80%A7%E8%83%BD/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Windows 内存管理与性能
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E5%86%85%E5%AD%98%E4%B8%8E%E5%AD%98%E5%82%A8/%E5%AD%98%E5%82%A8%E4%B8%8ENVMe%E5%8E%9F%E7%90%86/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    存储与 NVMe 原理
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_8" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../%E5%86%85%E5%AD%98%E8%B6%85%E9%A2%91/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    内存超频
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_8" id="__nav_8_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    内存超频
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E5%86%85%E5%AD%98%E8%B6%85%E9%A2%91/XMP-EXPO%E5%86%85%E5%AD%98%E8%AE%A4%E8%AF%81%E6%A1%A3%E7%A7%91%E6%99%AE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    XMP/EXPO 内存认证档科普
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E5%86%85%E5%AD%98%E8%B6%85%E9%A2%91/DDR5-%E5%86%85%E5%AD%98%E8%B6%85%E9%A2%91%E6%97%B6%E5%BA%8F%E5%8F%82%E6%95%B0%E5%85%AC%E5%BC%8F%E9%80%9F%E6%9F%A5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DDR5 内存超频时序参数公式速查
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E5%86%85%E5%AD%98%E8%B6%85%E9%A2%91/i7-12800HX%E6%B5%B7%E5%8A%9B%E5%A3%ABM-die%E8%B6%85%E9%A2%91%E5%8F%82%E6%95%B0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    i7-12800HX 海力士 M-die 超频参数
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E5%86%85%E5%AD%98%E8%B6%85%E9%A2%91/i7-12800HX%E8%8B%B1%E7%9D%BF%E8%BE%BEC8D-M8D1%E8%B6%85%E9%A2%91%E5%8F%82%E6%95%B0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    i7-12800HX 英睿达（C8D/M8D1）超频参数
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    显卡优化
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_9" id="__nav_9_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    显卡优化
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../NVCleanstall%E7%B2%BE%E7%AE%80%E5%AE%89%E8%A3%85NVIDIA%E6%98%BE%E5%8D%A1%E9%A9%B1%E5%8A%A8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NVCleanstall 精简安装 NVIDIA 显卡驱动
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../NVIDIA%E8%BF%9B%E9%98%B6%E4%BC%98%E5%8C%96-%E6%8E%A7%E5%88%B6%E9%9D%A2%E6%9D%BF%E8%AE%BE%E7%BD%AE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NVIDIA 进阶优化 - 控制面板设置
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../NVIDIA%E8%BF%9B%E9%98%B6%E4%BC%98%E5%8C%96-App%E8%AE%BE%E7%BD%AE%E4%B8%8E%E8%B6%85%E9%A2%91/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NVIDIA 进阶优化 - App 设置与超频
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NVIDIA 进阶优化 - Profile Inspector 深度调校
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NVIDIA 进阶优化 - Profile Inspector 深度调校
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#g-sync" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        一、显示器隐藏配置与 G-SYNC / 低延迟联动
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="一、显示器隐藏配置与 G-SYNC / 低延迟联动">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-0xedid-0x106d5cff" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 0x&lt;厂商EDID小端&gt;:&lt;型号&gt; 隐藏显示器档与 0x106D5CFF
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-g-sync" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 全局 G-SYNC 与低延迟模式的「双写」真相
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cuda-force-p2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        二、电源管理与 CUDA Force P2：锁频、功耗与稳定性取舍
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vulkanopengl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        三、Vulkan/OpenGL 呈现、纹理过滤与抗锯齿伽马校正
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="三、Vulkan/OpenGL 呈现、纹理过滤与抗锯齿伽马校正">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-vulkanopengl-present-method0x20d690f8-gpu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Vulkan/OpenGL Present Method（0x20D690F8）与首选 GPU
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 纹理过滤四项与反向命名陷阱
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-antialiasing-gamma-correction0x107d639d" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 纠偏：Antialiasing - Gamma Correction（0x107D639D）到底管什么
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        四、着色器缓存大小与清理边界要点
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dlss-0x10e41e010x10e41e06" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        五、DLSS 驱动级覆盖家族（0x10E41E01–0x10E41E06）与工具冲突
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nvidia-app" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        六、备份、核验与回退（无需控制面板 / NVIDIA App）
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        事实核查记录
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DLSS%E5%B8%A7%E7%94%9F%E6%88%90%E4%BD%8E%E5%BB%B6%E6%97%B6%E6%A8%A1%E5%BC%8F%E4%B8%8E%E5%BB%B6%E8%BF%9F%E7%9A%84%E5%85%B3%E7%B3%BB/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DLSS 帧生成、低延时模式与延迟的关系
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../NVIDIA%E8%BF%9B%E9%98%B6%E4%BC%98%E5%8C%96-DLSS%E8%B6%85%E5%88%86%E9%A2%84%E8%AE%BE%E6%A8%A1%E5%9E%8B/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NVIDIA 进阶优化 - DLSS 超分预设模型
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../NVIDIA%E8%BF%9B%E9%98%B6%E4%BC%98%E5%8C%96-ReBAR%E5%BC%BA%E5%88%B6%E5%BC%80%E5%90%AF/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NVIDIA 进阶优化 - ReBAR 强制开启
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DP-HDMI%E5%8D%8F%E8%AE%AE%E4%B8%8E%E9%80%9F%E7%8E%87%E5%85%B3%E7%B3%BB%E8%A1%A8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DP / HDMI 协议与速率关系表
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--reference"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../%E5%85%A8%E5%B1%8F%E4%BC%98%E5%8C%96%E4%B8%8E%E7%AA%97%E5%8F%A3%E5%8C%96%E6%B8%B8%E6%88%8F%E4%BC%98%E5%8C%96/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    全屏优化与窗口化游戏优化
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../%E7%9D%80%E8%89%B2%E5%99%A8%E7%BC%93%E5%AD%98%E4%B8%8E%E6%B8%85%E7%90%86%E8%BE%B9%E7%95%8C/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    着色器缓存与清理边界
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_10" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../%E7%AC%94%E7%94%B5%E7%9B%B8%E5%85%B3/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    笔电相关
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_10" id="__nav_10_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    笔电相关
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E7%AC%94%E7%94%B5%E7%9B%B8%E5%85%B3/%E6%8E%A7%E5%88%B6%E4%B8%AD%E5%BF%83%E4%B8%8EUniwill%E9%A9%B1%E5%8A%A8%E5%86%B2%E7%AA%81%E6%8E%92%E6%9F%A5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    控制中心与 Uniwill 驱动冲突排查
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E7%AC%94%E7%94%B5%E7%9B%B8%E5%85%B3/%E5%90%8C%E6%96%B9%E6%A8%A1%E5%85%B7%E7%94%B5%E6%B1%A0%E5%85%85%E7%94%B5%E6%A8%A1%E5%BC%8F%E4%B8%8E%E8%B7%B3%E5%8D%87%E8%87%B3%E6%BB%A1%E7%94%B5%E7%8E%B0%E8%B1%A1%E8%A7%A3%E6%9E%90/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    同方模具电池充电模式与跳升至满电现象解析
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_11" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../%E7%B3%BB%E7%BB%9F%E8%B0%83%E4%BC%98%E4%B8%8E%E5%AE%89%E5%85%A8/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    系统调优与安全
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_11" id="__nav_11_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    系统调优与安全
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E7%B3%BB%E7%BB%9F%E8%B0%83%E4%BC%98%E4%B8%8E%E5%AE%89%E5%85%A8/Windows%E4%BC%98%E5%8C%96%E5%8E%9F%E5%88%99%E4%B8%8E%E9%A3%8E%E9%99%A9/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Windows 优化原则与风险
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E7%B3%BB%E7%BB%9F%E8%B0%83%E4%BC%98%E4%B8%8E%E5%AE%89%E5%85%A8/Windows%E6%9C%8D%E5%8A%A1%E4%BC%98%E5%8C%96%E5%8E%9F%E5%88%99/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Windows 服务优化原则
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E7%B3%BB%E7%BB%9F%E8%B0%83%E4%BC%98%E4%B8%8E%E5%AE%89%E5%85%A8/VBS%E4%B8%8E%E7%B3%BB%E7%BB%9F%E5%AE%89%E5%85%A8%E7%BC%93%E8%A7%A3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VBS 与系统安全缓解
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E7%B3%BB%E7%BB%9F%E8%B0%83%E4%BC%98%E4%B8%8E%E5%AE%89%E5%85%A8/WPBT%E5%9B%BA%E4%BB%B6%E6%B3%A8%E5%85%A5%E6%9C%BA%E5%88%B6%E4%B8%8E%E7%A6%81%E7%94%A8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WPBT 固件注入机制与禁用
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E7%B3%BB%E7%BB%9F%E8%B0%83%E4%BC%98%E4%B8%8E%E5%AE%89%E5%85%A8/%E6%9C%AC%E5%9C%B0%E5%9B%9E%E7%8E%AF%E6%9C%8D%E5%8A%A1%E7%9A%84%E6%9A%B4%E9%9C%B2%E9%9D%A2%E4%B8%8E%E9%98%B2%E6%8A%A4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    本地回环服务的暴露面与防护
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E7%B3%BB%E7%BB%9F%E8%B0%83%E4%BC%98%E4%B8%8E%E5%AE%89%E5%85%A8/%E8%AE%BE%E5%A4%87%E7%AE%A1%E7%90%86%E5%99%A8%E7%A6%81%E7%94%A8%E7%B1%BB%E4%BC%98%E5%8C%96%E8%BE%A8%E6%9E%90/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    设备管理器禁用类优化辨析
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E7%B3%BB%E7%BB%9F%E8%B0%83%E4%BC%98%E4%B8%8E%E5%AE%89%E5%85%A8/Windows%E8%BF%9B%E7%A8%8B%E4%BC%98%E5%85%88%E7%BA%A7%E6%8C%81%E4%B9%85%E5%8C%96IFEO-PerfOptions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Windows 进程优先级持久化（IFEO PerfOptions）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E7%B3%BB%E7%BB%9F%E8%B0%83%E4%BC%98%E4%B8%8E%E5%AE%89%E5%85%A8/%E6%98%93%E5%8F%97%E6%94%BB%E5%87%BB%E9%A9%B1%E5%8A%A8%E9%BB%91%E5%90%8D%E5%8D%95%E6%9C%BA%E5%88%B6%E4%B8%8E%E5%85%B3%E9%97%AD%E4%BB%A3%E4%BB%B7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    易受攻击驱动黑名单机制与关闭代价
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E7%B3%BB%E7%BB%9F%E8%B0%83%E4%BC%98%E4%B8%8E%E5%AE%89%E5%85%A8/%E7%A4%BE%E5%8C%BA%E9%99%8D%E5%BB%B6%E8%BF%9F%E8%B0%83%E6%9C%BA%E6%B8%85%E5%8D%95%E8%BE%A8%E6%9E%90/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    社区降延迟调机清单辨析
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E7%B3%BB%E7%BB%9F%E8%B0%83%E4%BC%98%E4%B8%8E%E5%AE%89%E5%85%A8/%E5%85%AC%E5%BC%80Agent%E8%AE%B0%E5%BF%86%E5%BA%93%E7%9A%84%E5%AE%89%E5%85%A8%E6%B2%BB%E7%90%86%E4%B8%8E%E9%98%B2%E6%B3%84%E9%9C%B2%E8%87%AA%E5%8A%A8%E5%8C%96%E9%97%A8%E7%A6%81/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    公开 Agent 记忆库的安全治理与防泄露自动化门禁
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E7%B3%BB%E7%BB%9F%E8%B0%83%E4%BC%98%E4%B8%8E%E5%AE%89%E5%85%A8/%E6%B8%B8%E6%88%8F%E5%8F%8D%E4%BD%9C%E5%BC%8A%E5%86%85%E6%A0%B8%E9%A9%B1%E5%8A%A8%E5%B8%B8%E9%A9%BB%E4%B8%8ESystem%E9%AB%98%E5%8D%A0%E7%94%A8%E6%8E%92%E6%9F%A5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    游戏反作弊内核驱动常驻与 System 高占用排查
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E7%B3%BB%E7%BB%9F%E8%B0%83%E4%BC%98%E4%B8%8E%E5%AE%89%E5%85%A8/AME-Wizard%E4%B8%8EPlaybook%E5%B0%81%E8%A3%85%E7%94%B5%E7%AB%9E%E7%B3%BB%E7%BB%9F%E8%BE%A8%E6%9E%90/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AME Wizard 与 Playbook 封装「电竞系统」辨析
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--reference"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E7%B3%BB%E7%BB%9F%E8%B0%83%E4%BC%98%E4%B8%8E%E5%AE%89%E5%85%A8/Windows%E9%A2%84%E8%A3%85%E5%BA%94%E7%94%A8%E5%8D%B8%E8%BD%BD%E6%9C%BA%E5%88%B6-AppX%E7%94%A8%E6%88%B7%E5%8C%85%E4%B8%8E%E9%A2%84%E7%BD%AE%E5%8C%85/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Windows 预装应用卸载机制（AppX 用户包与预置包）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E7%B3%BB%E7%BB%9F%E8%B0%83%E4%BC%98%E4%B8%8E%E5%AE%89%E5%85%A8/%E6%9E%81%E8%87%B4%E7%94%B5%E8%84%91%E5%93%8D%E5%BA%94%E9%80%9F%E5%BA%A6%E4%B8%8E%E4%B8%9D%E6%BB%91%E6%93%8D%E4%BD%9C%E8%BE%A8%E6%9E%90/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    极致电脑响应速度与「丝滑操作」辨析
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_12" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../%E7%BD%91%E7%BB%9C%E9%80%9A%E4%BF%A1/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    网络通信
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_12" id="__nav_12_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_12_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_12">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    网络通信
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E7%BD%91%E7%BB%9C%E9%80%9A%E4%BF%A1/Windows%E7%BD%91%E7%BB%9C%E6%A0%88%E4%BC%98%E5%8C%96%E5%8E%9F%E5%88%99/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Windows 网络栈优化原则
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E7%BD%91%E7%BB%9C%E9%80%9A%E4%BF%A1/Windows%E6%B8%B8%E6%88%8F%E7%BD%91%E7%BB%9CQoS%E7%AD%96%E7%95%A5%E4%B8%8EDSCP%E5%8E%9F%E7%90%86/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Windows 游戏网络 QoS 策略与 DSCP 原理
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E7%BD%91%E7%BB%9C%E9%80%9A%E4%BF%A1/Karing-Windows-TUN%E4%B8%8EWindows%E7%BD%91%E7%BB%9C%E8%BD%AC%E5%8F%91%E8%AE%BE%E7%BD%AE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Karing Windows TUN 与 Windows 网络转发设置
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E7%BD%91%E7%BB%9C%E9%80%9A%E4%BF%A1/%E5%9B%9B%E5%A4%A7%E8%BF%90%E8%90%A5%E5%95%86%E9%A2%91%E6%AE%B5%E9%80%9F%E7%8E%87%E4%B8%8EAPN%E8%AE%BE%E7%BD%AE%E9%80%9F%E6%9F%A5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    四大运营商频段速率与 APN 设置速查
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_13" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../%E8%BD%AF%E4%BB%B6%E6%8A%80%E5%B7%A7/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    软件技巧
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_13" id="__nav_13_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_13_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_13">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    软件技巧
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E8%BD%AF%E4%BB%B6%E6%8A%80%E5%B7%A7/Steam%E8%AE%BE%E7%BD%AE%E4%BC%98%E5%8C%96%E6%8C%87%E5%8D%97/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Steam 设置优化指南
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E8%BD%AF%E4%BB%B6%E6%8A%80%E5%B7%A7/Windows%E5%91%BD%E4%BB%A4%E8%A1%8C%E5%B7%A5%E5%85%B7%E4%BB%A3%E7%90%86%E8%A1%8C%E4%B8%BA%E5%B7%AE%E5%BC%82%E9%80%9F%E6%9F%A5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Windows 命令行工具的代理行为差异速查
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E8%BD%AF%E4%BB%B6%E6%8A%80%E5%B7%A7/%E6%9C%AC%E5%9C%B0%E4%BB%A3%E7%90%86%E7%8E%AF%E5%A2%83%E7%9A%84NO_PROXY%E7%99%BD%E5%90%8D%E5%8D%95%E4%B8%8E%E7%A8%8B%E5%BA%8F%E5%BA%93%E4%BB%A3%E7%90%86%E8%A1%8C%E4%B8%BA/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    本地代理环境的 NO_PROXY 白名单与程序库代理行为
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E8%BD%AF%E4%BB%B6%E6%8A%80%E5%B7%A7/Git%E8%B5%B0%E4%BB%A3%E7%90%86%E9%81%AD%E9%81%87GitHub-429%E9%99%90%E6%B5%81%E7%9A%84%E6%A0%B9%E5%9B%A0%E4%B8%8E%E5%BD%BB%E5%BA%95%E8%A7%A3%E5%86%B3%E6%96%B9%E6%A1%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Git 走代理遭遇 GitHub 429 限流根因与解决方案
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E8%BD%AF%E4%BB%B6%E6%8A%80%E5%B7%A7/GitHub-Actions%E7%9C%8B%E9%97%A8%E5%B7%A5%E4%BD%9C%E6%B5%81%E9%98%B2%E8%AF%AF%E6%8A%A5%E8%AE%BE%E8%AE%A1%E8%A6%81%E7%82%B9/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GitHub Actions 看门工作流防误报设计要点
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E8%BD%AF%E4%BB%B6%E6%8A%80%E5%B7%A7/%E6%B2%B9%E7%8C%B4%E8%84%9A%E6%9C%AC%E5%8F%8C%E9%80%9A%E9%81%93%E5%8F%91%E5%B8%83%E4%B8%8E%E8%87%AA%E5%8A%A8%E5%8C%96%E6%9B%B4%E6%96%B0%E6%9C%BA%E5%88%B6%E8%AE%BE%E8%AE%A1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    油猴脚本双通道发布与自动化更新机制设计
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E8%BD%AF%E4%BB%B6%E6%8A%80%E5%B7%A7/CI%E6%B3%A8%E8%A7%A3%E6%B8%85%E9%9B%B6%E7%BB%BF%E7%81%AF%E2%89%A0%E6%97%A0%E8%AD%A6%E5%91%8A%E7%9A%84%E6%A0%B8%E9%AA%8C%E6%96%B9%E6%B3%95/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CI 注解清零：绿灯≠无警告的核验方法
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E8%BD%AF%E4%BB%B6%E6%8A%80%E5%B7%A7/Tauri-v2%E7%94%9F%E4%BA%A7%E6%9E%84%E5%BB%BAcustom-protocol%E7%BC%BA%E5%A4%B1%E8%87%B4WebView2%E5%9B%9E%E7%8E%AF%E6%8B%92%E7%BB%9D%E8%BF%9E%E6%8E%A5%E6%8E%92%E5%9D%91/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tauri v2 生产构建 custom-protocol 缺失致 WebView2 回环拒绝连接排坑
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_14" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../AI%E5%B7%A5%E5%85%B7/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI工具
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_14" id="__nav_14_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_14_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_14">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    AI工具
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../AI%E5%B7%A5%E5%85%B7/Edge%E6%B5%8F%E8%A7%88%E5%99%A8CDP%E8%BF%9C%E7%A8%8B%E8%B0%83%E8%AF%95%E4%B8%8EAI%E6%8E%A5%E7%AE%A1%E6%8C%87%E5%8D%97/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    让 AI 控制 Edge 浏览器：CDP 远程调试与 chrome-devtools-mcp 配置指南
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../AI%E5%B7%A5%E5%85%B7/AI%E6%B5%8F%E8%A7%88%E5%99%A8%E8%87%AA%E5%8A%A8%E5%8C%96%E6%89%A9%E5%B1%95%E7%A6%81%E7%94%A8%E9%99%B7%E9%98%B1%E4%B8%8E%E6%95%B0%E6%8D%AE%E6%81%A2%E5%A4%8D/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI 浏览器自动化的扩展禁用陷阱与数据恢复
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../AI%E5%B7%A5%E5%85%B7/hermes-agent-Windows%E9%83%A8%E7%BD%B2%E4%B8%8E%E6%9C%AC%E5%9C%B0%E6%A8%A1%E5%9E%8B%E6%A1%A5%E6%8E%A5%E5%AE%9E%E6%88%98/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    hermes-agent Windows 部署与本地模型桥接实战
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../AI%E5%B7%A5%E5%85%B7/Google-Antigravity%E5%8F%8C%E9%85%8D%E9%A2%9D%E6%B1%A0%E9%9A%94%E7%A6%BB%E9%99%B7%E9%98%B1%E4%B8%8E%E5%AE%9E%E6%97%B6%E7%9B%91%E6%8E%A7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Google Antigravity 与 CloudCode PA 双配额池隔离陷阱与实时监控
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../AI%E5%B7%A5%E5%85%B7/EasyCLIProxyAPI%E6%9C%AC%E5%9C%B0%E7%BD%91%E5%85%B3%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%A4%9A%E6%99%BA%E8%83%BD%E4%BD%93%E5%AE%A2%E6%88%B7%E7%AB%AF%E9%80%82%E9%85%8D/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EasyCLIProxyAPI 本地网关架构与多智能体客户端适配
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../AI%E5%B7%A5%E5%85%B7/Hermes-Agent%E9%AB%98%E9%98%B6%E6%8C%87%E4%BB%A4%E5%85%A8%E6%99%AF%E4%B8%8E%E7%94%9F%E6%80%81%E8%B7%AF%E7%BA%BF%E6%8C%87%E5%8D%97/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hermes-Agent 高阶指令全景与官方生态指南
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../AI%E5%B7%A5%E5%85%B7/Hermes%E5%8F%8C%E8%AE%B0%E5%BF%86%E5%BA%93%E5%B9%B6%E8%A1%8C%E6%9E%B6%E6%9E%84%E4%B8%8E%E8%BF%81%E7%A7%BBSOP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hermes 双记忆库并行架构与迁移 SOP
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--reference"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../AI%E5%B7%A5%E5%85%B7/Hermes-ZCode%E5%8F%8CAgent%E8%B7%A8%E7%AB%AF%E5%8D%8F%E5%90%8C%E6%9C%BA%E5%88%B6%E5%AE%9E%E6%88%98/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hermes×ZCode 双 Agent 跨端协同机制实战
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--reference"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../AI%E5%B7%A5%E5%85%B7/WorkBuddy%E7%A7%AF%E5%88%86%E7%AB%AF%E5%88%B0%E7%AB%AF%E6%89%93%E9%80%9A%E5%AE%9E%E5%BD%95/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WorkBuddy 积分端到端打通实录
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--reference"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../AI%E5%B7%A5%E5%85%B7/Hermes%E5%AD%90%E4%BB%A3%E7%90%86%E6%A8%A1%E5%9E%8B%E8%B7%AF%E7%94%B1%E6%9C%BA%E5%88%B6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hermes 子代理模型路由机制
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--reference"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../AI%E5%B7%A5%E5%85%B7/ZCode-headless-CLI%E4%B8%8EGUI%E4%BC%9A%E8%AF%9D%E4%BD%93%E7%B3%BB%E8%BE%A8%E6%9E%90/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ZCode headless CLI 与 GUI 会话体系辨析
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--reference"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../AI%E5%B7%A5%E5%85%B7/Hermes%E6%9C%AC%E5%9C%B0%E6%A8%A1%E5%9E%8B%E5%B7%A5%E4%BD%9C%E5%8F%B0%E4%B8%8EOpenViking%E6%99%BA%E8%83%BD%E8%AE%B0%E5%BF%86%E5%AE%9E%E6%88%98/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hermes 本地模型工作台与 OpenViking 智能记忆实战
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--reference"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../AI%E5%B7%A5%E5%85%B7/Hermes%E6%A8%A1%E5%9E%8B%E9%85%8D%E7%BD%AE%E4%B8%8E%E5%AE%B9%E7%81%BE%E7%BC%96%E6%8E%92%E9%81%BF%E5%9D%91%E6%8C%87%E5%8D%97/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hermes 模型配置与容灾编排避坑指南
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--reference"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../AI%E5%B7%A5%E5%85%B7/%E6%9C%AC%E5%9C%B0%E5%A4%9A%E6%99%BA%E8%83%BD%E4%BD%93%E8%AE%B0%E5%BF%86%E5%BA%93%E6%8F%90%E7%82%BC%E6%A8%A1%E5%9E%8B%E5%8A%A8%E6%80%81%E8%B7%AF%E7%94%B1%E4%B8%8E%E9%85%8D%E9%A2%9D%E9%98%B2%E6%BC%8F%E5%AE%9E%E8%B7%B5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    本地多智能体记忆库提炼模型动态路由与配额防漏实践
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--reference"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../AI%E5%B7%A5%E5%85%B7/Hermes-Agent-Android%E5%AE%A2%E6%88%B7%E7%AB%AF%E9%80%89%E5%9E%8B%E4%B8%8E%E5%8F%8C%E7%AB%AF%E9%80%9A%E4%BF%A1%E6%9C%BA%E5%88%B6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hermes Agent Android 客户端选型与双端通信机制
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--reference"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../AI%E5%B7%A5%E5%85%B7/EasyCLIProxyAPI%E4%BE%BF%E6%90%BA%E7%89%88%E6%9B%B4%E6%96%B0%E4%B8%8E%E5%8D%95%E5%AE%9E%E4%BE%8B%E9%94%81%E6%8E%92%E9%9A%9C%E6%8C%87%E5%8D%97/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EasyCLIProxyAPI 便携版更新与单实例锁排障指南
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../AI%E5%B7%A5%E5%85%B7/AIAgent-Skills%E6%B7%B1%E5%BA%A6%E7%B2%BE%E7%AE%80%E4%B8%8E%E5%85%A8%E7%BD%91%E7%AB%8B%E4%BD%93%E7%9C%8B%E9%97%A8%E9%9B%B7%E8%BE%BE%E6%9E%84%E5%BB%BA/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Agent Skills 深度精简与全网立体看门雷达构建
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../AI%E5%B7%A5%E5%85%B7/%E6%9C%AC%E5%9C%B0%E6%B5%8F%E8%A7%88%E5%99%A8%E4%B9%A6%E7%AD%BE%E4%B8%8E%E4%B8%AA%E4%BA%BAAgent%E6%99%BA%E8%83%BD%E6%A3%80%E7%B4%A2%E9%9B%86%E6%88%90%E6%96%B9%E6%A1%88/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    本地浏览器书签与个人 Agent 智能检索集成方案
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stable"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../AI%E5%B7%A5%E5%85%B7/LLM%E6%B5%81%E5%BC%8F%E5%B7%A5%E5%85%B7%E8%B0%83%E7%94%A8%E5%88%86%E7%89%87%E6%8D%9F%E5%9D%8F%E9%98%B2%E5%BE%A1%E4%B8%8E%E9%80%8F%E6%98%8E%E8%BD%AC%E7%A0%81%E5%AE%9E%E8%B7%B5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LLM API 流式工具调用 (tool_calls) 分片损坏防御与透明转码实践
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../AI%E5%B7%A5%E5%85%B7/Hermes-Desktop%E6%8F%92%E4%BB%B6%E6%9C%BA%E5%88%B6%E4%B8%8E%E7%8A%B6%E6%80%81%E6%A0%8FChip%E5%BC%80%E5%8F%91%E5%AE%9E%E6%88%98/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hermes Desktop 插件机制与状态栏 Chip 开发实战（React 19 渲染避坑）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../AI%E5%B7%A5%E5%85%B7/Hermes%E6%9C%AC%E5%9C%B0%E9%85%8D%E7%BD%AE%E9%98%B2%E6%BC%82%E7%A7%BB%E4%B8%8E%E6%97%A0%E6%84%9F%E5%AE%88%E5%8D%AB%E4%BD%93%E7%B3%BB%E6%9E%84%E5%BB%BA%E6%8C%87%E5%8D%97/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hermes 本地配置防漂移与无感守卫体系构建指南
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../AI%E5%B7%A5%E5%85%B7/Gemini%E4%BB%A3%E7%90%86%E5%BC%8F%E8%A7%86%E9%A2%91%E7%90%86%E8%A7%A3%E6%9E%B6%E6%9E%84%E8%A7%A3%E6%9E%90%E4%B8%8E%E9%99%8D%E6%9C%AC%E5%AE%9E%E6%88%98/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gemini 代理式视频理解架构解析与降本实战
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../AI%E5%B7%A5%E5%85%B7/%E6%8F%90%E7%A4%BA%E8%AF%8D%E6%88%90%E6%9C%AC%E5%AE%9E%E6%B5%8B-%E5%AD%97%E7%AC%A6%E9%99%90%E9%A2%9D%E4%B8%8Etoken%E8%B4%A6%E5%8D%95%E7%9A%84%E9%94%99%E4%BD%8D%E9%99%B7%E9%98%B1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    提示词成本实测：字符限额与 token 账单的错位陷阱
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--reference"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../AI%E5%B7%A5%E5%85%B7/Hermes%E8%AE%B0%E5%BF%86%E4%BD%93%E7%B3%BB%E4%B8%89%E5%B1%82%E6%9E%B6%E6%9E%84%E4%B8%8E%E9%80%89%E5%9E%8B%E5%86%B3%E7%AD%96%E6%8C%87%E5%8D%97/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hermes 记忆体系三层架构与选型决策指南
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--reference"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../AI%E5%B7%A5%E5%85%B7/Hermes%E6%8A%80%E8%83%BD%E7%B3%BB%E7%BB%9F%E6%9C%BA%E5%88%B6%E5%8E%9F%E7%90%86%E4%B8%8E%E6%B8%90%E8%BF%9B%E5%BC%8F%E6%8A%AB%E9%9C%B2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hermes 技能系统机制原理：渐进式披露与程序性记忆
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--reference"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../AI%E5%B7%A5%E5%85%B7/Hermes%E5%A4%9AProfile%E7%BC%96%E9%98%9F%E5%AE%9E%E6%88%98%E4%B8%8E%E7%8A%B6%E6%80%81%E9%9A%94%E7%A6%BB/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hermes 多 Profile 编队实战：从单助手到隔离的多 Agent 团队
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--reference"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../AI%E5%B7%A5%E5%85%B7/%E5%9F%BA%E4%BA%8EBrowserSkill%E6%8E%A5%E7%AE%A1%E7%9C%9F%E5%AE%9EChromium%E6%B5%8F%E8%A7%88%E5%99%A8%E7%9A%84%E8%B7%A8Agent%E5%8D%8F%E5%90%8C%E4%B8%8E%E5%B8%B8%E9%A9%BB%E5%A4%8D%E7%94%A8%E5%AE%9E%E8%B7%B5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    基于 BrowserSkill 接管真实 Chromium 浏览器的跨 Agent 协同与常驻复用实践
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../AI%E5%B7%A5%E5%85%B7/AI%E7%BD%91%E5%85%B3%E5%AE%A2%E6%88%B7%E7%AB%AF%E8%BF%9E%E6%8E%A5%E6%B1%A0%E5%88%86%E6%AE%B5%E8%B6%85%E6%97%B6%E4%B8%8E%E6%B5%81%E5%BC%8F%E7%8A%B6%E6%80%81%E6%9C%BA%E9%98%B2%E5%BE%A1%E6%9E%B6%E6%9E%84/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI 网关客户端连接池分段超时与流式状态机防御架构
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_15" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../%E9%A1%B9%E7%9B%AE%E5%AF%BC%E8%88%AA/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    项目导航
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_15" id="__nav_15_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_15_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_15">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    项目导航
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E9%A1%B9%E7%9B%AE%E5%AF%BC%E8%88%AA/tweakbyjie%E5%85%B3%E8%81%94%E8%AF%B4%E6%98%8E/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    tweakbyjie 关联说明
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E9%A1%B9%E7%9B%AE%E5%AF%BC%E8%88%AA/tweakbyjie-optimization-mapping/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    tweakbyjie 优化项目映射
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E9%A1%B9%E7%9B%AE%E5%AF%BC%E8%88%AA/tweakbyjie%E5%85%A8%E9%87%8F%E6%89%A7%E8%A1%8C%E5%8F%82%E8%80%83/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    tweakbyjie 全量执行参考
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E9%A1%B9%E7%9B%AE%E5%AF%BC%E8%88%AA/%E8%A6%86%E7%9B%96%E7%9F%A9%E9%98%B5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    tweakbyjie 覆盖矩阵（模块 ↔ 文章，自动生成）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E9%A1%B9%E7%9B%AE%E5%AF%BC%E8%88%AA/CPU%E4%BC%98%E5%8C%96%E4%B8%8Etweakbyjie%E5%AF%B9%E5%BA%94%E8%AF%B4%E6%98%8E/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CPU 优化与 tweakbyjie 对应说明
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E9%A1%B9%E7%9B%AE%E5%AF%BC%E8%88%AA/GPU%E8%B0%83%E5%BA%A6%E4%B8%8E%E6%98%BE%E7%A4%BA%E7%AE%A1%E7%BA%BF/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GPU 调度与显示管线
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../%E9%A1%B9%E7%9B%AE%E5%AF%BC%E8%88%AA/%E6%B8%B8%E6%88%8F%E6%80%A7%E8%83%BD%E9%AA%8C%E8%AF%81%E6%B5%81%E7%A8%8B/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    游戏性能验证流程
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--reference"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#g-sync" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        一、显示器隐藏配置与 G-SYNC / 低延迟联动
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="一、显示器隐藏配置与 G-SYNC / 低延迟联动">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-0xedid-0x106d5cff" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 0x&lt;厂商EDID小端&gt;:&lt;型号&gt; 隐藏显示器档与 0x106D5CFF
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-g-sync" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 全局 G-SYNC 与低延迟模式的「双写」真相
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cuda-force-p2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        二、电源管理与 CUDA Force P2：锁频、功耗与稳定性取舍
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vulkanopengl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        三、Vulkan/OpenGL 呈现、纹理过滤与抗锯齿伽马校正
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="三、Vulkan/OpenGL 呈现、纹理过滤与抗锯齿伽马校正">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-vulkanopengl-present-method0x20d690f8-gpu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Vulkan/OpenGL Present Method（0x20D690F8）与首选 GPU
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 纹理过滤四项与反向命名陷阱
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-antialiasing-gamma-correction0x107d639d" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 纠偏：Antialiasing - Gamma Correction（0x107D639D）到底管什么
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        四、着色器缓存大小与清理边界要点
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dlss-0x10e41e010x10e41e06" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        五、DLSS 驱动级覆盖家族（0x10E41E01–0x10E41E06）与工具冲突
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nvidia-app" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        六、备份、核验与回退（无需控制面板 / NVIDIA App）
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        事实核查记录
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+  
+    <aside class="doc-meta" aria-label="文档元数据">
+      
+      
+        <span class="doc-meta__badge doc-meta__badge--risk-medium">🟡 中风险</span>
+      
+      
+        <span class="doc-meta__sep" aria-hidden="true"></span>
+        <span class="doc-meta__field">
+          <span class="doc-meta__label">适用</span><span class="doc-meta__value">Windows 10 / Windows 11 / NVIDIA 显卡（RTX 30/40/50 及主流桌面/笔记本 GPU）</span>
+        </span>
+      
+      
+      
+        <span class="doc-meta__sep" aria-hidden="true"></span>
+        <span class="doc-meta__field">
+          <span class="doc-meta__label">核验</span><time class="doc-meta__value" datetime="2026-12-12">2026-12-12</time>
+        </span>
+      
+    </aside>
+  
+  
+                  
+
+
+  
+  
+
+
+<h1 id="nvidia-profile-inspector">NVIDIA 进阶优化（五）：Profile Inspector 深度调校与陷阱辨析<a class="headerlink" href="#nvidia-profile-inspector" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>分类</strong>：显卡优化 · NVIDIA</p>
+<p><strong>适用场景</strong>：系统未安装 NVIDIA App、新版驱动不再内置旧版控制面板、或需要通过 <a href="https://github.com/Orbmu2k/nvidiaProfileInspector/releases">NVIDIA Profile Inspector（官方 Releases）</a> 直接调校底层 DRS（Driver Settings）配置库时，理清 ReBAR 之外的高频设置项、多值联动规则与常见认知误区。</p>
+<p><strong>系列定位</strong>：ReBAR 专项见<a href="../NVIDIA%E8%BF%9B%E9%98%B6%E4%BC%98%E5%8C%96-ReBAR%E5%BC%BA%E5%88%B6%E5%BC%80%E5%90%AF/">第（一）篇</a>，常规界面路径见<a href="../NVIDIA%E8%BF%9B%E9%98%B6%E4%BC%98%E5%8C%96-%E6%8E%A7%E5%88%B6%E9%9D%A2%E6%9D%BF%E8%AE%BE%E7%BD%AE/">控制面板清单</a>与 <a href="../NVIDIA%E8%BF%9B%E9%98%B6%E4%BC%98%E5%8C%96-DLSS%E8%B6%85%E5%88%86%E9%A2%84%E8%AE%BE%E6%A8%A1%E5%9E%8B/">DLSS 预设模型</a>；本文聚焦 NPI <code>3.x</code>（<code>3.0.2.1</code> 稳定版 / <code>3.0.2.3+</code>）下容易配错或产生冲突的底层参数。</p>
+</blockquote>
+<hr />
+<h2 id="g-sync">一、显示器隐藏配置与 G-SYNC / 低延迟联动<a class="headerlink" href="#g-sync" title="Permanent link">&para;</a></h2>
+<h3 id="11-0xedid-0x106d5cff">1.1 <code>0x&lt;厂商EDID小端&gt;:&lt;型号&gt;</code> 隐藏显示器档与 <code>0x106D5CFF</code><a class="headerlink" href="#11-0xedid-0x106d5cff" title="Permanent link">&para;</a></h3>
+<p>在控制面板中为非 G-SYNC 官方认证的 FreeSync / Adaptive-Sync 显示器勾选 <strong>「为所选显示器型号启用设置」</strong> 时，驱动除了改写全局 VRR 开关，还会新建一条以显示器硬件 ID 命名的隐藏配置文件（例如 HKC <code>HKC2405</code> 对应 <code>0x6321:0x2405</code>）：</p>
+<table>
+<thead>
+<tr>
+<th>设置项</th>
+<th>Hex ID</th>
+<th>作用与典型值</th>
+<th>注意事项</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Do Not Display This Profile In The Control Panel</code></td>
+<td><code>0x106D5CFF</code></td>
+<td><code>0</code> 显示 / <strong><code>1</code> 隐藏（控制面板自动写入）</strong></td>
+<td>防止显示器内部档位出现在 3D 程序管理列表中</td>
+</tr>
+<tr>
+<td><code>GSYNC - Application Mode</code></td>
+<td><code>0x1194F158</code></td>
+<td><code>0</code> Off / <strong><code>1</code> Fullscreen only</strong> / <code>2</code> Fullscreen and Windowed</td>
+<td>控制该显示器的每屏 G-SYNC 启用状态</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>⚠️ <strong>NPI 为什么不能直接像控制面板那样点一下就对显示器生效（Issue #467）？</strong>
+驱动仅在显示器重连或显示驱动重启时才重新读取该隐藏显示器档。NVIDIA 控制面板修改后会调用内部接口通知刷新，而单纯用 NPI 改写 DRS 不会立刻重新初始化显示器；无控制面板/App 时需热插拔显示器，或借由调用 <code>NvAPI_RestartDisplayDriver</code> 的工具（如 <a href="https://github.com/aufkrawall/green-scripts">green-scripts</a>）触发重载。</p>
+</blockquote>
+<h3 id="12-g-sync">1.2 全局 G-SYNC 与低延迟模式的「双写」真相<a class="headerlink" href="#12-g-sync" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>设置项</th>
+<th>Hex ID</th>
+<th>关键枚举值</th>
+<th>机制与常见误区</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GSYNC - Global Mode</code></td>
+<td><code>0x1094F1F7</code></td>
+<td><code>0</code> Off / <strong><code>1</code> Fullscreen only</strong> / <code>2</code> Fullscreen and Windowed</td>
+<td><code>1</code> 是驱动默认；Win11 下原生/FSO Flip 模型无边框通常亦可生效，选 <code>2</code> 易使桌面软件误触发 VRR</td>
+</tr>
+<tr>
+<td><code>GSYNC - Application Mode</code></td>
+<td><code>0x1194F158</code></td>
+<td>同上（全局与显示器档共用 ID）</td>
+<td>与 <code>0x1094F1F7</code> 保持一致</td>
+</tr>
+<tr>
+<td><code>GSYNC - Application State</code></td>
+<td><code>0x10A879CF</code></td>
+<td><strong><code>0</code> Allow</strong> / <code>1</code> Force Off / <code>2</code> Disallow / <code>3</code> ULMB / <code>4</code> Fixed Refresh</td>
+<td><code>0</code> 表示遵从 <code>VRR_MODE</code> 策略；单个老游戏闪屏可在此项改 <code>2</code> 或 <code>4</code></td>
+</tr>
+<tr>
+<td><code>Prefered Refreshrate</code></td>
+<td><code>0x0064B541</code></td>
+<td><code>0</code> App / <strong><code>1</code> Highest available</strong></td>
+<td>开启 G-SYNC 时控制面板会自动设为 <code>1</code>，<strong>仅限制独占全屏 3D 应用的刷新率选择，不改变桌面空载频率</strong></td>
+</tr>
+<tr>
+<td><code>Ultra Low Latency - CPL State</code></td>
+<td><code>0x0005F543</code></td>
+<td><code>0</code> Off / <strong><code>1</code> On</strong> / <code>2</code> Ultra</td>
+<td>控制面板状态记录项（与实际开关配套）</td>
+</tr>
+<tr>
+<td><code>Ultra Low Latency - Enabled</code></td>
+<td><code>0x10835000</code></td>
+<td><strong><code>0</code> Off</strong> / <code>1</code> On（驱动 <code>430.00+</code>）</td>
+<td><strong>仅 <code>Ultra</code> 档会置 <code>1</code></strong></td>
+</tr>
+<tr>
+<td><code>Maximum Pre-Rendered Frames</code></td>
+<td><code>0x007BA09E</code></td>
+<td><code>0</code> App / <strong><code>1</code>–<code>8</code></strong></td>
+<td>限制 DX9 / DX11 的 CPU 预渲染帧队列</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>控制面板「开」vs「超高」在 DRS 里的实际对应关系（<a href="https://github.com/Orbmu2k/nvidiaProfileInspector/issues/318">NPI Issue #318</a>）</strong>：</li>
+<li><strong>低延迟模式 = 开（<code>On</code>）</strong>：<code>0x0005F543 = 1</code> + <code>0x10835000 = 0</code> + <code>0x007BA09E = 1</code>。仅将 DX9 / DX11 渲染队列压至 1 帧，没有 Ultra 按帧即时提交带来的微卡顿副作用。</li>
+<li><strong>低延迟模式 = 超高（<code>Ultra</code>）</strong>：<code>0x0005F543 = 2</code> + <code>0x10835000 = 1</code> + <code>0x007BA09E = 1</code>。</li>
+<li><strong>与 Reflex / V-Sync 的优先关系</strong>：DX12 / Vulkan 游戏内部自行管理队列，低延迟模式基本只影响 DX9 / DX11；任何游戏一旦启用 <strong>NVIDIA Reflex</strong>，都会直接接管并覆盖驱动级低延迟设置，且在 <code>G-SYNC + V-Sync + Reflex</code> 下会自动把帧率压在显示器刷新率以下（详见 <a href="https://nvprofileinspector.com/g-sync-low-latency/">Blur Busters 实测与配方</a>）。</li>
+</ul>
+<hr />
+<h2 id="cuda-force-p2">二、电源管理与 CUDA Force P2：锁频、功耗与稳定性取舍<a class="headerlink" href="#cuda-force-p2" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>设置项</th>
+<th>Hex ID</th>
+<th>枚举值</th>
+<th>默认值与实测效果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Power Management - Mode</code></td>
+<td><code>0x1057EB71</code></td>
+<td><code>0</code> Adaptive / <code>1</code> Prefer maximum performance / <code>5</code> Optimal performance</td>
+<td><strong>默认是 <code>5</code>（<code>Optimal performance</code>，对应控制面板「正常」）</strong></td>
+</tr>
+<tr>
+<td><code>CUDA - Force P2 State</code></td>
+<td><code>0x50166C5E</code></td>
+<td><code>0</code> Off / <code>1</code> On</td>
+<td><strong>默认是 <code>1</code>（<code>On</code>）</strong></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>全局设 <code>0x1057EB71 = 1</code> 的明确后果</strong>：只要在全局 <code>Base Profile</code> 设为 <code>1</code>，即使桌面完全闲置（<code>nvidia-smi -q -d PERFORMANCE</code> 明确显示 <code>Idle : Active</code>），GPU 依然会长期停留在 <code>P0</code> 满频档（RTX 4070 Laptop 实测桌面空闲核心 <code>2175 MHz</code>、显存 <code>8001 MHz</code>、功耗约 <code>16.2 W</code>）。在游戏满载下，它与 <code>5</code>（正常）同样会升至 <code>P0</code>，公开对比（<a href="https://nvprofileinspector.com/power-management/">NPI Power Management</a>）未测出平均帧提升；只有<strong>确认需要零空载降频、并明确接受待机多耗电与轻度发热</strong>，或针对极少数轻载掉频游戏做单程序覆盖时，才使用 <code>1</code>。</li>
+<li><strong><code>CUDA - Force P2 State</code>（<code>0x50166C5E</code>）机制</strong>：默认开启（<code>1</code>）会在 CUDA 计算或部分编码器/计算负载运行时，把显存频率强行降一档至 <code>P2</code> 状态（通常低 ~500 MHz）以保计算精度与稳定余量；设为 <code>0</code>（<code>Off</code>）可防止后台录屏、串流或算子顺带拖低显存频率，但在本地 AI 推理或显存有较高超频时可能损失稳定性。BabelTechReviews 在 RTX 3080 上测试 15 款游戏的结论是：关掉后平均帧并无明显差距（<a href="https://nvprofileinspector.com/power-management/">NPI 说明</a>）。</li>
+</ul>
+<hr />
+<h2 id="vulkanopengl">三、Vulkan/OpenGL 呈现、纹理过滤与抗锯齿伽马校正<a class="headerlink" href="#vulkanopengl" title="Permanent link">&para;</a></h2>
+<h3 id="31-vulkanopengl-present-method0x20d690f8-gpu">3.1 <code>Vulkan/OpenGL Present Method</code>（<code>0x20D690F8</code>）与首选 GPU<a class="headerlink" href="#31-vulkanopengl-present-method0x20d690f8-gpu" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>设置项</th>
+<th>Hex ID</th>
+<th>枚举值</th>
+<th>关键辨析</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Vulkan/OpenGL Present Method</code></td>
+<td><code>0x20D690F8</code></td>
+<td><code>0</code> Prefer native / <code>1</code> Prefer layered on DXGI Swapchain / <strong><code>2</code> Auto（SDK 默认）</strong></td>
+<td><strong>注意：<code>0</code> 不是默认，<code>2</code> 才是默认</strong></td>
+</tr>
+<tr>
+<td><code>OpenGL - Implicit GPU Affinity</code>（驱动内名 <code>Preferred OpenGL GPU</code>）</td>
+<td><code>0x20D0F3E6</code></td>
+<td><strong><code>"autoselect"</code>（默认字符串）</strong> 或控制面板生成的硬件标识串（<code>STRING</code> 类型）</td>
+<td>NPI 3.x 另有 <code>0x20E19453</code>；<a href="https://documentation.help/nvWmi-win10/profileSettings.html">NVWMI 文档</a>注明该串由控制面板内部写入、不建议手改</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>不要把全局 <code>0x20D690F8</code> 强锁为 <code>0</code>（<code>Prefer native</code>）</strong>：全局 <code>0</code> 会禁用在 DXGI 交换链上分层呈现的能力，影响 Vulkan / OpenGL 程序在 Win11 下借助 <strong>DXGI 翻转模型</strong>获得更好的窗口/无边框多任务、VRR 协同与 Win11 窗口化游戏优化/Auto HDR 体验（详见 <a href="https://nvprofileinspector.com/nvidia-control-panel/">NVProfileInspector 控制面板对照</a> 与 <a href="https://nvprofileinspector.com/g-sync-low-latency/">G-SYNC 指南</a>）。全局保持 <strong><code>2</code>（<code>Auto</code>）</strong> 交由驱动调度，仅针对特定程序再单独设 <code>1</code> 或 <code>0</code>。</li>
+<li><strong><code>0x20D0F3E6</code> 设备串何时需改回 <code>"autoselect"</code></strong>：笔记本在 BIOS 长期锁定纯独显直连（<code>dGPU Only</code>）时，固定指向独显串与 <code>"autoselect"</code> 等价；但若日后切回混合输出（Hybrid/Optimus）或更换显卡拓扑，保留写死的设备串会让轻度 OpenGL 桌面应用持续唤醒独显，此时应恢复 <code>"autoselect"</code>。</li>
+</ul>
+<h3 id="32">3.2 纹理过滤四项与反向命名陷阱<a class="headerlink" href="#32" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>设置项</th>
+<th>Hex ID</th>
+<th>枚举值</th>
+<th>默认值与联动说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Texture Filtering - Quality</code></td>
+<td><code>0x00CE2691</code></td>
+<td><code>0xFFFFFFF6</code> High quality / <strong><code>0</code> Quality（默认）</strong> / <code>0x0A</code> Performance / <code>0x14</code> High performance</td>
+<td>现代显卡设为 Performance/High performance 几乎无帧数收益，反易引出闪烁与纹理断层</td>
+</tr>
+<tr>
+<td><code>Texture Filtering - Trilinear Optimization</code></td>
+<td><code>0x002ECAF2</code></td>
+<td><strong><code>0</code> On（默认，High quality 时忽略）</strong> / <code>1</code> Off</td>
+<td><strong>宏名陷阱</strong>：头文件宏名为反向 <code>PS_TEXFILTER_DISABLE_TRILIN_SLOPE</code>，<code>0</code> 代表驱动默认允许斜率优化；<code>0x00CE2691</code> 设 <code>High quality</code> 时此项自动失效</td>
+</tr>
+<tr>
+<td><code>Anisotropic Filter - Sample Optimization</code></td>
+<td><code>0x00E73211</code></td>
+<td><strong><code>0</code> Off（默认）</strong> / <code>1</code> On</td>
+<td>设 <code>High performance</code> 时常被旧习惯顺手打开，建议保持 <code>0</code>（<code>Off</code>）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="33-antialiasing-gamma-correction0x107d639d">3.3 纠偏：<code>Antialiasing - Gamma Correction</code>（<code>0x107D639D</code>）到底管什么<a class="headerlink" href="#33-antialiasing-gamma-correction0x107d639d" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>值</th>
+<th>头文件宏名</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0x00000000</code></td>
+<td><code>AA_MODE_GAMMACORRECTION_OFF</code></td>
+<td>关闭伽马校正混合</td>
+</tr>
+<tr>
+<td><strong><code>0x00000002</code></strong></td>
+<td><code>AA_MODE_GAMMACORRECTION_ON_ALWAYS</code></td>
+<td><strong>Fermi 及以后架构默认开启</strong></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>误区澄清</strong>：这项开关<strong>不会修改显示器 Gamma、Windows 色彩配置（ICC）、HDR 曲线，也不会覆盖现代 DX11/DX12 游戏自带的后处理调色</strong>。按 <a href="https://www.nvidia.com/content/Control-Panel-Help/vLatest/en-us/mergedProjects/nv3d/Manage_3D_Settings_%28Reference%29.htm">NVIDIA 官方参考</a> 与 <a href="https://www.itechguides.com/nvidia-anti-aliasing-gamma-correction-what-it-does-and-whether-to-enable-it/">iTechGuides 技术解析</a>，它控制的是<strong>支持路径下几何锯齿（主要面向 OpenGL 与传统硬件 MSAA）在边缘 Resolve 阶段是否先转入线性空间混合覆盖率</strong>。绝大多数采用延迟渲染 + TAA / DLAA / DLSS 的现代 3D 游戏完全忽略此项。</li>
+<li><strong>什么时候确实该关 <code>0</code></strong>：当你游玩 <strong>OpenGL 游戏且启用了复杂自定义着色器</strong>——典型案例是 <strong>《我的世界》（Minecraft Java 版）开启光影后出现纹理边界紊乱或边缘亮暗错位</strong>——将该程序档案（或全局，对现代 DX11/DX12 游戏通常无影响）的 <code>0x107D639D</code> 设为 <code>0</code>（<code>Off</code>）即可稳定规避。</li>
+</ul>
+<hr />
+<h2 id="_1">四、着色器缓存大小与清理边界要点<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong><code>0x00AC8497</code>（<code>Shader Cache - Cache Size</code>）</strong>：以 MB 为单位存储，<code>0</code> 为 Off、<strong><code>0x00004000</code>（<code>16GB</code>）为现代驱动头文件默认上限</strong>、<code>0x00019000</code> 为 <code>100GB</code>、<code>0xFFFFFFFF</code> 为 <code>Unlimited</code>（另有 <code>0x208F3F2E</code> 负责独立控制 OpenGL 缓存 <code>Enabled</code>）。</li>
+<li><strong>必须知道的清理边界（避坑关键）</strong>：</li>
+<li><strong>常规驱动安装包覆盖升级 / 勾选官方清洁安装，默认不会清空 <code>%LOCALAPPDATA%\NVIDIA\DXCache</code> 与 <code>%LOCALAPPDATA%Low\NVIDIA\DXCache</code></strong>，Windows 系统「磁盘清理」也只清理微软的 <code>D3DSCache</code>（见 <a href="https://www.xda-developers.com/nvidia-had-quietly-taken-40gb-of-my-c-drive-for-a-feature-that-i-was-barely-using-at-all/">XDA 实测</a> 与 <a href="https://nvidia.custhelp.com/app/answers/detail/a_id/5735/~/deleting-nvidia-shader-cache-files">NVIDIA KB #5735</a>）；</li>
+<li>只有<strong>使用 DDU 并清理着色器缓存，或手动删除上述两个 <code>DXCache</code> 目录内容</strong>，历史累积才会归零；</li>
+<li>若你的系统盘（<code>C:</code>）容量偏小（如 150 GB 级别）且平时直接用官方安装器升级驱动，不要无脑选 <code>Unlimited</code>，保持 <code>16GB</code> 默认值或按盘余量选定额更稳妥；<strong>仅有每次必用 DDU 重装驱动、或主动周期清理 <code>DXCache</code> 习惯的用户，才适合放心开 <code>Unlimited</code></strong>。更完整的目录与维护边界见 <a href="../%E7%9D%80%E8%89%B2%E5%99%A8%E7%BC%93%E5%AD%98%E4%B8%8E%E6%B8%85%E7%90%86%E8%BE%B9%E7%95%8C/">着色器缓存与清理边界</a>。</li>
+</ul>
+<hr />
+<h2 id="dlss-0x10e41e010x10e41e06">五、DLSS 驱动级覆盖家族（<code>0x10E41E01</code>–<code>0x10E41E06</code>）与工具冲突<a class="headerlink" href="#dlss-0x10e41e010x10e41e06" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>设置项</th>
+<th>Hex ID</th>
+<th>最低驱动</th>
+<th>作用与核心边界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DLSS - Enable DLL Override</code></td>
+<td><code>0x10E41E01</code></td>
+<td>R570+</td>
+<td>运行时以系统 NGX OTA 模型替换 DLSS-SR（不改动游戏目录原文件）</td>
+</tr>
+<tr>
+<td><code>DLSS-RR - Enable DLL Override</code></td>
+<td><code>0x10E41E02</code></td>
+<td>R570+</td>
+<td>运行时替换光线重建（DLSS-RR）模型</td>
+</tr>
+<tr>
+<td><code>DLSS-FG - Enable DLL Override</code></td>
+<td><code>0x10E41E03</code></td>
+<td>R570+</td>
+<td>运行时替换帧生成（DLSS-FG）模型</td>
+</tr>
+<tr>
+<td><code>DLSS-NR - Enable DLL Override</code></td>
+<td><code>0x10E41E04</code></td>
+<td><code>610.47</code></td>
+<td><strong>DLSS 5（3D-Guided Neural Rendering）模型覆写</strong></td>
+</tr>
+<tr>
+<td><code>DLSS-NR - Enable Streamline Override</code></td>
+<td><code>0x10E41E05</code></td>
+<td><code>610.47</code></td>
+<td><strong>DLSS 5 Streamline 插件覆写</strong></td>
+</tr>
+<tr>
+<td><code>DLSS - Enable Streamline Override</code></td>
+<td><code>0x10E41E06</code></td>
+<td><code>616.56</code></td>
+<td>强制用 NGX OTA 替换游戏目录自带 Streamline（<code>sl.*.dll</code>）</td>
+</tr>
+<tr>
+<td><code>DLSS - Forced Preset Letter</code></td>
+<td><code>0x10E41DF3</code></td>
+<td>R570+</td>
+<td>配合 <code>0x10E41E01</code> 强制模型预设（如 <code>0x00FFFFFF</code> 推荐、<code>B</code>=K、<code>C</code>=L、<code>D</code>=M）</td>
+</tr>
+</tbody>
+</table>
+<p>使用时务必避开以下 <strong>4 条常见深坑</strong>：</p>
+<ol>
+<li><strong>驱动级 OTA 覆写 vs 手动替换游戏目录文件（如 DLSS Swapper）直接冲突</strong>：</li>
+<li><code>0x10E41E01</code>–<code>03</code> 读取的是 <code>%ProgramData%\NVIDIA\NGX\models\</code>（参见 <a href="https://github.com/NVIDIA-RTX/Streamline/blob/main/source/core/sl.ota/ota.cpp">Streamline <code>ota.cpp</code></a>）并在运行期覆盖游戏所载 DLL。即使未装 NVIDIA App，驱动也会在游戏启动时调用 <code>nvngx_update.exe</code> 拉取模型（通常首次进游戏触发下载、<strong>重启游戏一次才正式生效</strong>；可用开源工具 <a href="https://github.com/aufkrawall/dlssdl"><code>dlssdl</code></a> 查询与下载）。</li>
+<li>反过来，<strong>如果你打算用 DLSS Swapper 或手动拷入特定版本的 <code>nvngx_dlss*.dll</code>，全局 <code>Base Profile</code> 必须保持 <code>0x10E41E01</code>–<code>03 = 0</code>（Off）</strong>，否则驱动会再次用 <code>NGX\models\</code> 覆盖掉你手动放进去的文件。</li>
+<li><strong>禁止全局打开去碰反作弊联机网游</strong>：NVIDIA 预定义游戏档案本身不带用户的 DLSS 覆写值，所以 <code>Base Profile</code> 里开启 <code>1</code> 会无差别作用到所有未单独禁止的网游（<a href="https://nvprofileinspector.com/is-it-safe/">NPI 安全指南</a>）。哪怕你走驱动级覆写路线，也强烈建议<strong>只在单机游戏档案中逐个启用</strong>。</li>
+<li><strong>只开 DLL 覆写不设预设，老游戏未必切换 Transformer</strong>：对于显式锁定了旧版预设的游戏，仅开 <code>0x10E41E01 = 1</code> 不足以切出 Preset K/M，需配合 <code>0x10E41DF3</code> 设为 <code>Use recommended preset</code>（<code>0x00FFFFFF</code>）或指定字母（<a href="https://nividiaprofileinspector.org/nvidia-profile-inspector-dlss-override/">NPI DLSS 教程</a>；遇新驱动全局预设失效时可逐游戏设置，参考 <a href="https://github.com/Orbmu2k/nvidiaProfileInspector/issues/371">Issue #371</a>）。</li>
+<li><strong><code>0x10E41E06</code> 不要全局开，<code>DLSS-NR</code>（DLSS 5）在 RTX 40 上尚未开放</strong>：</li>
+<li>全局开 <code>0x10E41E06 = 1</code> 会强制替换游戏目录原本匹配的 <code>sl.*.dll</code>，已知会在《红色沙漠》等游戏中触发大量 <code>kBufferTypeDepth</code> / <code>kBufferTypeMotionVectors</code> 错误甚至无法正常启用插帧（见 <a href="https://github.com/CosmicFungi/CrimsonDesertDlssFixer">CrimsonDesertDlssFixer</a>）。</li>
+<li><code>DLSS-NR</code>（DLSS 5 神经渲染）截至驱动 <code>621.47</code> 官方仅面向 <strong>RTX 50 系列与 RTX Spark</strong> 开放，RTX 40 系列仍处 Planned 占位阶段（见 <a href="https://www.nvidia.com/en-us/geforce/news/nba-2k27-dlss-5-3d-guided-neural-rendering-geforce-game-ready-driver/">NVIDIA 616.64 公告</a> 与 <a href="https://www.dlss5.net/dlss-5-rtx-40-series">DLSS 5 RTX 40 状态追踪</a>）。</li>
+</ol>
+<hr />
+<h2 id="nvidia-app">六、备份、核验与回退（无需控制面板 / NVIDIA App）<a class="headerlink" href="#nvidia-app" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c"># 导出当前全部与 NVIDIA 默认值不同的自定义覆写（支持无 UI 快速盘点）</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="p">.\</span><span class="n">nvidiaProfileInspector</span><span class="p">.</span><span class="n">exe</span> <span class="n">-exportCustomized</span>
+</code></pre></div>
+<ul>
+<li>导出的 <code>CustomProfiles_*.nip</code> 内记录十进制 <code>&lt;SettingID&gt;</code>（如 <code>294973784</code> 即 <code>0x1194F158</code>、<code>11306135</code> 即 <code>0x00AC8497</code>），核验完毕可长期留档备份（重装或 DDU 换驱动后可对照/导入），不需要留在工具目录可随时删除；</li>
+<li>回退任意单项只需在 NPI 中选中该行点击工具栏「<strong>恢复 NVIDIA 默认值</strong>（Reset to default）」并点击右上角 <code>Apply Changes</code>。</li>
+</ul>
+<hr />
+<h2 id="_2">事实核查记录<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>声明</th>
+<th>核查结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>低延迟模式「开」对应 <code>0x0005F543 = 1</code> + <code>0x10835000 = 0</code> + <code>0x007BA09E = 1</code>，「超高」才置 <code>0x10835000 = 1</code></td>
+<td>✅ 属实：<code>CustomSettingNames.xml</code> 与 NPI Issue <code>#318</code> 实测确认</td>
+</tr>
+<tr>
+<td>全局 <code>Power Management - Mode = 1</code> 会在完全闲置下维持 <code>P0</code> 高频且公开测试无平均帧增益</td>
+<td>✅ 属实：实机 <code>nvidia-smi -q -d PERFORMANCE</code> 测得 <code>Idle : Active</code> 仍居 <code>P0 / 2175 MHz / 16.22 W</code>，与 NPI 电源测试汇总结论一致</td>
+</tr>
+<tr>
+<td><code>CUDA - Force P2 State</code> 默认 <code>1</code> 会降显存频率、关掉无明显游戏平均帧差</td>
+<td>✅ 属实：<code>CustomSettingNames.xml</code> 默认 <code>1</code>；BabelTechReviews 15 款游戏实测支持该结论</td>
+</tr>
+<tr>
+<td><code>Vulkan/OpenGL Present Method</code> 默认值为 <code>2</code>（<code>Auto</code>）而非 <code>0</code>（<code>Prefer native</code>），全局 <code>0</code> 会阻断 DXGI 分层与 Auto HDR</td>
+<td>✅ 属实：<code>NvApiDriverSettings.h</code> 中 <code>OGL_CPL_PREFER_DXPRESENT_DEFAULT = OGL_CPL_PREFER_DXPRESENT_AUTO (2)</code>；NPI 参数对照指出该项影响窗口性能与 G-SYNC</td>
+</tr>
+<tr>
+<td><code>Antialiasing - Gamma Correction</code> 在 Fermi+ 默认 <code>2</code>，仅作用于 OpenGL / 传统 MSAA 线性混合，不会破坏现代 HDR/TAA 游戏色配</td>
+<td>✅ 属实：<code>NvApiDriverSettings.h</code> 标明 <code>DEFAULT_FERMI = 2</code>；NVIDIA 官方 3D 设置参考与 iTechGuides 文档均标明其服务于 OpenGL/MSAA 边缘解析</td>
+</tr>
+<tr>
+<td><code>Shader Cache - Cache Size</code> 默认 <code>0x4000</code>（<code>16 GB</code>）；常规安装器覆盖升级与磁盘清理不清除 NVIDIA <code>DXCache</code></td>
+<td>✅ 属实：<code>NvApiDriverSettings.h</code>、<code>NVIDIA KB #5735</code> 与 XDA 2026-09 实测一致</td>
+</tr>
+<tr>
+<td>全局 <code>0x10E41E01</code>–<code>03</code> 会通过 <code>NGX\models</code> 覆盖手动目录换 DLL；全局 <code>0x10E41E06</code> 易引起 Streamline 错配；<code>DLSS-NR</code>（DLSS 5）截至 <code>621.47</code> 未对 RTX 40 官方开放</td>
+<td>✅ 属实：Streamline <code>ota.cpp</code>、CrimsonDesertDlssFixer、NVIDIA 616.64 公告及 DLSS 5 追踪页均可证</td>
+</tr>
+</tbody>
+</table>
+<p><strong>参考来源：</strong></p>
+<ul>
+<li><a href="https://github.com/NVIDIA/nvapi/blob/main/NvApiDriverSettings.h">NVIDIA / nvapi — <code>NvApiDriverSettings.h</code>（各设置 ID 与默认值头文件真源）</a></li>
+<li><a href="https://github.com/Orbmu2k/nvidiaProfileInspector/releases">Orbmu2k/nvidiaProfileInspector — CustomSettingNames.xml 与 Releases</a></li>
+<li><a href="https://github.com/Orbmu2k/nvidiaProfileInspector/issues/318">Orbmu2k/nvidiaProfileInspector Issue #318（低延迟模式单双写差异）</a></li>
+<li><a href="https://github.com/Orbmu2k/nvidiaProfileInspector/issues/467">Orbmu2k/nvidiaProfileInspector Issue #467（显示器隐藏 G-SYNC 档 <code>0x106D5CFF</code> 与重载行为）</a></li>
+<li><a href="https://github.com/Orbmu2k/nvidiaProfileInspector/issues/371">Orbmu2k/nvidiaProfileInspector Issue #371（新驱动下 DLSS 预设字母与作用域）</a></li>
+<li><a href="https://github.com/NVIDIA-RTX/Streamline/blob/main/source/core/sl.ota/ota.cpp">NVIDIA-RTX/Streamline — <code>source/core/sl.ota/ota.cpp</code>（<code>SL_DLSS_OVERRIDE_ID</code> 与 <code>ProgramData\NVIDIA\NGX\models</code> 机制）</a></li>
+<li><a href="https://documentation.help/nvWmi-win10/profileSettings.html">NVWMI Reference — <code>Preferred OpenGL GPU</code> (<code>0x20D0F3E6</code>) 规范</a></li>
+<li><a href="https://www.nvidia.com/content/Control-Panel-Help/vLatest/en-us/mergedProjects/nv3d/Manage_3D_Settings_%28Reference%29.htm">NVIDIA 官方 — 管理 3D 设置（参考）</a></li>
+<li><a href="https://nvidia.custhelp.com/app/answers/detail/a_id/5735/~/deleting-nvidia-shader-cache-files">NVIDIA 官方 — KB #5735：Deleting NVIDIA Shader Cache files（默认 16 GB 与清理步骤）</a></li>
+<li><a href="https://www.nvidia.com/en-us/geforce/news/nba-2k27-dlss-5-3d-guided-neural-rendering-geforce-game-ready-driver/">NVIDIA 官方 — GeForce 616.64 与 DLSS 5 / Dynamic MFG 说明</a></li>
+<li><a href="https://nvprofileinspector.com/nvidia-control-panel/">NVProfileInspector.com — 控制面板与 NPI 全设置对照（Vulkan/OpenGL 与纹理过滤）</a></li>
+<li><a href="https://nvprofileinspector.com/power-management/">NVProfileInspector.com — Power Management / G-SYNC / Shader Cache / DLSS Override / Safety</a></li>
+<li><a href="https://nividiaprofileinspector.org/nvidia-profile-inspector-dlss-override/">NividiaProfileInspector.org — Anti-Aliasing 与 DLSS Override 指南</a></li>
+<li><a href="https://www.itechguides.com/nvidia-anti-aliasing-gamma-correction-what-it-does-and-whether-to-enable-it/">iTechGuides — Nvidia Anti Aliasing Gamma Correction: On or Off?</a></li>
+<li><a href="https://www.xda-developers.com/nvidia-had-quietly-taken-40gb-of-my-c-drive-for-a-feature-that-i-was-barely-using-at-all/">XDA Developers — 40GB DXCache 占盘实测与跨驱动不自动清理机制</a></li>
+<li><a href="https://github.com/CosmicFungi/CrimsonDesertDlssFixer">GitHub — CosmicFungi/CrimsonDesertDlssFixer（全局 <code>0x10E41E06</code> Streamline 覆写冲突例证）</a></li>
+<li><a href="https://github.com/aufkrawall/dlssdl">GitHub — aufkrawall/dlssdl（NGX OTA 模型检索工具）</a></li>
+<li><a href="https://github.com/aufkrawall/green-scripts">GitHub — aufkrawall/green-scripts（显示器 G-SYNC 隐藏档位切换与驱动重启脚本）</a></li>
+<li><a href="https://www.heise.de/en/news/DLSS-5-Nvidia-is-finally-bringing-neural-rendering-to-RTX-40-cards-11441795.html">heise online — DLSS 5 RTX 40 计划与性能实测</a></li>
+<li><a href="https://www.dlss5.net/dlss-5-rtx-40-series">DLSS 5 RTX 40 Series 支持状态追踪</a></li>
+</ul>
+
+
+
+
+
+
+
+  
+    
+  
+  
+    
+  
+
+
+  <aside class="md-source-file">
+    
+      
+  <span class="md-source-file__fact">
+    <span class="md-icon" title="最后更新">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
+    </span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月12日 06:56:18 UTC">2026年12月12日</span>
+  </span>
+
+    
+    
+      
+  <span class="md-source-file__fact">
+    <span class="md-icon" title="创建日期">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M14.47 15.08 11 13V7h1.5v5.25l3.08 1.83c-.41.28-.79.62-1.11 1m-1.39 4.84c-.36.05-.71.08-1.08.08-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8c0 .37-.03.72-.08 1.08.69.1 1.33.32 1.92.64.1-.56.16-1.13.16-1.72 0-5.5-4.5-10-10-10S2 6.5 2 12s4.47 10 10 10c.59 0 1.16-.06 1.72-.16-.32-.59-.54-1.23-.64-1.92M18 15v3h-3v2h3v3h2v-3h3v-2h-3v-3z"/></svg>
+    </span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月12日 06:56:18 UTC">2026年12月12日</span>
+  </span>
+
+    
+    
+    
+  </aside>
+
+
+
+
+
+                
+
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="页脚" >
+        
+          
+          <a href="../NVIDIA%E8%BF%9B%E9%98%B6%E4%BC%98%E5%8C%96-App%E8%AE%BE%E7%BD%AE%E4%B8%8E%E8%B6%85%E9%A2%91/" class="md-footer__link md-footer__link--prev" aria-label="上一页: NVIDIA 进阶优化 - App 设置与超频">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                上一页
+              </span>
+              <div class="md-ellipsis">
+                NVIDIA 进阶优化 - App 设置与超频
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../DLSS%E5%B8%A7%E7%94%9F%E6%88%90%E4%BD%8E%E5%BB%B6%E6%97%B6%E6%A8%A1%E5%BC%8F%E4%B8%8E%E5%BB%B6%E8%BF%9F%E7%9A%84%E5%85%B3%E7%B3%BB/" class="md-footer__link md-footer__link--next" aria-label="下一页: DLSS 帧生成、低延时模式与延迟的关系">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                下一页
+              </span>
+              <div class="md-ellipsis">
+                DLSS 帧生成、低延时模式与延迟的关系
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.indexes", "navigation.expand", "navigation.top", "navigation.footer", "navigation.tracking", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

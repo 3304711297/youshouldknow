@@ -3736,6 +3736,8 @@
       
         
       
+        
+      
     
     
     
@@ -3884,6 +3886,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../NVIDIA%E8%BF%9B%E9%98%B6%E4%BC%98%E5%8C%96-ProfileInspector%E6%B7%B1%E5%BA%A6%E8%B0%83%E6%A0%A1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NVIDIA 进阶优化 - Profile Inspector 深度调校
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../DLSS%E5%B8%A7%E7%94%9F%E6%88%90%E4%BD%8E%E5%BB%B6%E6%97%B6%E6%A8%A1%E5%BC%8F%E4%B8%8E%E5%BB%B6%E8%BF%9F%E7%9A%84%E5%85%B3%E7%B3%BB/" class="md-nav__link">
         
   
@@ -4003,7 +4033,7 @@
   <a href="#rebar" class="md-nav__link">
     <span class="md-ellipsis">
       
-        一、ReBAR 是什么，开不开
+        一、ReBAR 是什么、驱动白名单与版本差异
       
     </span>
   </a>
@@ -4014,7 +4044,7 @@
   <a href="#bios" class="md-nav__link">
     <span class="md-ellipsis">
       
-        二、第一步：BIOS 前置设置
+        二、第一步：BIOS 与硬件前提
       
     </span>
   </a>
@@ -4022,21 +4052,77 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#profile-inspector" class="md-nav__link">
+  <a href="#nvidia-app-vs-profile-inspector-3x" class="md-nav__link">
     <span class="md-ellipsis">
       
-        三、第二步：Profile Inspector 强制开启
+        三、第二步：两种调整方式（NVIDIA App vs Profile Inspector 3.x）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="三、第二步：两种调整方式（NVIDIA App vs Profile Inspector 3.x）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#anvidia-app-1109" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        方式 A：NVIDIA App 11.0.9+ 原生开关（仅开/关）
       
     </span>
   </a>
   
 </li>
+        
+          <li class="md-nav__item">
+  <a href="#bnvidia-profile-inspector-3021-3023" class="md-nav__link">
+    <span class="md-ellipsis">
       
-        <li class="md-nav__item">
+        方式 B：NVIDIA Profile Inspector 3.0.2.1+ / 3.0.2.3+（完整控制）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="方式 B：NVIDIA Profile Inspector 3.0.2.1+ / 3.0.2.3+（完整控制）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#rebar-7-61656" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ReBAR 全 7 项参数对照（616.56+ 与旧版驱动差异）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        四、验证与回退
+        操作步骤与高频报错排障
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ui" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        四、验证与回退（不依赖控制面板 UI）
       
     </span>
   </a>
@@ -6670,7 +6756,7 @@
   <a href="#rebar" class="md-nav__link">
     <span class="md-ellipsis">
       
-        一、ReBAR 是什么，开不开
+        一、ReBAR 是什么、驱动白名单与版本差异
       
     </span>
   </a>
@@ -6681,7 +6767,7 @@
   <a href="#bios" class="md-nav__link">
     <span class="md-ellipsis">
       
-        二、第一步：BIOS 前置设置
+        二、第一步：BIOS 与硬件前提
       
     </span>
   </a>
@@ -6689,21 +6775,77 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#profile-inspector" class="md-nav__link">
+  <a href="#nvidia-app-vs-profile-inspector-3x" class="md-nav__link">
     <span class="md-ellipsis">
       
-        三、第二步：Profile Inspector 强制开启
+        三、第二步：两种调整方式（NVIDIA App vs Profile Inspector 3.x）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="三、第二步：两种调整方式（NVIDIA App vs Profile Inspector 3.x）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#anvidia-app-1109" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        方式 A：NVIDIA App 11.0.9+ 原生开关（仅开/关）
       
     </span>
   </a>
   
 </li>
+        
+          <li class="md-nav__item">
+  <a href="#bnvidia-profile-inspector-3021-3023" class="md-nav__link">
+    <span class="md-ellipsis">
       
-        <li class="md-nav__item">
+        方式 B：NVIDIA Profile Inspector 3.0.2.1+ / 3.0.2.3+（完整控制）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="方式 B：NVIDIA Profile Inspector 3.0.2.1+ / 3.0.2.3+（完整控制）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#rebar-7-61656" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ReBAR 全 7 项参数对照（616.56+ 与旧版驱动差异）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        四、验证与回退
+        操作步骤与高频报错排障
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ui" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        四、验证与回退（不依赖控制面板 UI）
       
     </span>
   </a>
@@ -6761,22 +6903,25 @@
 <h1 id="nvidia-profile-inspector-rebar">NVIDIA 进阶优化（一）：用 Profile Inspector 强制开启 ReBAR<a class="headerlink" href="#nvidia-profile-inspector-rebar" title="Permanent link">&para;</a></h1>
 <blockquote>
 <p><strong>分类</strong>：显卡优化 · NVIDIA</p>
-<p><strong>适用场景</strong>：RTX 30 系及更新显卡，想让未进 NVIDIA 白名单的游戏也用上 Resizable BAR（可调整大小 BAR），榨取额外性能。</p>
-<p><strong>需要工具</strong>：<a href="https://profileinspector.io/download/">NVIDIA Profile Inspector</a>（第三方免费绿色工具，解锁驱动里隐藏的配置项）。</p>
-<p>本文已对照社区多方资料核实，其中一处流传说法经核实需纠正，核查记录见文末。</p>
+<p><strong>适用场景</strong>：RTX 30 系（桌面/笔记本）及更新显卡，想为未进 NVIDIA 白名单的游戏强制开启 Resizable BAR（可调整大小 BAR），或为出现负优化的白名单游戏手动关闭它。</p>
+<p><strong>需要工具</strong>：<a href="https://github.com/Orbmu2k/nvidiaProfileInspector/releases">NVIDIA Profile Inspector 官方 Releases</a>（推荐 <code>3.0.2.1</code> 稳定版或 <code>3.0.2.3+</code> 预发布版；旧版 <code>2.4.x</code> 教程中的分组名与 <code>rBAR - Size Limit</code> 数据类型在新驱动上均已过时）。</p>
+<p>本文已对照 <code>CustomSettingNames.xml</code> 源码、NVIDIA 官方文档与社区实测核实；针对 <strong><code>616.56+</code> 驱动新增的 <code>0x000BFA21</code>（<code>rBAR - Enable v2</code>）</strong>、<strong>NPI <code>3.x</code> 分组迁移</strong>以及<strong>笔记本 NVIDIA App / 控制面板缺项排查</strong>做了完整更新，文末附核查记录。</p>
 </blockquote>
 <hr />
-<h2 id="rebar">一、ReBAR 是什么，开不开<a class="headerlink" href="#rebar" title="Permanent link">&para;</a></h2>
-<p><strong>Resizable BAR</strong> 是一项 PCIe 特性：传统模式下 CPU 一次只能访问显卡显存中 256MB 的窗口，ReBAR 让 CPU 可以直接访问<strong>全部显存</strong>，减少数据搬运次数、提高 CPU 与 GPU 协同效率。部分游戏帧数可提升约 10%，最低帧流畅度改善更明显。</p>
-<p>但 NVIDIA 驱动<strong>默认只对白名单游戏启用</strong> ReBAR，黑名单游戏强制禁用，其余大量游戏处于「没开」状态——这就是用 Profile Inspector 手动改的意义。</p>
-<p><strong>收益与风险</strong>（先看再动手）：</p>
+<h2 id="rebar">一、ReBAR 是什么、驱动白名单与版本差异<a class="headerlink" href="#rebar" title="Permanent link">&para;</a></h2>
+<p><strong>Resizable BAR</strong> 是一项 PCIe 特性：传统模式下 CPU 一次只能映射访问显卡显存中 <code>256 MB</code> 的窗口，开启后 CPU 可直接访问<strong>全部显存</strong>，减少分段搬运开销。NVIDIA 官方说明在实测中部分游戏能获数个百分点至最高 <strong>12%</strong> 的提升，但也存在性能反而下降的游戏——因此驱动<strong>默认按游戏 Profile 白/黑名单控制</strong>：</p>
 <ul>
-<li>大部分现代游戏有性能提升；<strong>部分网游 / 竞技游戏反而性能下降</strong>；</li>
-<li>建议的前提条件：<strong>显存留有余量</strong>、<strong>CPU 为高端且占用率不高</strong>，否则可能只有负提升；</li>
-<li>逐游戏测试，改一个测一个，别无脑全局开。</li>
+<li>以社区对公开驱动 <strong><code>621.14</code></strong> 安装包的解析为例：NVIDIA 预设仅在 <strong>58 个</strong>游戏配置档中开启 ReBAR，同时在 <strong>16 个</strong>配置档中显式关闭，其余未收录游戏处于未启用状态；</li>
+<li>大多数白名单配置档仅开启开关并保持默认 <strong><code>1 GB</code></strong> 的映射上限，仅少数游戏搭配了特定尺寸或选项（例如《荒野大镖客 2》使用 <code>1 GB</code> 且设 <code>rBAR - Options = 1</code>、《死亡循环》设为 <code>1.5 GB</code>、《暗黑破坏神 4》设为 <code>200 MB</code>）。</li>
 </ul>
-<h2 id="bios">二、第一步：BIOS 前置设置<a class="headerlink" href="#bios" title="Permanent link">&para;</a></h2>
-<p>ReBAR 生效的前提是 <strong>UEFI 引导 + 关闭 CSM</strong>。各主板开启路径：</p>
+<p><strong>调校原则与显存约束</strong>（先看再动手）：</p>
+<ul>
+<li><strong>强烈建议按游戏 Profile 逐个测试</strong>（改一个测一个）：官方指南明确不建议直接修改全局 <code>_GLOBAL_DRIVER_PROFILE (Base Profile)</code>，因为全局强制开启会把 ReBAR 推向原本未获批的游戏（虽会被驱动黑名单中显式写了 <code>Disabled</code> 的游戏挡住，但其余未测试游戏仍可能负提升或微卡顿）；</li>
+<li><strong>显存与 CPU 考量</strong>：官方 <code>CustomSettingNames.xml</code> 注释指出绝大多数白名单默认 <code>Size Limit</code> 为 <code>1GB</code>，仅个别游戏「<strong>可能</strong>（MAY）受益于更大的 Size Bar」。对 8GB 显存卡不建议盲目拉到 <code>4GB</code>–<code>16GB</code>，以 <strong><code>1GB</code></strong> 起步（或实测对比 <strong><code>1.5GB</code></strong>）更稳妥。</li>
+</ul>
+<hr />
+<h2 id="bios">二、第一步：BIOS 与硬件前提<a class="headerlink" href="#bios" title="Permanent link">&para;</a></h2>
+<p>驱动侧的切换<strong>只在硬件与固件已就绪时生效</strong>（RTX 30 系及更新架构原生支持；RTX 20 系不在支持清单内）。核心前提是 <strong>UEFI 引导 + 关闭 CSM + 开启 Above 4G 与 Re-Size BAR</strong>，各主板常见路径：</p>
 <table>
 <thead>
 <tr>
@@ -6804,46 +6949,103 @@
 </tbody>
 </table>
 <blockquote>
-<p>⚠️ <strong>纠正一个流传说法：开启 ReBAR 不需要关闭安全启动。</strong>
-正确要求是：<strong>UEFI 引导 + CSM 关闭</strong>。以华硕为例，Secure Boot 菜单中把 <code>OS Type</code> 设为 <code>Windows UEFI mode</code>（即安全启动保持正常开启的 Windows 模式）即可——部分教程把「设置为 Windows UEFI 模式」误传成了「关闭安全启动」。ReBAR 与安全启动不冲突。</p>
+<p>⚠️ <strong>纠正流传误区：开启 ReBAR 不需要关闭安全启动（Secure Boot）。</strong>
+真正要求是 <strong>UEFI 引导 + 关闭 CSM</strong>。以华硕为例，Secure Boot 菜单把 <code>OS Type</code> 设为 <code>Windows UEFI mode</code>（即正常开启安全启动）即可；部分旧教程误把「切换到 Windows UEFI 模式」写成了「关闭安全启动」。硬件链路与 256MB 假激活排查见 <a href="../../BIOS%E4%B8%8E%E5%9B%BA%E4%BB%B6/Above4G%E8%A7%A3%E7%A0%81%E4%B8%8EResizableBAR/">Above 4G 解码与 Resizable BAR 全链路验证</a>。</p>
 </blockquote>
-<h2 id="profile-inspector">三、第二步：Profile Inspector 强制开启<a class="headerlink" href="#profile-inspector" title="Permanent link">&para;</a></h2>
-<ol>
-<li>运行 <code>nvidiaProfileInspector.exe</code>；</li>
-<li>顶部<strong>先选中目标游戏的配置档（profile）</strong>（按游戏名搜索；改全局配置档虽一劳永逸，但容易把不兼容的网游也一起开了，不建议）；</li>
-<li>在 <strong><code>5 - Common</code></strong> 分组中找到三项，改为：</li>
-</ol>
+<hr />
+<h2 id="nvidia-app-vs-profile-inspector-3x">三、第二步：两种调整方式（NVIDIA App vs Profile Inspector 3.x）<a class="headerlink" href="#nvidia-app-vs-profile-inspector-3x" title="Permanent link">&para;</a></h2>
+<h3 id="anvidia-app-1109">方式 A：NVIDIA App <code>11.0.9+</code> 原生开关（仅开/关）<a class="headerlink" href="#anvidia-app-1109" title="Permanent link">&para;</a></h3>
+<p>自 <strong>NVIDIA App <code>11.0.9</code></strong> 起，官方在图形设置内新增了逐应用 ReBAR 开关：</p>
+<ul>
+<li><strong>路径</strong>：NVIDIA App → <strong>图形（Graphics）→ 程序设置（Program Settings）</strong> → 选中游戏 → <strong>驱动程序设置（Driver Settings）→ <code>Resizable BAR</code></strong>；</li>
+<li><strong>与 Profile Inspector 的关系</strong>：两者读写同一个驱动 DRS 配置库中的 <strong><code>0x000BFA21</code></strong>，后改的会覆盖先改的；App 仅提供开关、<strong>没有 <code>rBAR - Size Limit</code> 档位调节</strong>，也不提供全局配置入口；</li>
+<li><strong>笔记本端已知界面缺失现象</strong>：部分笔记本即使硬件与驱动已启用 ReBAR，NVIDIA App 程序设置中也可能完全看不到该开关，同时控制面板「系统信息」里也<strong>整行缺失</strong> <code>Resizable BAR</code> 字段（不是显示 <code>否 / No</code>）。社区日志追踪显示其根因为 <code>NvCplApi</code> 查询 <code>NVCPLAPI_SETTING_IS_RESIZABLE_BAR</code> 返回 <code>result:5</code> 导致 UI 隐藏该行——遇到此情况请直接用下面方式 B 与第四节 <code>nvidia-smi</code> 命令操作验证，不要误以为硬件不支持。</li>
+</ul>
+<h3 id="bnvidia-profile-inspector-3021-3023">方式 B：NVIDIA Profile Inspector <code>3.0.2.1+</code> / <code>3.0.2.3+</code>（完整控制）<a class="headerlink" href="#bnvidia-profile-inspector-3021-3023" title="Permanent link">&para;</a></h3>
+<p>自 <strong><code>3.0.1.11</code>（2026 年 4 月）</strong> 重构设置分组后，旧版 <code>2.4.x</code> 的 <strong><code>5 - Common</code></strong> 已被拆分为 <code>05</code> / <code>06</code> / <code>07</code> 三组，<strong>所有 ReBAR 设置项现均位于 <code>07 - System, Memory and Compute</code></strong>（旧名 <code>rBAR - Feature</code> 也已更名为 <code>rBAR - Enable</code>），也可在顶部搜索框直接输入 <code>ReBAR</code> 或 <code>Resizable Bar</code> 定位。</p>
+<h4 id="rebar-7-61656">ReBAR 全 7 项参数对照（<code>616.56+</code> 与旧版驱动差异）<a class="headerlink" href="#rebar-7-61656" title="Permanent link">&para;</a></h4>
 <table>
 <thead>
 <tr>
-<th>设置项</th>
-<th>值</th>
+<th>设置项（<code>3.x</code> 名称）</th>
+<th>Hex ID</th>
+<th>作用与枚举值</th>
+<th>建议操作</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>rBAR - Feature</code></td>
-<td><code>Enabled</code></td>
+<td><strong><code>rBAR - Enable v2</code></strong>（<code>3.0.2.1</code> 中未命名，显示驱动名或 <code>0x000BFA21</code>）</td>
+<td><code>0x000BFA21</code></td>
+<td><strong>驱动 <code>616.56+</code> 新增主力开关</strong>：<code>0x00000000</code> Disabled（关闭所有 rBAR 设置）、<code>0x00000001</code> Auto（使用驱动推荐）、<code>0x00000002</code> Enabled（启用全套 rBAR 设置）</td>
+<td><strong><code>616.56+</code> 驱动必选</strong>：强开设为 <strong><code>0x00000002</code>（Enabled）</strong>；强关设为 <code>0x00000000</code></td>
+</tr>
+<tr>
+<td><strong><code>rBAR - Enable</code></strong>（<code>2.4.x</code> 旧名 <code>rBAR - Feature</code>）</td>
+<td><code>0x000F00BA</code></td>
+<td>传统开关：<code>Disabled</code> / <code>Enabled</code>（<code>0x00000001</code>）</td>
+<td><strong><code>616.56</code> 以下驱动</strong>必选 <code>Enabled</code>；<code>616.56+</code> 上可单独改 <code>0x000BFA21</code>，亦可同步设为 <code>Enabled</code></td>
+</tr>
+<tr>
+<td><strong><code>rBAR - Size Limit</code></strong></td>
+<td><code>0x000F00FF</code></td>
+<td>64 位 <code>QWORD</code> 字节数，限定单次映射窗口上限。<code>3.0.2.1</code> 含 10 档：<code>200MB</code>、<code>300MB</code>、<strong><code>1GB</code>（<code>0x0000000040000000</code>，默认）</strong>、<strong><code>1.5GB</code>（<code>0x0000000060000000</code>）</strong>、<code>2GB</code>、<code>4GB</code>、<code>8GB</code>、<code>10GB</code>、<code>12GB</code>、<code>16GB</code>；新版 <code>3.0.2.3+</code> XML 新增 <code>24GB</code>/<code>32GB</code></td>
+<td>默认保持 <strong><code>1GB</code></strong> 起步（高显存或实测有效时再试 <code>1.5GB</code> 等）；<strong>必须从下拉菜单选择</strong></td>
 </tr>
 <tr>
 <td><code>rBAR - Options</code></td>
-<td><code>0x00000001</code></td>
+<td><code>0x000F00BB</code></td>
+<td>主选项位域，XML 中无枚举列表</td>
+<td><strong>留空保持默认</strong>（仅对个别游戏参照已知配置或对比测试 <code>0x00000001</code>）</td>
 </tr>
 <tr>
-<td><code>rBAR - SizeLimit</code></td>
-<td><code>0x0000000040000000</code></td>
+<td><code>rBAR - Intel CPU Exclusion</code></td>
+<td><code>0x00E942FC</code></td>
+<td>Intel CPU 排除掩码，XML 中无枚举列表</td>
+<td><strong>留空保持默认</strong></td>
+</tr>
+<tr>
+<td><code>rBAR - Flags (0x000F00BE)</code></td>
+<td><code>0x000F00BE</code></td>
+<td>辅助驱动 Flags，XML 中无枚举列表</td>
+<td><strong>留空保持默认</strong></td>
+</tr>
+<tr>
+<td><code>rBAR - Flags (0x000F00BF)</code></td>
+<td><code>0x000F00BF</code></td>
+<td>次级驱动 Flags（<strong><code>STRING</code> 文本类型</strong>），XML 中无枚举列表</td>
+<td><strong>留空保持默认</strong>（网传将其填为 <code>1GB</code>/<code>2GB</code> 属误传）</td>
 </tr>
 </tbody>
 </table>
+<h4 id="_1">操作步骤与高频报错排障<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h4>
 <ol>
-<li>点右上角 <strong><code>Apply changes</code></strong> 应用，重启游戏生效。</li>
+<li>右键<strong>以管理员身份运行</strong> <code>nvidiaProfileInspector.exe</code>（若遇 <code>DRS_SetSettings failed: NVAPI_INVALID_USER_PRIVILEGE</code>，即为缺少管理员权限）；</li>
+<li>顶部 <code>Profiles</code> 下拉框选择目标游戏配置档（不建议直接选 <code>_GLOBAL_DRIVER_PROFILE (Base Profile)</code>）；</li>
+<li>若使用 <strong><code>3.0.2.1</code> 稳定版</strong>在默认列表找不到 <code>0x000BFA21</code>：这是因为未录名的驱动级项仅在已有值时显示，请点击搜索框右侧的源筛选按钮勾选 <strong><code>Driver API</code></strong>（或直接换用 <strong><code>3.0.2.3+</code></strong>，已内置命名 <code>rBAR - Enable v2</code> 与中文含义明确的三态下拉）；</li>
+<li>修改开关（<code>616.56+</code> 改 <code>0x000BFA21</code> = <code>0x00000002</code> / <code>Enabled</code>，<code>616.56</code> 前改 <code>rBAR - Enable</code> = <code>Enabled</code>）与 <code>rBAR - Size Limit</code>（建议 <code>1GB</code>）；</li>
+<li><strong><code>R610+</code> 修改 <code>Size Limit</code> 报错处理（Issue #487）</strong>：NVIDIA 自 <code>R610</code> 分支驱动起变更了 <code>rBAR - Size Limit</code> 的底层数据类型；若点击下拉只显示 <code>0</code>，或点击 Apply 时提示 <code>NVAPI_DATATYPE_MISMATCH</code> / <code>NVAPI_NOT_SUPPORTED</code>，请先升级 NPI 至 <strong><code>3.0.2.1+</code></strong>，选中 <code>rBAR - Size Limit</code> 点击工具栏「<strong>恢复 NVIDIA 默认值</strong>（Reset to default）」，再重新从下拉框选择尺寸；切勿直接手填老帖复制的十六进制值；</li>
+<li>点击右上角 <strong><code>Apply Changes</code></strong>，重启游戏使其重新加载配置档。</li>
 </ol>
-<h2 id="_1">四、验证与回退<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
-<ul>
-<li><strong>验证</strong>：NVIDIA 控制面板 → 左下角「系统信息」→ 查看 <strong>Resizable BAR</strong> 状态是否为「是」；游戏内对比修改前后的帧数与 1% low；</li>
-<li><strong>回退</strong>：把对应游戏 profile 的三项 rBAR 设置改回默认值（或右键 profile → Restore to default），Apply 后重启游戏；</li>
-<li>注意：<strong>大版本驱动更新可能重置 profile 设置</strong>，升级驱动后记得复查。</li>
-</ul>
+<hr />
+<h2 id="ui">四、验证与回退（不依赖控制面板 UI）<a class="headerlink" href="#ui" title="Permanent link">&para;</a></h2>
+<p>自 <strong>2026 年 5 月</strong>起，NVIDIA 新版 Game Ready / Studio 驱动包已不再默认打包旧版控制面板（需从 Microsoft Store 单独下载），叠加前述笔记本 <code>IS_RESIZABLE_BAR</code> 返回 <code>result:5</code> 的隐藏缺陷，验证是否生效<strong>推荐以驱动底层实测输出为准</strong>：</p>
+<ol>
+<li><strong>命令行直查底层 <code>BAR1</code> 窗口大小（最权威）</strong>：
+   <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">nvidia-smi</span> <span class="n">-q</span> <span class="n">-d</span> <span class="n">MEMORY</span>
+</code></pre></div>
+   重点看输出末尾的 <code>BAR1 Memory Usage</code>：如果 <code>Total</code> 接近你的显卡物理显存容量（例如 8GB 显卡显示 <strong><code>8192 MiB</code></strong>），即说明 PCIe Resizable BAR 大窗口已真正打通；若仅显示 <strong><code>256 MiB</code></strong>，则底层未激活大窗口（需回查 BIOS / 驱动版本）。</li>
+<li><strong>GPU-Z / 设备管理器辅助核对</strong>：GPU-Z 主界面右下角 <code>Resizable BAR</code> 为 <code>Enabled</code>，且 <code>Advanced</code> 页签选 <code>PCIe Resizable BAR</code>（或设备管理器显卡属性「资源」里的 <code>Memory Range</code>）可见完整显存级别的大段区间而非 256 MB。</li>
+<li><strong>验证 NPI 规则是否真写进 DRS 数据库</strong>：在 NPI 目录运行以下命令导出当前全部用户自定义覆写：
+   <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="p">.\</span><span class="n">nvidiaProfileInspector</span><span class="p">.</span><span class="n">exe</span> <span class="n">-exportCustomized</span>
+</code></pre></div>
+   用编辑器打开生成的 <code>CustomProfiles_*.nip</code>，核对目标 <code>&lt;Profile&gt;</code> 中是否已存在 <code>SettingID</code> <code>784929</code>（<code>0x000BFA21</code>，值 <code>2</code>）、<code>983226</code>（<code>0x000F00BA</code>，值 <code>1</code>）及 <code>983295</code>（<code>0x000F00FF</code>，<code>Qword</code> 字节数，如 <code>1GB</code> 为 <code>1073741824</code>、<code>1.5GB</code> 为 <code>1610612736</code>）。核对完毕可将 <code>.nip</code> 另存作备份，或删除临时导出文件保持目录整洁。</li>
+<li><strong>游戏实测与回退策略</strong>：</li>
+<li>仅对比单个游戏的平均帧与 <strong>1% Low</strong> 帧；</li>
+<li>撤销「自己强开」的设置：将改动过的 ReBAR 行还原为 NVIDIA 默认值（Toolbar Reset），点 <code>Apply Changes</code>；</li>
+<li>强制「禁用」NVIDIA 白名单自带的 ReBAR：在对应游戏配置档中把 <code>0x000BFA21</code> 设为 <code>0x00000000</code>（<code>Disabled</code>；旧驱动把 <code>rBAR - Enable</code> 设为 <code>Disabled</code>），点 <code>Apply Changes</code>；</li>
+<li><strong>升级或覆盖安装驱动后 DRS 库可能重置</strong>，重装驱动后可用此前导出的 <code>.nip</code> 复查或重新应用。</li>
+</ol>
 <hr />
 <h2 id="_2">事实核查记录<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
 <table>
@@ -6855,43 +7057,47 @@
 </thead>
 <tbody>
 <tr>
-<td>ReBAR 原理：解锁 256MB 访问窗口，让 CPU 访问全部显存</td>
-<td>✅ 属实：PCIe 特性，官方与媒体均如此描述</td>
+<td>ReBAR 原理：解锁 <code>256 MB</code> 窗口限制让 CPU 访问全显存；官方测得部分游戏最高提升 12%、部分游戏反而降帧，故驱动按白/黑名单控制</td>
+<td>✅ 属实：NVIDIA RTX 30 ReBAR 官方公告明确记载 <code>up to 12%</code> 与 <code>decrease in performance</code> 分化；社区提取 <code>621.14</code> 公开驱动包确认 58 个配置档启用、16 个明确禁用</td>
 </tr>
 <tr>
-<td>NVIDIA 默认按白名单逐游戏启用 ReBAR，可用 Profile Inspector 强制改</td>
-<td>✅ 属实：Reddit r/nvidia、XDA 等多方证实驱动白/黑名单机制及覆写方法</td>
+<td>NPI <code>3.x</code>（<code>3.0.1.11+</code>）把原 <code>5 - Common</code> 拆分为 <code>05</code>/<code>06</code>/<code>07</code>，<code>rBAR - Feature</code> 更名为 <code>rBAR - Enable</code> 并全部移入 <code>07 - System, Memory and Compute</code></td>
+<td>✅ 属实：<code>CustomSettingNames.xml</code> 源码及 NPI <code>3.0.1.11</code> 变更说明可证</td>
 </tr>
 <tr>
-<td>三项设置：rBAR-Feature=Enabled / rBAR-Options=0x00000001 / rBAR-SizeLimit=0x0000000040000000</td>
-<td>✅ 属实：社区流传配方（Steam 指南、GitHub NvStrapsReBar 讨论）与主板厂商教程一致</td>
+<td>驱动 <code>616.56+</code> 新增 <code>0x000BFA21</code>（<code>rBAR - Enable v2</code>），<code>2</code> = <code>Enabled</code>、<code>1</code> = <code>Auto</code>、<code>0</code> = <code>Disabled</code></td>
+<td>✅ 属实：<code>CustomSettingNames.xml</code> 定义及 NPI PR <code>#501</code> 在 3DMark PCIe 测试中实测验证</td>
 </tr>
 <tr>
-<td>BIOS 前提：UEFI 引导 + CSM 关闭 + Above 4G Decoding / Re-Size BAR 开启</td>
-<td>✅ 属实：各主板开启路径为通用做法（新平台通常默认开启）</td>
+<td>旧攻略通配配方 <code>rBAR - Options = 0x00000001</code> 与 <code>0x000F00BF = Size Limit</code></td>
+<td>❌ 纠正：XML 对 <code>Options</code> / <code>Intel CPU Exclusion</code> / <code>Flags</code> 均无枚举列表；<code>621.14</code> 驱动中仅个别特例（如《荒野大镖客 2》）设 <code>Options = 1</code>，其余默认留空；<code>0x000F00BF</code> 为 <code>STRING</code> 类型次级 Flags，非显存上限</td>
+</tr>
+<tr>
+<td><code>R610+</code> 驱动修改 <code>rBAR - Size Limit</code> 可能报数据类型不匹配或只显示 0</td>
+<td>✅ 属实：NPI Issue <code>#487</code> 开发者明确确认 <code>R610</code> 变更了该项数据类型，需先 Reset 为默认再从下拉框重选</td>
+</tr>
+<tr>
+<td>NVIDIA App <code>11.0.9+</code> 原生逐游戏开关写入同一 DRS 配置；笔记本上控制面板与 App 可能同时缺失 ReBAR 项</td>
+<td>✅ 属实：NVIDIA App 11.0.9 更新说明确认逐应用入口；Guru3D 笔记本用户排查与实机对比证实 <code>IS_RESIZABLE_BAR</code> 返回 <code>result:5</code> 时 UI 隐藏该项，而 <code>nvidia-smi -q -d MEMORY</code> 可测得 <code>BAR1</code> 全显存容量已启用</td>
 </tr>
 <tr>
 <td>「必须关闭安全启动」</td>
-<td>❌ 纠正：ReBAR 不要求关闭安全启动；参考教程原意为 Secure Boot 的 OS Type 设为「Windows UEFI 模式」（保持开启），两者不冲突</td>
-</tr>
-<tr>
-<td>部分游戏（尤其网游）可能负优化；显存余量与 CPU 档次影响收益</td>
-<td>✅ 属实（负优化案例有据可查）；具体前提条件为社区经验总结</td>
-</tr>
-<tr>
-<td>驱动更新可能重置 profile</td>
-<td>✅ 属实：社区普遍反馈大版本驱动会还原部分 profile 项</td>
+<td>❌ 纠正：ReBAR 要求 <code>UEFI</code> 引导 + <code>CSM</code> 关闭，与安全启动不冲突</td>
 </tr>
 </tbody>
 </table>
 <p><strong>参考来源：</strong></p>
 <ul>
-<li><a href="https://www.reddit.com/r/nvidia/comments/1ikqq6l/can_someone_enlighten_me_on_the_rebar_options/">Reddit r/nvidia — ReBAR options 各值含义</a></li>
-<li><a href="https://github.com/terminatorul/NvStrapsReBar/discussions/70">GitHub NvStrapsReBar — ReBAR settings 最佳取值讨论</a></li>
-<li><a href="https://www.xda-developers.com/nvidia-disabling-resizable-bar-in-games-even-though-bios-says-its-on/">XDA — Nvidia's secretly disabling Resizable BAR in your games</a></li>
-<li><a href="https://wccftech.com/how-to-enable-resizable-bar-for-better-gaming-performance-on-nvidia-gpus/">Wccftech — How to Enable Resizable BAR for Better Gaming</a></li>
-<li><a href="https://forum.dcs.world/topic/350443-nvidia-resizable-bar-rbar-are-you-enabling-it-right/">DCS Forum — NVIDIA Resizable BAR (rBAR) enabling 详解</a></li>
-<li><a href="https://profileinspector.io/download/">NVIDIA Profile Inspector 下载</a></li>
+<li><a href="https://www.nvidia.com/en-us/geforce/news/geforce-rtx-30-series-resizable-bar-support/">NVIDIA 官方 — GeForce RTX 30 Series Resizable BAR Support（白名单与性能分化说明）</a></li>
+<li><a href="https://www.nvidia.com/en-us/software/nvidia-app/release-highlights/">NVIDIA 官方 — NVIDIA App 11.0.9 Updates &amp; Release Highlights（逐游戏 Resizable BAR 控制）</a></li>
+<li><a href="https://docs.nvidia.com/deploy/nvidia-smi/">NVIDIA 官方 — nvidia-smi 文档（BAR1 Memory Usage 定义）</a></li>
+<li><a href="https://github.com/Orbmu2k/nvidiaProfileInspector/releases">Orbmu2k/nvidiaProfileInspector — 官方 Releases 下载</a></li>
+<li><a href="https://github.com/Orbmu2k/nvidiaProfileInspector/blob/master/nvidiaProfileInspector/CustomSettingNames.xml">Orbmu2k/nvidiaProfileInspector — CustomSettingNames.xml 参数与枚举源码</a></li>
+<li><a href="https://github.com/Orbmu2k/nvidiaProfileInspector/pull/501">Orbmu2k/nvidiaProfileInspector PR #501 — 616.56+ 新开关 0x000BFA21 实测验证</a></li>
+<li><a href="https://github.com/Orbmu2k/nvidiaProfileInspector/issues/487">Orbmu2k/nvidiaProfileInspector Issue #487 — R610+ rBAR Size Limit 数据类型变更</a></li>
+<li><a href="https://nvprofileinspector.com/rebar/">NVIDIA Profile Inspector ReBAR 指南（621.14 驱动 58 开 / 16 关 Profile 统计）</a></li>
+<li><a href="https://nividiaprofileinspector.org/nvidia-profile-inspector-rebar/">NVIDIA Profile Inspector 3.0.2.1 vs 新版设置文件 ReBAR 参数对照</a></li>
+<li><a href="https://forums.guru3d.com/threads/nvidia-app-per-game-rebar-toggle-missing-on-laptops-is_resizable_bar-returns-5.461793/">Guru3D 论坛 — 笔记本 NVIDIA App 缺失 ReBAR 开关日志排查（IS_RESIZABLE_BAR returns 5）</a></li>
 </ul>
 
 
@@ -6915,7 +7121,7 @@
     <span class="md-icon" title="最后更新">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年9月1日 14:51:20 UTC">2026年9月1日</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月12日 05:40:54 UTC">2026年12月12日</span>
   </span>
 
     

@@ -3736,6 +3736,8 @@
       
         
       
+        
+      
     
     
     
@@ -3864,6 +3866,34 @@
     
   
     NVIDIA 进阶优化 - App 设置与超频
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../NVIDIA%E8%BF%9B%E9%98%B6%E4%BC%98%E5%8C%96-ProfileInspector%E6%B7%B1%E5%BA%A6%E8%B0%83%E6%A0%A1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NVIDIA 进阶优化 - Profile Inspector 深度调校
   
 
     
@@ -6824,39 +6854,62 @@
 <tr>
 <th>来源</th>
 <th>目录</th>
+<th>说明</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>DirectX 着色器缓存</td>
 <td><code>%LOCALAPPDATA%\D3DSCache</code></td>
+<td>Windows 磁盘清理仅清理此项</td>
 </tr>
 <tr>
 <td>NVIDIA DX 缓存</td>
 <td><code>%LOCALAPPDATA%\NVIDIA\DXCache</code></td>
+<td>传统及通用 DirectX 缓存目录（tweakbyjie 模块 16 扫描）</td>
+</tr>
+<tr>
+<td>NVIDIA DX 缓存（LocalLow）</td>
+<td><code>%LOCALAPPDATA%Low\NVIDIA\DXCache</code>（及部分版本 <code>PerDriverVersion\DXCache</code>）</td>
+<td><code>571.96+</code> 等现代驱动同样高频写入该目录，手动/DDU 清理时需一并检查</td>
 </tr>
 <tr>
 <td>NVIDIA GL 缓存</td>
 <td><code>%LOCALAPPDATA%\NVIDIA\GLCache</code></td>
+<td>OpenGL 着色器缓存</td>
 </tr>
 <tr>
 <td>NVIDIA 全局缓存</td>
 <td><code>%ProgramData%\NVIDIA Corporation\NV_Cache</code></td>
+<td>旧版或全局历史缓存</td>
+</tr>
+<tr>
+<td>NVIDIA 计算缓存</td>
+<td><code>%APPDATA%\NVIDIA\ComputeCache</code></td>
+<td>CUDA / 计算内核缓存</td>
 </tr>
 <tr>
 <td>AMD DX 缓存</td>
 <td><code>%LOCALAPPDATA%\AMD\DxCache</code></td>
+<td>—</td>
 </tr>
 <tr>
 <td>AMD DXC 缓存</td>
 <td><code>%LOCALAPPDATA%\AMD\DxcCache</code></td>
+<td>—</td>
 </tr>
 <tr>
 <td>Intel 着色器缓存</td>
 <td><code>%LOCALAPPDATA%\Intel\ShaderCache</code></td>
+<td>—</td>
 </tr>
 </tbody>
 </table>
+<blockquote>
+<p><strong>NVIDIA 缓存上限与清理机制纠偏（常被混淆的两件事）</strong>：
+1. <strong>现代驱动默认上限已是 <code>16 GB</code></strong>：依据 <code>NvApiDriverSettings.h</code> 与 <a href="https://nvidia.custhelp.com/app/answers/detail/a_id/5735/~/deleting-nvidia-shader-cache-files">NVIDIA 官方支持文档 KB #5735</a>，现代驱动默认缓存配额为 <strong><code>16 GB</code></strong>（<code>0x4000</code>），一般无需一上来就设为「无限制」；
+2. <strong>重装或覆盖更新驱动默认不会清 <code>DXCache</code></strong>：Windows「磁盘清理 → DirectX 着色器缓存」只清理系统 <code>D3DSCache</code>，NVIDIA 官方安装器覆盖升级或勾选清洁安装默认也不删上述两处 <code>DXCache</code>（见 <a href="https://www.xda-developers.com/nvidia-had-quietly-taken-40gb-of-my-c-drive-for-a-feature-that-i-was-barely-using-at-all/">XDA 40 GB 占盘实测</a>）。若将缓存上限调为「无限制」，除非平时明确使用 <strong>DDU（含着色器缓存清理）</strong> 或按 NVIDIA 官方指引手动删空 <code>DXCache</code>，否则旧版本残留会长期滞留 <code>C:</code> 盘。</p>
+</blockquote>
 <p>游戏安装目录内也可能有缓存，但那属于反作弊与游戏完整性范围，<strong>不要手动删</strong>；本文与 tweakbyjie 模块 16 都只处理系统与驱动目录。</p>
 <h2 id="_4">三、清理能解决什么<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
 <p>社区反馈最集中的症状是：<strong>游戏大版本更新后，进游戏每隔十几秒卡 2~3 秒</strong>。这类现象与旧缓存和新版本着色器不匹配相符，清理后让驱动重新编译，通常能恢复。</p>
@@ -6899,7 +6952,11 @@
 </tr>
 <tr>
 <td>上表目录为三大厂商与 DirectX 的常见缓存位置</td>
-<td>✅ 属实：与 NVIDIA/AMD/Intel 的公开目录结构及 tweakbyjie 模块 16 的实现一致</td>
+<td>✅ 属实：与 NVIDIA/AMD/Intel 公开目录结构一致；其中 <code>tweakbyjie</code> 模块 16 聚焦传统通用目录（<code>Local\NVIDIA\DXCache</code> 等），<code>LocalLow\NVIDIA\DXCache</code> 与 <code>ComputeCache</code> 为现代 NVIDIA 驱动补充排查位置</td>
+</tr>
+<tr>
+<td>Windows 磁盘清理「DirectX 着色器缓存」与驱动覆盖安装可顺手清掉 NVIDIA <code>DXCache</code></td>
+<td>❌ 不成立：磁盘清理仅清 <code>D3DSCache</code>，常规驱动安装包亦不清空 NVIDIA <code>DXCache</code>；需用 DDU 或按 NVIDIA KB <code>#5735</code> 先关闭缓存并重启后手动清空</td>
 </tr>
 <tr>
 <td>清理后首次进游戏会重新编译、头一两局可能更卡</td>
@@ -6911,6 +6968,11 @@
 </tr>
 </tbody>
 </table>
+<p><strong>参考来源：</strong></p>
+<ul>
+<li><a href="https://nvidia.custhelp.com/app/answers/detail/a_id/5735/~/deleting-nvidia-shader-cache-files">NVIDIA 官方 — KB #5735：Deleting NVIDIA Shader Cache files</a></li>
+<li><a href="https://www.xda-developers.com/nvidia-had-quietly-taken-40gb-of-my-c-drive-for-a-feature-that-i-was-barely-using-at-all/">XDA Developers — Nvidia had quietly taken 40GB of my C: drive（磁盘清理与跨驱动缓存残留实测）</a></li>
+</ul>
 
 
 
@@ -6933,7 +6995,7 @@
     <span class="md-icon" title="最后更新">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年11月9日 08:55:54 UTC">2026年11月9日</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="2026年12月12日 06:56:18 UTC">2026年12月12日</span>
   </span>
 
     
