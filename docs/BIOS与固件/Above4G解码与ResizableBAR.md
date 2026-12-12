@@ -47,9 +47,9 @@ tweak_module: []
   5. 引导模式：CSM 必须关闭，GPT 分区 + 纯 UEFI 启动；
   6. BIOS 设置顺位：先开启 Above 4G Decoding，随后将出现的 Resizable BAR 设为 Auto 或 Enabled。
 - **验证机制（“四灯”完整验证法，避免 Enabled 假象）**：
-  - **第一灯（驱动面板）**：NVIDIA 控制面板「系统信息」中 `可重设大小的基底位` 显示为 `是`；AMD 驱动中心「显存直通达 / SAM」显示为开启；
+  - **第一灯（驱动面板 / CLI 兜底）**：NVIDIA 控制面板「系统信息」中 `可重设大小的基底位` 显示为 `是`；AMD 驱动中心「显存直通达 / SAM」显示为开启。注意自 **2026 年 5 月**起新 NVIDIA 驱动不再自带控制面板，且部分笔记本会因 `NVCPLAPI_SETTING_IS_RESIZABLE_BAR` 返回 `result:5` 而**整行缺失**（并非 `否`），此时直接看第三灯或执行 `nvidia-smi -q -d MEMORY`；
   - **第二灯（GPU-Z 状态）**：GPU-Z 主界面右下角 `Resizable BAR` 参数列显示为 `Enabled`；
-  - **第三灯（窗口大小拉满，最关键排查点）**：切到 GPU-Z「Advanced」标签页选择 `PCIe Resizable BAR`（或在设备管理器显卡属性中查看资源内存范围 `Memory Range`）——**显存窗口大小必须接近物理显存容量**（例如 8GB 显卡约为 8192MB，16GB 显卡约为 16384MB）。若出现 **`Enabled + 256 MB`**，说明系统能力位虽开，但底层显存大窗并未真正拉满（常见于驱动过旧、VBIOS 未激活大窗口或看成了核显节点）；
+  - **第三灯（窗口大小拉满，最关键排查点）**：切到 GPU-Z「Advanced」标签页选择 `PCIe Resizable BAR`、在设备管理器显卡属性查看资源内存范围 `Memory Range`，或对 NVIDIA 显卡运行 `nvidia-smi -q -d MEMORY` 检查 `BAR1 Memory Usage -> Total`——**显存窗口大小必须接近物理显存容量**（例如 8GB 显卡约为 `8192 MiB/MB`，16GB 显卡约为 `16384 MiB/MB`）。若出现 **`Enabled + 256 MB/MiB`**，说明系统能力位虽开，但底层显存大窗并未真正拉满（常见于驱动过旧、VBIOS 未激活大窗口或看成了核显节点）；
   - **第四灯（游戏实测对照）**：对比开启前后的 1% Low 帧。
 
 ## 实测收益与平台差异
@@ -77,4 +77,4 @@ tweak_module: []
 - [电脑 BIOS 选项全科普 EP17/Resizable BAR【暮里学姐】（重制版，BV1drY86aEzY）](https://www.bilibili.com/video/BV1drY86aEzY/)
 - [电脑 BIOS 选项全科普 EP07/Above 4G【暮里学姐】（旧版，BV1LFEt6QE4e，已由重制版 EP16 替代）](https://www.bilibili.com/video/BV1LFEt6QE4e/)
 - [电脑 BIOS 选项全科普 EP08/Resizable BAR【暮里学姐】（旧版，BV11tEu6SEKX，已由重制版 EP17 替代）](https://www.bilibili.com/video/BV11tEu6SEKX/)
-- 联动篇目：[UEFI、Legacy 与 CSM 兼容支持模块](./UEFI-Legacy-CSM与分区表.md)、[NVMe 识别全链路与故障排查](./NVMe识别全链路与故障排查.md)、[M.2 通道分配与显卡 PCIe 降速](./M2通道分配与显卡PCIe降速.md)
+- 联动篇目：[UEFI、Legacy 与 CSM 兼容支持模块](./UEFI-Legacy-CSM与分区表.md)、[NVMe 识别全链路与故障排查](./NVMe识别全链路与故障排查.md)、[M.2 通道分配与显卡 PCIe 降速](./M2通道分配与显卡PCIe降速.md)、[NVIDIA 进阶优化 - ReBAR 强制开启](../显卡优化/NVIDIA进阶优化-ReBAR强制开启.md)
