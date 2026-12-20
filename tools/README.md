@@ -69,7 +69,7 @@ python tools/audit_layout.py <urls.txt> out.json 390
 
 后续 AI Agent 在响应与处理此类 Issue 时，必须严格遵守以下执行规范：
 
-1. **统一在当前会话走插件多模态链路**：**统一在当前会话通过 magpie Antigravity 插件链路处理视频（不固定具体模型）**。优先调用 `video_analyze`；若当前桥接（`magpie-agy-bridge`）不支持 `video_url`，立即改用 `ffmpeg` 抽 `2x2` 接触表走 `vision_analyze` 读取画面与内嵌字幕，杜绝调用已停用的 Google AI Studio API 或外部云端脚本；
-2. **Whisper 按需辅助（拒绝盲目二次分析）**：当前模型原生支持视频与音频理解时，严禁机械重复执行 ffmpeg 提取 WAV + Whisper 转录，避免无 Whisper 环境报错和算力/Token 浪费。仅在降级至纯视觉抽帧接触表（`vision_analyze`，无音频）或专有生僻术语存疑时，才按需提取音频运行本地 Whisper 进行文字校对；
+1. **直调本机 Magpie `agy-cli` 原生视听链路（2026-12-20 实测修订）**：`agy-cli` 插件（`0.1.155+`）已原生支持 Gemini 音视频输入；Hermes 的 `video_analyze` 在 `magpie-anthropic` 下报 `video_url is not supported` 属 Hermes 侧漏做协议转换（非插件限制）。处理视频时直接 `POST <magpie>/v1/messages` 传 Anthropic `type: "video"` base64（或 `/v1/chat/completions` 传 `video_url`），**不固定具体 Gemini 模型**，且**勿将 Hermes 主会话强切到 `providers.magpie`（OpenAI）**（Magpie 同步会改回且曾触发原样透传 400 `tool without a valid name`）。仅在非 Gemini、413 超体积或请求失败时，回退 `ffmpeg` 抽 `2x2` 接触表走 `vision_analyze`；杜绝调用已停用的 Google AI Studio API 或外部云端脚本；
+2. **Whisper 按需辅助（拒绝盲目二次分析）**：Magpie 原生视听调用已同时理解视频与音频时，严禁机械重复执行 ffmpeg 提取 WAV + Whisper 转录，避免无 Whisper 环境报错和算力/Token 浪费。仅在降级至纯视觉抽帧接触表（`vision_analyze`，无音频）或专有生僻术语存疑时，才按需提取音频运行本地 Whisper 进行文字校对；
 3. **知识库准入严格确认**：未经用户在会话中明确选择与指令确认，严禁擅自向 `docs/` 目录编写或提交文章。
 
