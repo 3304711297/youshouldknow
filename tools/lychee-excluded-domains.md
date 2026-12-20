@@ -50,6 +50,7 @@
 | www.starwindsoftware.com | 2026-09-25 起 Cloudflare WAF 对 CI runner 返回 522/403 阻断 | 2026-09-25 建档（TPM 绕过博文此前核查属实） |
 | www.ocinside.de | 2026-11-21 起 TLS 可握手但 HTTP 响应超时（本机 80s 无响应、CI runner 20s×3 超时），持续阻断 link-check 与 deploy；引用为 `docs/内存超频/DDR5-内存超频时序参数公式速查.md` 的 AMD Ryzen 7000/9000 DDR5 OC 指南第 4 页 | 2026-11-21 建档（引用内容此前核查属实；站点恢复可达后可移除本行与排除项） |
 | www.youtube.com/playlist | 2026-12-02 起 CI runner 上 lychee 探测返回 `HTTP/2 protocol error`（本地经代理 `curl` 实测 200 可达），阻断 link-check 与 deploy；引用为 `docs/AI工具/Hermes-Agent高阶指令全景与生态路线指南.md` 第 142 行 | 2026-12-02 建档（本地实测 HTTP 200 可达） |
+| www.backblaze.com | 2026-12-20 起 CI runner 与本机 `curl` 均返回 `503 Service Unavailable`，阻断 link-check 与 deploy；引用为 `docs/验机相关/装机法.md` 第 146 行（3-2-1 备份策略） | 2026-12-20 建档（待站点恢复后复核移除） |
 
 **2026-08-29 备注**：当日出现跨站点批量封锁潮（tomshardware → techcommunity → asus → digitalfoundry → game-console 依次暴露），均为 403 拦爬虫性质，已按上表逐个建档；如后续 CI 仍零星暴露新域名，继续按本台账机制处理即可。
 

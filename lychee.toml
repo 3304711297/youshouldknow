@@ -71,6 +71,8 @@ exclude = [
   'https://www\.ocinside\.de/',
   # 2026-12-02 起 youtube.com/playlist 对 CI runner lychee 返回 HTTP/2 protocol error（本地 curl 200 可达）
   'https://www\.youtube\.com/playlist\?',
+  # 2026-12-20 起 backblaze.com 对 CI runner 与本机均返回 503 Service Unavailable，阻断 link-check 与 deploy；见台账
+  'https://www\.backblaze\.com/',
 ]
 
 # 按站点限流（放在文件末尾：TOML 表段之后的键会归入该表，故必须在所有顶层键声明之后）。
