@@ -105,3 +105,4 @@ AMD 平台没有统一的 `Gear` 命名，而是由三个时钟的比值共同�
 
 * **B 站原片**：UP 主「所盼皆欣然」[《S04EP02 / 谁除以谁，两种步调：内存分频【主板 BIOS / UEFI 全科普】》](https://www.bilibili.com/video/BV1WAs36TEUT)（BV1WAs36TEUT）
 * **上期前导**：[内存频率与分频总览：四家主板手册写法与底层概念拆解（第四季 EP01）](./内存频率与分频总览.md)
+* **下期联动**：[命令速率与降档模式：Command Rate（CR）与 Gear Down Mode（GDM）（第四季 EP03）](./命令速率CommandRate与GDM机制.md)
