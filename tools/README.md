@@ -70,6 +70,6 @@ python tools/audit_layout.py <urls.txt> out.json 390
 后续 AI Agent 在响应与处理此类 Issue 时，必须严格遵守以下执行规范：
 
 1. **直调本机 Magpie `agy-cli` 原生视听链路（2026-12-20 实测修订，默认 `1080P`）**：拉取 B 站视频默认请求 **`1080P`（`qn=80`）**，禁默认 `360P`（无登录态时 B 站 HTML5 自动退至 `720P` `qn=64`，须向用户说明实际分辨率；禁止未经授权读取浏览器 Cookie 或执行 `bili login`；仅超端点体积上限时按需压码并说明）。`agy-cli` 插件（`0.1.155+`）已原生支持 Gemini 音视频输入；Hermes 的 `video_analyze` 在 `magpie-anthropic` 下报 `video_url is not supported` 属 Hermes 侧漏做协议转换（非插件限制）。处理视频时直接 `POST <magpie>/v1/messages` 传 Anthropic `type: "video"` base64（或 `/v1/chat/completions` 传 `video_url`），**不固定具体 Gemini 模型**，且**勿将 Hermes 主会话强切到 `providers.magpie`（OpenAI）**（Magpie 同步会改回且曾触发原样透传 400 `tool without a valid name`）。仅在非 Gemini、413 超体积或请求失败时，回退 `ffmpeg` 抽 `2x2` 接触表走 `vision_analyze`；杜绝调用已停用的 Google AI Studio API 或外部云端脚本；
-2. **支持音频输入时跳过字幕提取与 Whisper（2026-12-20）**：当前模型支持原生音频输入（如 `agy-cli` Gemini 均含 `audio`）时，**不要提取 B 站字幕，也不要执行 ffmpeg 提取 WAV + Whisper 转录**，避免多余步骤与 Token 浪费。仅在降级至纯视觉抽帧接触表（`vision_analyze`，无音频）或专有生僻术语存疑时，才按需查字幕或运行本地 Whisper 校对；
+2. **支持音频输入时跳过字幕提取与 Whisper（2026-12-20）**：当前模型支持原生音频输入（如 `agy-cli` Gemini 均含 `audio`）时，**不要提取 B 站字幕，也不要执行 ffmpeg 提取 WAV + Whisper 转录**。**只有音频与字幕不对应时才需要提取字幕**（例如无声视频却有字幕介绍视频内容）；仅在降级至纯视觉抽帧接触表（`vision_analyze`，无音频）或专有生僻术语存疑时，才按需运行本地 Whisper 校对；
 3. **知识库准入严格确认**：未经用户在会话中明确选择与指令确认，严禁擅自向 `docs/` 目录编写或提交文章。
 
