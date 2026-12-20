@@ -388,7 +388,7 @@ def build_issue_content(
         "",
         "### 📋 知识库收录待办 (Checklist)",
         "- [ ] 视频内容初审与价值评估（是否需要收录进知识库）",
-        "- [ ] 视频技术提取与视听校验（默认拉取 B 站 `1080P`〔`qn=80`，无登录态自动退 `720P` 须说明、禁默认 `360P` 且勿擅自取 Cookie/登录〕；走本机 Magpie `agy-cli` 原生视听链路〔不固定具体 Gemini 模型〕：直接 `POST <magpie>/v1/messages` 传 Anthropic `type: \"video\"` base64 或 `/v1/chat/completions` 传 `video_url`；**模型支持音频输入时跳过字幕提取与 Whisper（仅音频与字幕不对应时提取字幕，如无声视频却有字幕介绍内容）**；因 Hermes 的 `video_analyze` 在 `magpie-anthropic` 下漏做协议转换会报 400，暂不直调 `video_analyze` 且勿将主会话强切 `magpie` OpenAI 协议；仅在非 Gemini/超体积/失败时回退 `ffmpeg` 抽 `2x2` 接触表走 `vision_analyze`，纯视觉无音频或生僻词存疑时按需结合 Whisper）",
+        "- [ ] 视频技术提取与视听校验（默认拉取 B 站 `720P`〔`qn=64`，无登录态 HTML5 最高画质、禁默认 `360P`；如需 `1080P` 须用户提供登录态/本地文件，勿擅自取 Cookie/登录〕；走本机 Magpie `agy-cli` 原生视听链路〔不固定具体 Gemini 模型〕：直接 `POST <magpie>/v1/messages` 传 Anthropic `type: \"video\"` base64 或 `/v1/chat/completions` 传 `video_url`；**模型支持音频输入时跳过字幕提取与 Whisper（仅音频与字幕不对应时提取字幕，如无声视频却有字幕介绍内容）**；因 Hermes 的 `video_analyze` 在 `magpie-anthropic` 下漏做协议转换会报 400，暂不直调 `video_analyze` 且勿将主会话强切 `magpie` OpenAI 协议；仅在非 Gemini/超体积/失败时回退 `ffmpeg` 抽 `2x2` 接触表走 `vision_analyze`，纯视觉无音频或生僻词存疑时按需结合 Whisper）",
         "- [ ] 硬件术语校对与文章整理",
         f"- [ ] 补充 YAML Front Matter 并加入 `docs/{category}/`",
         "- [ ] 运行 `python tools/check_front_matter.py` 与 `python scripts/gen-matrix.py` 验证",

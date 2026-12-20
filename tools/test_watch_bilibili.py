@@ -73,7 +73,7 @@ class TestWatchBilibili(unittest.TestCase):
         self.assertIn("Checklist", body)
         self.assertIn("video_analyze", body)
         self.assertIn("/v1/messages", body)
-        self.assertIn("1080P", body)
+        self.assertIn("720P", body)
         self.assertIn("Whisper", body)
 
     def test_create_github_issue_dry_run(self):
