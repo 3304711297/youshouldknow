@@ -54,6 +54,8 @@ tweak_module: []
 - [Ring／Cache 比率与 Ring Down Bin](./Ring-Cache比率与RingDownBin.md) — Cache/Ring/Uncore 词根对齐、降档逻辑与缓存电压耦合边界（第三季 EP10）
 - [内存频率与分频总览](./内存频率与分频总览.md) — SPD/JEDEC 自动分配、XMP/EXPO 互斥档位、MT/s 与 MHz 辨析（第四季 EP01）
 - [内存分频：Gear 模式与 FCLK](./内存分频Gear模式与FCLK.md) — Intel Gear 1/2/4 与 AMD MEMCLK/UCLK/FCLK 步调匹配机制（第四季 EP02）
+- [命令速率与降档模式：Command Rate（CR）与 Gear Down Mode（GDM）](./命令速率CommandRate与GDM机制.md) — 命令通道密度 1T/2T 取舍与 AMD 吞奇对偶兜底机制（第四季 EP03）
+- [内存主时序四件套：tCL、tRCD、tRP 与 tRAS](./内存主时序tCL-tRCD-tRP-tRAS.md) — 一次行访问周期的四个节拍、手册对齐与三重兜底（第四季 EP04）
 - [AMD PBO 与 Curve Optimizer](./AMD-PBO与CurveOptimizer.md)
 - [功耗墙、电流墙与 CEP 电流保护](./功耗墙电流墙与CEP电流保护.md)
 - [CPU 倍频与外频超频基础](./CPU倍频与外频超频基础.md)

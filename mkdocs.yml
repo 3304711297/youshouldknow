@@ -121,6 +121,8 @@ nav:
     - Ring／Cache 比率与 Ring Down Bin: BIOS与固件/Ring-Cache比率与RingDownBin.md
     - 内存频率与分频总览: BIOS与固件/内存频率与分频总览.md
     - 内存分频：Gear 模式与 FCLK: BIOS与固件/内存分频Gear模式与FCLK.md
+    - 命令速率与降档模式（CR 与 GDM）: BIOS与固件/命令速率CommandRate与GDM机制.md
+    - 内存主时序四件套（tCL/tRCD/tRP/tRAS）: BIOS与固件/内存主时序tCL-tRCD-tRP-tRAS.md
     - AMD PBO 与 Curve Optimizer: BIOS与固件/AMD-PBO与CurveOptimizer.md
     - 功耗墙、电流墙与 CEP 电流保护: BIOS与固件/功耗墙电流墙与CEP电流保护.md
     - CPU 倍频与外频超频基础: BIOS与固件/CPU倍频与外频超频基础.md

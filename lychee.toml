@@ -71,6 +71,10 @@ exclude = [
   'https://www\.ocinside\.de/',
   # 2026-12-02 起 youtube.com/playlist 对 CI runner lychee 返回 HTTP/2 protocol error（本地 curl 200 可达）
   'https://www\.youtube\.com/playlist\?',
+  # 2026-12-20 起 backblaze.com 对 CI runner 与本机均返回 503 Service Unavailable，阻断 link-check 与 deploy；见台账
+  'https://www\.backblaze\.com/',
+  # 2026-12-20 起 corsair.com 在已降并发（concurrency=1, interval=5s）下仍对 CI runner 与本机均返回 403，按台账规程移入排除
+  'https://www\.corsair\.com/',
 ]
 
 # 按站点限流（放在文件末尾：TOML 表段之后的键会归入该表，故必须在所有顶层键声明之后）。
@@ -80,9 +84,3 @@ exclude = [
 [hosts."community.spiceworks.com"]
 concurrency = 1
 request_interval = "3s"
-
-# 2026-11-21：corsair.com 对 CI runner 的并发请求返回 403（此前可达），先按站点降并发，
-# 不直接排除域名（排除会掩盖将来真正的死链）。见 tools/lychee-excluded-domains.md。
-[hosts."www.corsair.com"]
-concurrency = 1
-request_interval = "5s"
