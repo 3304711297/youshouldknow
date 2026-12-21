@@ -50,6 +50,8 @@
 | www.starwindsoftware.com | 2026-09-25 起 Cloudflare WAF 对 CI runner 返回 522/403 阻断 | 2026-09-25 建档（TPM 绕过博文此前核查属实） |
 | www.ocinside.de | 2026-11-21 起 TLS 可握手但 HTTP 响应超时（本机 80s 无响应、CI runner 20s×3 超时），持续阻断 link-check 与 deploy；引用为 `docs/内存超频/DDR5-内存超频时序参数公式速查.md` 的 AMD Ryzen 7000/9000 DDR5 OC 指南第 4 页 | 2026-11-21 建档（引用内容此前核查属实；站点恢复可达后可移除本行与排除项） |
 | www.youtube.com/playlist | 2026-12-02 起 CI runner 上 lychee 探测返回 `HTTP/2 protocol error`（本地经代理 `curl` 实测 200 可达），阻断 link-check 与 deploy；引用为 `docs/AI工具/Hermes-Agent高阶指令全景与生态路线指南.md` 第 142 行 | 2026-12-02 建档（本地实测 HTTP 200 可达） |
+| www.backblaze.com | 2026-12-20 起 CI runner 与本机 `curl` 均返回 `503 Service Unavailable`，阻断 link-check 与 deploy；引用为 `docs/验机相关/装机法.md` 第 146 行（3-2-1 备份策略） | 2026-12-20 建档（待站点恢复后复核移除） |
+| www.corsair.com | 2026-12-20 起在 `concurrency=1, request_interval="5s"` 限流下仍对 CI runner 与本机 `curl` 全部返回 `403 Forbidden`（3 条链接：`docs/验机相关/装机法.md` 140/142/147 行），由下方「本地误报」历史项升格排除 | 2026-12-20 建档（此前 2026-09-15 建档核查属实；待恢复后复核移除） |
 
 **2026-08-29 备注**：当日出现跨站点批量封锁潮（tomshardware → techcommunity → asus → digitalfoundry → game-console 依次暴露），均为 403 拦爬虫性质，已按上表逐个建档；如后续 CI 仍零星暴露新域名，继续按本台账机制处理即可。
 
@@ -64,6 +66,8 @@
 | www.corsair.com | 3 条链接（`docs/验机相关/装机法.md` 的 140/142/147 行）稳定 403；已试 3 次重试、多种 UA（含 lychee 默认 UA）均 403 | 同一 revision 下 CI 与本地 lychee 计数**完全一致**（876 Total / 446 Unique / 131 Excluded），CI 报 0 Errors、本地报 3 Errors ⇒ 差异只可能来自出口网络；且 CI 历史上真实报过错（run 34868340301 报 1 Error），证明 CI 检查确实生效 | 2026-09-15 |
 
 **2026-11-21 补充**：CI runner 侧开始同样返回 403（03:03 / 10:47 / 11:05 三轮 docs 运行连续命中），「CI 可达」前提当轮不再成立。按本仓库「先降并发、不轻易排除」的原则，已在 `lychee.toml` 增加 `[hosts."www.corsair.com"]`（`concurrency = 1`、`request_interval = "5s"`），验证后 link-check 恢复绿灯（run 44897638407）。同日试过全局替换浏览器 UA，反而引入 `space.bilibili.com` 412、`resetera.com` 403、`gitlab.gnome.org` 406 三类新失败，已回退——**不要用全局 UA 去绕 WAF**。若该站点再次持续 403，再按上方排除表流程建档。
+
+**2026-12-20 升格排除**：降并发后 CI runner（run 50590737692）与本机 `curl` 仍全部返回 403，已按上述规则将 `www.corsair.com` 移入 `lychee.toml` 的 `exclude` 与上方排除表，并移除冗余 `[hosts."www.corsair.com"]` 段（本条历史保留存档）。
 
 **判断方法**（区分"该加排除"与"本地误报"）：取同一 revision，比较 CI 与本地 lychee 的统计块。
 
