@@ -72,6 +72,8 @@ class TestWatchBilibili(unittest.TestCase):
         self.assertIn("docs/BIOS与固件/", body)
         self.assertIn("Checklist", body)
         self.assertIn("video_analyze", body)
+        self.assertIn("/v1/messages", body)
+        self.assertIn("720P", body)
         self.assertIn("Whisper", body)
 
     def test_create_github_issue_dry_run(self):
