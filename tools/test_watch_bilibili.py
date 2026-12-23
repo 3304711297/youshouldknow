@@ -74,6 +74,10 @@ class TestWatchBilibili(unittest.TestCase):
         self.assertIn("video_analyze", body)
         self.assertIn("/v1/messages", body)
         self.assertIn("720P", body)
+        self.assertIn("480P", body)
+        self.assertIn("360P", body)
+        self.assertIn("禁止未经用户明确允许", body)
+        self.assertIn("vision_analyze", body)
         self.assertIn("Whisper", body)
 
     def test_create_github_issue_dry_run(self):
